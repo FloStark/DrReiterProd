@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { tinaField, useTina } from 'tinacms/dist/react';
 import { PageFrame } from './Shell';
 
@@ -344,29 +344,51 @@ export function BookingClient(props) {
   );
 }
 
+// Rezeptblock initialisiert jede Ordination nur einmal pro Browserdokument.
+// Beim Zurücknavigieren hängen wir deshalb dasselbe Widget wieder ein.
+const rezeptblockWidgets = new Map();
+
+function RezeptblockWidget({ id, name }) {
+  const container = useRef(null);
+
+  useEffect(() => {
+    let widget = rezeptblockWidgets.get(id);
+    if (!widget) {
+      widget = document.createElement('div');
+      const host = document.createElement('div');
+      host.dataset.rezeptblock = id;
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = `https://app.rezeptblock.at/einbetten/${id}`;
+      script.onerror = () => {
+        host.textContent = 'Die Online-Rezeptbestellung ist derzeit nicht erreichbar. Bitte kontaktieren Sie die Ordination.';
+        rezeptblockWidgets.delete(id);
+      };
+      widget.append(host, script);
+      rezeptblockWidgets.set(id, widget);
+    }
+    container.current.appendChild(widget);
+    return () => {
+      for (const child of widget.children) {
+        child.shadowRoot?.querySelector('dialog[open]')?.close();
+      }
+      widget.remove();
+    };
+  }, [id]);
+
+  return (
+    <section aria-labelledby={id}>
+      <h2 id={id} className="mb-4 font-serif text-3xl">{name}</h2>
+      <div ref={container} />
+      <noscript>Bitte aktivieren Sie JavaScript, um die Online-Rezeptbestellung zu öffnen.</noscript>
+    </section>
+  );
+}
+
 export function PrescriptionsClient(props) {
   const data = usePageTina(props);
   const site = data.siteSettings;
   const page = data.prescriptionsPage;
-  const medications = props.medications;
-  const [doctor, setDoctor] = useState('');
-  const [query, setQuery] = useState('');
-  const [selected, setSelected] = useState(null);
-  const [count, setCount] = useState(1);
-  const [items, setItems] = useState([]);
-  const matches = useMemo(() => {
-    const value = query.trim().toLowerCase();
-    if (value.length < 2 || selected?.name === query) return [];
-    return medications.filter((medication) => medication.name.toLowerCase().includes(value) || medication.substance.toLowerCase().includes(value)).slice(0, 8);
-  }, [medications, query, selected]);
-
-  const addMedication = () => {
-    if (!doctor || !selected || selected.name !== query) return;
-    setItems((current) => [...current, { ...selected, doctor, count }]);
-    setQuery('');
-    setSelected(null);
-    setCount(1);
-  };
 
   return (
     <PageFrame site={site}>
@@ -374,31 +396,10 @@ export function PrescriptionsClient(props) {
         <p className="text-xs font-semibold uppercase tracking-[0.3em] text-black/50" data-tina-field={tinaField(page, 'eyebrow')}>{page.eyebrow}</p>
         <h1 className="mt-4 font-serif text-5xl md:text-7xl" data-tina-field={tinaField(page, 'heading')}>{page.heading}</h1>
         <p className="mt-5 max-w-2xl leading-7 text-black/65" data-tina-field={tinaField(page, 'intro')}>{page.intro}</p>
-        <form className="mt-10 space-y-8 rounded-3xl border border-black/10 p-5 md:p-8" onSubmit={(event) => event.preventDefault()}>
-          <section className="space-y-5">
-            <h2 className="font-serif text-3xl" data-tina-field={tinaField(page, 'steps', 0)}>{page.steps[0]}</h2>
-            <div className="grid gap-4 md:grid-cols-2">
-              {page.doctorOptions.map((option, index) => <label key={option} className="choice-card" data-tina-field={tinaField(page, 'doctorOptions', index)}><input required type="radio" name="doctor" value={option} checked={doctor === option} onChange={(event) => setDoctor(event.target.value)} />{option}</label>)}
-            </div>
-          </section>
-          <section className="space-y-5">
-            <h2 className="font-serif text-3xl" data-tina-field={tinaField(page, 'steps', 1)}>{page.steps[1]}</h2>
-            <div className="relative">
-              <input className="field-input" type="search" role="combobox" aria-expanded={matches.length > 0} aria-controls="medication-results" aria-autocomplete="list" autoComplete="off" placeholder={page.searchPlaceholder} value={query} onChange={(event) => { setQuery(event.target.value); setSelected(null); }} />
-              {matches.length ? <div id="medication-results" className="autocomplete" role="listbox">{matches.map((medication) => <button key={medication.id} role="option" aria-selected={selected?.id === medication.id} type="button" onClick={() => { setSelected(medication); setQuery(medication.name); }}>{medication.name}<br /><small>{medication.substance} · {medication.package}</small></button>)}</div> : null}
-            </div>
-            <p className="text-sm text-black/55" aria-live="polite" data-tina-field={tinaField(page, 'emptySelectionText')}>{selected ? `Ausgewählt: ${selected.name} (${selected.package})` : page.emptySelectionText}</p>
-            <div className="grid gap-4 md:grid-cols-[1fr_auto] md:items-end">
-              <label className="field-label">Packungen<input className="field-input" type="number" min="1" max="12" value={count} onChange={(event) => setCount(event.target.value)} /></label>
-              <button className="rounded-full bg-black px-6 py-3 text-sm font-semibold uppercase tracking-[0.16em] text-white" type="button" onClick={addMedication}>Zur Liste hinzufügen</button>
-            </div>
-          </section>
-          <section className="space-y-5">
-            <h2 className="font-serif text-3xl" data-tina-field={tinaField(page, 'steps', 2)}>{page.steps[2]}</h2>
-            <ul className="space-y-3">{items.map((item, index) => <li key={`${item.id}-${index}`} className="flex flex-col gap-3 rounded-2xl border border-black/10 p-4 sm:flex-row sm:items-center sm:justify-between"><span><strong>{item.name}</strong><br /><small>{item.count} Packung(en) · {item.doctor}</small></span><button className="rounded-full border border-black px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em]" type="button" onClick={() => setItems((current) => current.filter((_, itemIndex) => itemIndex !== index))}>Entfernen</button></li>)}</ul>
-            {!items.length ? <p className="text-sm text-black/55" data-tina-field={tinaField(page, 'emptyListText')}>{page.emptyListText}</p> : null}
-          </section>
-        </form>
+        <div className="mt-10 space-y-8">
+          <RezeptblockWidget id="drsigridreiter" name="Dr. Sigrid Reiter" />
+          <RezeptblockWidget id="drlukasreiter" name="Dr. Lukas Reiter" />
+        </div>
       </section>
     </PageFrame>
   );

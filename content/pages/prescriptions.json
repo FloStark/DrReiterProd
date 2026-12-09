@@ -1,13 +1,13 @@
 {
   "title": "Rezeptbestellung",
   "seoTitle": "Rezeptbestellung | Ordination Dr. Reiter Graz",
-  "seoDescription": "Rezeptbestellung der Ordination Dr. Reiter in Graz: Arzt wählen, Medikament aus der Liste suchen und Packungsanzahl angeben.",
-  "eyebrow": "Keine freie Texteingabe",
+  "seoDescription": "Dauermedikamente bei Dr. Sigrid Reiter oder Dr. Lukas Reiter in Graz über Rezeptblock online anfragen.",
+  "eyebrow": "Rezeptanfrage",
   "heading": "Rezeptbestellung",
-  "intro": "Medikamente können nur aus der hinterlegten Erstattungskodex-Mockliste ausgewählt werden.",
+  "intro": "Öffnen Sie die Rezeptbestellung bei Ihrer behandelnden Ärztin oder Ihrem behandelnden Arzt. Ihre Anfrage wird vor der Freigabe von der Ordination geprüft.",
   "steps": ["1 Arzt wählen", "2 Medikament suchen", "Ausgewählte Medikamente"],
   "doctorOptions": ["Dr. Lukas Reiter", "Dr. Sigrid Reiter"],
-  "searchPlaceholder": "Medikament aus Liste suchen",
+  "searchPlaceholder": "Mindestens 3 Zeichen eingeben",
   "emptySelectionText": "Kein Medikament ausgewählt.",
   "emptyListText": "Noch keine Medikamente hinzugefügt."
 }

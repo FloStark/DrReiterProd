@@ -16,7 +16,7 @@
     "### Terminvereinbarung",
     "Die Terminvereinbarung auf dieser Website ist derzeit als vorbereitete Benutzeroberfläche umgesetzt. Eine spätere technische Anbindung an ein externes Terminbuchungssystem ist vorgesehen. Sobald ein solches System produktiv eingebunden wird, werden die dort verarbeiteten Daten, Anbieter und Rechtsgrundlagen in dieser Datenschutzerklärung ergänzt.",
     "### Rezeptbestellung",
-    "Die Rezeptbestellung ist derzeit als vorbereitete Benutzeroberfläche mit einer lokalen Medikamentenliste umgesetzt. Eine freie Medikamenteneingabe ist nicht vorgesehen. Eine spätere Anbindung an ein externes System ist möglich. In diesem Fall werden die Datenverarbeitung, Anbieter und Speicherdauer entsprechend ergänzt.",
+    "Auf der Seite zur Rezeptbestellung lädt Ihr Browser die Bestellfunktionen von app.rezeptblock.at. Dabei wird Ihre IP-Adresse an diesen Dienst übermittelt. Wenn Sie die Rezeptbestellung für eine Ordination öffnen, geben Sie Ihre Angaben direkt im eingebundenen Formular von Rezeptblock ein. Angaben zu den angefragten Medikamenten sind Gesundheitsdaten im Sinn des Art. 9 DSGVO.",
     "### Google Maps",
     "Auf dieser Website kann Google Maps eingebunden sein, um den Standort der Ordination darzustellen. Anbieter ist Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Beim Laden der Karte können personenbezogene Daten, insbesondere IP-Adresse und Nutzungsdaten, an Google übertragen werden. Weitere Informationen finden Sie in der Datenschutzerklärung von Google.",
     "### TinaCMS und Website-Verwaltung",
@@ -30,6 +30,6 @@
     "### Beschwerderecht",
     "Wenn Sie der Ansicht sind, dass die Verarbeitung Ihrer personenbezogenen Daten gegen Datenschutzrecht verstößt, können Sie sich bei der Österreichischen Datenschutzbehörde, Barichgasse 40-42, 1030 Wien, beschweren.",
     "### Stand",
-    "Diese Datenschutzerklärung wurde zuletzt im August 2026 aktualisiert. Bei Änderung der Website-Funktionen oder eingebundener Dienste wird sie entsprechend angepasst."
+    "Diese Datenschutzerklärung wurde zuletzt im Dezember 2026 aktualisiert. Bei Änderung der Website-Funktionen oder eingebundener Dienste wird sie entsprechend angepasst."
   ]
 }
