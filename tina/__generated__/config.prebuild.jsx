@@ -110,6 +110,18 @@ var infoPageFields = [
   { type: "string", name: "intro", label: "Einleitungstext", ui: { component: "textarea" } },
   {
     type: "object",
+    name: "marginArt",
+    label: "Randzeichnungen",
+    description: "Dezente Motive f\xFCr breite Bildschirme. Leere Bildfelder lassen den jeweiligen Rand frei.",
+    fields: [
+      { type: "image", name: "upperLeft", label: "Links oben" },
+      { type: "image", name: "upperRight", label: "Rechts oben" },
+      { type: "image", name: "lowerLeft", label: "Links unten" },
+      { type: "image", name: "lowerRight", label: "Rechts unten" }
+    ]
+  },
+  {
+    type: "object",
     name: "sections",
     label: "Abschnitte",
     list: true,

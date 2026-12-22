@@ -116,6 +116,16 @@ const infoPageFields = [
   { type: 'string', name: 'heading', label: 'Überschrift der Einleitung', description: 'Ohne Überschrift beginnt die Seite direkt mit den Abschnitten.' },
   { type: 'string', name: 'intro', label: 'Einleitungstext', ui: { component: 'textarea' } },
   {
+    type: 'object', name: 'marginArt', label: 'Randzeichnungen',
+    description: 'Dezente Motive für breite Bildschirme. Leere Bildfelder lassen den jeweiligen Rand frei.',
+    fields: [
+      { type: 'image', name: 'upperLeft', label: 'Links oben' },
+      { type: 'image', name: 'upperRight', label: 'Rechts oben' },
+      { type: 'image', name: 'lowerLeft', label: 'Links unten' },
+      { type: 'image', name: 'lowerRight', label: 'Rechts unten' }
+    ]
+  },
+  {
     type: 'object',
     name: 'sections',
     label: 'Abschnitte',

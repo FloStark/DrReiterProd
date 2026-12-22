@@ -133,6 +133,7 @@ export const infoFields = `
   eyebrow
   heading
   intro
+  marginArt { upperLeft upperRight lowerLeft lowerRight }
   sections { title text image imageAlt imagePosition icon items href linkLabel department }
 `;
 

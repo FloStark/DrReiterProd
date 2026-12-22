@@ -274,7 +274,14 @@ export function InfoPageClient({ stepByStep = false, ...props }) {
 
   return (
     <PageFrame site={site}>
-      <section data-department={page.department} className={`mx-auto px-5 py-16 md:px-8 md:py-24 ${stepByStep ? 'max-w-4xl' : 'max-w-7xl'}`}>
+      <section data-department={page.department} className={`relative mx-auto px-5 py-16 md:px-8 md:py-24 ${stepByStep ? 'max-w-4xl' : 'max-w-7xl'}`}>
+        {page.marginArt && (
+          <div className="page-margin-art" aria-hidden="true">
+            {['upperLeft', 'upperRight', 'lowerLeft', 'lowerRight'].map(position => page.marginArt[position] && (
+              <img key={position} data-position={position} src={page.marginArt[position]} alt="" loading="lazy" decoding="async" data-tina-field={tinaField(page.marginArt, position)} />
+            ))}
+          </div>
+        )}
         {page.heading ? (
           <header className="mb-12">
             {page.eyebrow && <p className="text-xs font-semibold uppercase tracking-[0.3em] text-black/50" data-tina-field={tinaField(page, 'eyebrow')}>{page.eyebrow}</p>}

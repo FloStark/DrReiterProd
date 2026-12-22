@@ -156,6 +156,13 @@ export const InfoPagesPartsFragmentDoc = gql`
   eyebrow
   heading
   intro
+  marginArt {
+    __typename
+    upperLeft
+    upperRight
+    lowerLeft
+    lowerRight
+  }
   sections {
     __typename
     department

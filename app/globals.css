@@ -155,6 +155,40 @@ body {
   transform: translateY(-2px);
 }
 
+.page-margin-art {
+  display: none;
+}
+
+@media screen and (min-width: 70rem) {
+  .page-margin-art {
+    /* The middle track matches the content; only the outer tracks carry drawings. */
+    --gutter: clamp(0rem, calc((100vw - 100%) / 2 - 1rem), 24rem);
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: var(--gutter) 100% var(--gutter);
+    grid-template-rows: repeat(12, minmax(0, 1fr));
+    justify-content: center;
+    place-items: center;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .page-margin-art img {
+    width: 82%;
+    max-width: 12.5rem;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+    opacity: 0.55;
+  }
+
+  .page-margin-art [data-position='upperLeft']  { grid-area: 1 / 1 / 4 / 2; }
+  .page-margin-art [data-position='upperRight'] { grid-area: 2 / 3 / 5 / 4; }
+  .page-margin-art [data-position='lowerLeft']  { grid-area: 7 / 1 / 10 / 2; }
+  .page-margin-art [data-position='lowerRight'] { grid-area: 9 / 3 / 12 / 4; }
+}
+
 @media (max-width: 420px) {
   .booking-progress-label {
     font-size: 0.58rem;

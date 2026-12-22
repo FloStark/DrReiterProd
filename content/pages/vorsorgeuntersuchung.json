@@ -6,6 +6,12 @@
   "eyebrow": "Vorsorge",
   "heading": "Vorsorgeuntersuchung in Graz.",
   "intro": "Bei der Vorsorgeuntersuchung geht es darum, gesundheitliche Risiken früh zu erkennen. So läuft Ihr Gesundheitscheck bei Dr. Sigrid Reiter ab – von der Terminvereinbarung bis zum Gespräch über Ihre Befunde.",
+  "marginArt": {
+    "upperLeft": "/uploads/vorsorge/nieren.svg",
+    "upperRight": "/uploads/vorsorge/herz.svg",
+    "lowerLeft": "/uploads/vorsorge/leber.svg",
+    "lowerRight": "/uploads/vorsorge/lunge.svg"
+  },
   "sections": [
     {
       "title": "Termin vereinbaren",
