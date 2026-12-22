@@ -5,6 +5,7 @@
   "eyebrow": "Online-Rezeptbestellung",
   "heading": "Folgerezepte einfach online bestellen",
   "intro": "Rund um die Uhr und ohne Registrierung: Geben Sie Medikament und Dosierung ein oder scannen Sie den Code auf der Packung.",
+  "jumpLabel": "Direkt zur Bestellung",
   "guideHeading": "So funktioniert es",
   "guideSteps": [
     {
@@ -33,6 +34,33 @@
       "text": "Bearbeitung am nächsten Ordinationstag. Abholung nach 2 Arbeitstagen in Ihrer Apotheke."
     }
   ],
+  "mobilePanel": {
+    "heading": "Am Handy weiter",
+    "text": "Scannen Sie den QR-Code Ihrer Ordination mit der Handykamera. Das Bestellformular öffnet sich auf Ihrem Telefon."
+  },
+  "order": {
+    "heading": "Gleich hier bestellen",
+    "text": "Wählen Sie Ihre behandelnde Ärztin oder Ihren behandelnden Arzt. Erst wenn Sie das Formular laden oder den Direktlink öffnen, wird eine Verbindung zu Rezeptblock hergestellt und Ihre IP-Adresse übermittelt.",
+    "providerPrivacyLabel": "Datenschutz bei Rezeptblock",
+    "practicePrivacyLabel": "Datenschutzerklärung der Ordination",
+    "loadLabel": "Bestellformular laden",
+    "closeLabel": "Formular schließen",
+    "directLinkLabel": "In neuem Tab öffnen",
+    "noScriptText": "Über den Direktlink Ihrer Ordination können Sie ohne eingebettetes Formular bestellen."
+  },
+  "generalPractice": {
+    "name": "Dr. Sigrid Reiter",
+    "specialty": "Allgemeinmedizin",
+    "qrAlt": "QR-Code zur Rezeptbestellung bei Dr. Sigrid Reiter",
+    "formTitle": "Rezeptbestellung bei Dr. Sigrid Reiter"
+  },
+  "internalPractice": {
+    "name": "Dr. Lukas Reiter",
+    "specialty": "Innere Medizin",
+    "qrAlt": "QR-Code zur Rezeptbestellung bei Dr. Lukas Reiter",
+    "formTitle": "Rezeptbestellung bei Dr. Lukas Reiter"
+  },
+  "notesLabel": "Hinweise zur Rezeptbestellung",
   "notes": [
     { "title": "Urlaub und Feiertage", "text": "Ist die Ordination geschlossen, bearbeiten wir Ihre Anfrage am nächsten Ordinationstag." },
     { "title": "Verschlüsselte Übermittlung", "text": "Ihre Angaben werden über eine verschlüsselte Verbindung direkt an Rezeptblock übermittelt." }

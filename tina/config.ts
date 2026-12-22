@@ -30,6 +30,25 @@ const seoFields = [
   { type: 'string', name: 'seoDescription', label: 'SEO Beschreibung', ui: { component: 'textarea' } }
 ] as const;
 
+const prescriptionPracticeFields = [
+  { type: 'string', name: 'name', label: 'Angezeigter Name', required: true },
+  { type: 'string', name: 'specialty', label: 'Fachbereich', required: true },
+  { type: 'string', name: 'qrAlt', label: 'Alternativtext des QR-Codes', required: true },
+  { type: 'string', name: 'formTitle', label: 'Formulartitel für Screenreader', required: true }
+] as const;
+
+function illustratedList(name: string, label: string, options: { value: string; label: string }[]) {
+  return {
+    type: 'object', name, label, list: true,
+    ui: { itemProps: (item) => ({ label: item.title }) },
+    fields: [
+      { type: 'string', name: 'title', label: 'Titel', required: true },
+      { type: 'string', name: 'text', label: 'Beschreibung', required: true, ui: { component: 'textarea' } },
+      { type: 'string', name: 'icon', label: 'Piktogramm', required: true, options }
+    ]
+  } as const;
+}
+
 const imagePositionOptions = [
   { label: 'Mitte', value: 'center' },
   { label: 'Oben', value: 'top' },
@@ -91,11 +110,11 @@ const legalFields = [
 
 const infoPageFields = [
   departmentField,
-  { type: 'string', name: 'title', label: 'Meta-Titel', required: true },
+  { type: 'string', name: 'title', label: 'Seitentitel', required: true },
   ...seoFields,
-  { type: 'string', name: 'eyebrow', label: 'Eyebrow' },
-  { type: 'string', name: 'heading', label: 'Überschrift', required: true },
-  { type: 'string', name: 'intro', label: 'Intro', ui: { component: 'textarea' } },
+  { type: 'string', name: 'eyebrow', label: 'Dachzeile der Einleitung' },
+  { type: 'string', name: 'heading', label: 'Überschrift der Einleitung', description: 'Ohne Überschrift beginnt die Seite direkt mit den Abschnitten.' },
+  { type: 'string', name: 'intro', label: 'Einleitungstext', ui: { component: 'textarea' } },
   {
     type: 'object',
     name: 'sections',
@@ -220,27 +239,6 @@ export default defineConfig({
               { type: 'object', name: 'cards', label: 'Karten', list: true, fields: linkCardFields }
             ]
           },
-          {
-            type: 'object',
-            name: 'ordination',
-            label: 'Unsere Ordination Slideshow',
-            fields: [
-              { type: 'string', name: 'eyebrow', label: 'Eyebrow' },
-              { type: 'string', name: 'title', label: 'Titel', required: true },
-              { type: 'string', name: 'text', label: 'Text', ui: { component: 'textarea' } },
-              {
-                type: 'object',
-                name: 'images',
-                label: 'Bilder',
-                list: true,
-                fields: [
-                  { type: 'image', name: 'image', label: 'Bild' },
-                  imagePositionField,
-                  { type: 'string', name: 'alt', label: 'Alternativtext' }
-                ]
-              }
-            ]
-          },
           { type: 'object', name: 'directions', label: 'Anfahrt & Karte', fields: mapFields }
         ]
       },
@@ -298,7 +296,20 @@ export default defineConfig({
           {
             type: 'string', name: 'portalUrl', label: 'Link zum Quentis-Terminplaner', required: true,
             ui: { validate: (value) => value?.trim().startsWith('https://otp.quentis.at/') ? undefined : 'Bitte den vollständigen Link von https://otp.quentis.at/ eintragen.' }
-          }
+          },
+          { type: 'string', name: 'guideHeading', label: 'Überschrift der Anleitung' },
+          illustratedList('guideSteps', 'Buchungsschritte', [
+            { value: 'request', label: 'Terminplaner öffnen' },
+            { value: 'calendar', label: 'Kalender' },
+            { value: 'confirm', label: 'Bestätigung' }
+          ]),
+          { type: 'string', name: 'checklistHeading', label: 'Überschrift der Mitbringliste' },
+          illustratedList('checklist', 'Zum Termin mitbringen', [
+            { value: 'card', label: 'e-card' },
+            { value: 'reports', label: 'Befunde' },
+            { value: 'medication', label: 'Medikamente' },
+            { value: 'referral', label: 'Überweisung' }
+          ])
         ]
       },
       {
@@ -333,24 +344,37 @@ export default defineConfig({
           { type: 'string', name: 'heading', label: 'Überschrift', required: true },
           { type: 'string', name: 'intro', label: 'Intro', ui: { component: 'textarea' } },
           { type: 'string', name: 'guideHeading', label: 'Überschrift der Anleitung' },
+          illustratedList('guideSteps', 'Anleitungsschritte', [
+            { value: 'scan', label: 'QR-Code' },
+            { value: 'request', label: 'Online-Anforderung' },
+            { value: 'prescription', label: 'Verordnung' },
+            { value: 'review', label: 'Ärztliche Prüfung' },
+            { value: 'calendar', label: 'Kalender' }
+          ]),
+          { type: 'string', name: 'jumpLabel', label: 'Sprunglink zur Bestellung', required: true },
           {
-            type: 'object', name: 'guideSteps', label: 'Anleitungsschritte', list: true,
-            ui: { itemProps: (step) => ({ label: step.title }) },
+            type: 'object', name: 'mobilePanel', label: 'QR-Bereich (Desktop)', required: true,
             fields: [
-              { type: 'string', name: 'title', label: 'Schritttitel', required: true },
-              { type: 'string', name: 'text', label: 'Beschreibung', required: true, ui: { component: 'textarea' } },
-              {
-                type: 'string', name: 'icon', label: 'Piktogramm', required: true,
-                options: [
-                  { value: 'scan', label: 'QR-Code' },
-                  { value: 'request', label: 'Online-Anforderung' },
-                  { value: 'prescription', label: 'Verordnung' },
-                  { value: 'review', label: 'Ärztliche Prüfung' },
-                  { value: 'calendar', label: 'Kalender' }
-                ]
-              }
+              { type: 'string', name: 'heading', label: 'Überschrift', required: true },
+              { type: 'string', name: 'text', label: 'Anleitung zum Scannen', ui: { component: 'textarea' } }
             ]
           },
+          {
+            type: 'object', name: 'order', label: 'Bestellbereich, Links und Schaltflächen', required: true,
+            fields: [
+              { type: 'string', name: 'heading', label: 'Überschrift', required: true },
+              { type: 'string', name: 'text', label: 'Einleitung und Datenschutzhinweis', ui: { component: 'textarea' } },
+              { type: 'string', name: 'providerPrivacyLabel', label: 'Datenschutzlink Rezeptblock', required: true },
+              { type: 'string', name: 'practicePrivacyLabel', label: 'Datenschutzlink Ordination', required: true },
+              { type: 'string', name: 'loadLabel', label: 'Schaltfläche: Formular laden', required: true },
+              { type: 'string', name: 'closeLabel', label: 'Schaltfläche: Formular schließen', required: true },
+              { type: 'string', name: 'directLinkLabel', label: 'Direktlink zum Bestellformular', required: true },
+              { type: 'string', name: 'noScriptText', label: 'Hinweis ohne JavaScript', ui: { component: 'textarea' } }
+            ]
+          },
+          { type: 'object', name: 'generalPractice', label: 'Bestellzugang Dr. Sigrid Reiter', required: true, fields: prescriptionPracticeFields },
+          { type: 'object', name: 'internalPractice', label: 'Bestellzugang Dr. Lukas Reiter', required: true, fields: prescriptionPracticeFields },
+          { type: 'string', name: 'notesLabel', label: 'Bezeichnung des Hinweisbereichs für Screenreader' },
           {
             type: 'object', name: 'notes', label: 'Hinweise unter den Formularen', list: true,
             fields: [

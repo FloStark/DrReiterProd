@@ -271,19 +271,6 @@ type HomePageFocusAreas {
   cards: [HomePageFocusAreasCards]
 }
 
-type HomePageOrdinationImages {
-  image: String
-  imagePosition: String
-  alt: String
-}
-
-type HomePageOrdination {
-  eyebrow: String
-  title: String!
-  text: String
-  images: [HomePageOrdinationImages]
-}
-
 type HomePageDirections {
   eyebrow: String
   title: String!
@@ -298,7 +285,6 @@ type HomePage implements Node & Document {
   seoDescription: String
   doctors: [HomePageDoctors]
   focusAreas: HomePageFocusAreas
-  ordination: HomePageOrdination
   directions: HomePageDirections
   id: ID!
   _sys: SystemInfo!
@@ -335,19 +321,6 @@ input HomePageFocusAreasFilter {
   cards: HomePageFocusAreasCardsFilter
 }
 
-input HomePageOrdinationImagesFilter {
-  image: ImageFilter
-  imagePosition: StringFilter
-  alt: StringFilter
-}
-
-input HomePageOrdinationFilter {
-  eyebrow: StringFilter
-  title: StringFilter
-  text: StringFilter
-  images: HomePageOrdinationImagesFilter
-}
-
 input HomePageDirectionsFilter {
   eyebrow: StringFilter
   title: StringFilter
@@ -362,7 +335,6 @@ input HomePageFilter {
   seoDescription: StringFilter
   doctors: HomePageDoctorsFilter
   focusAreas: HomePageFocusAreasFilter
-  ordination: HomePageOrdinationFilter
   directions: HomePageDirectionsFilter
 }
 
@@ -449,6 +421,18 @@ type DoctorPagesConnection implements Connection {
   edges: [DoctorPagesConnectionEdges]
 }
 
+type BookingPageGuideSteps {
+  title: String!
+  text: String!
+  icon: String!
+}
+
+type BookingPageChecklist {
+  title: String!
+  text: String!
+  icon: String!
+}
+
 type BookingPage implements Node & Document {
   title: String!
   seoTitle: String
@@ -457,9 +441,25 @@ type BookingPage implements Node & Document {
   heading: String!
   intro: String
   portalUrl: String!
+  guideHeading: String
+  guideSteps: [BookingPageGuideSteps]
+  checklistHeading: String
+  checklist: [BookingPageChecklist]
   id: ID!
   _sys: SystemInfo!
   _values: JSON!
+}
+
+input BookingPageGuideStepsFilter {
+  title: StringFilter
+  text: StringFilter
+  icon: StringFilter
+}
+
+input BookingPageChecklistFilter {
+  title: StringFilter
+  text: StringFilter
+  icon: StringFilter
 }
 
 input BookingPageFilter {
@@ -470,6 +470,10 @@ input BookingPageFilter {
   heading: StringFilter
   intro: StringFilter
   portalUrl: StringFilter
+  guideHeading: StringFilter
+  guideSteps: BookingPageGuideStepsFilter
+  checklistHeading: StringFilter
+  checklist: BookingPageChecklistFilter
 }
 
 type BookingPageConnectionEdges {
@@ -498,7 +502,7 @@ type InfoPages implements Node & Document {
   seoTitle: String
   seoDescription: String
   eyebrow: String
-  heading: String!
+  heading: String
   intro: String
   sections: [InfoPagesSections]
   id: ID!
@@ -587,6 +591,36 @@ type PrescriptionsPageGuideSteps {
   icon: String!
 }
 
+type PrescriptionsPageMobilePanel {
+  heading: String!
+  text: String
+}
+
+type PrescriptionsPageOrder {
+  heading: String!
+  text: String
+  providerPrivacyLabel: String!
+  practicePrivacyLabel: String!
+  loadLabel: String!
+  closeLabel: String!
+  directLinkLabel: String!
+  noScriptText: String
+}
+
+type PrescriptionsPageGeneralPractice {
+  name: String!
+  specialty: String!
+  qrAlt: String!
+  formTitle: String!
+}
+
+type PrescriptionsPageInternalPractice {
+  name: String!
+  specialty: String!
+  qrAlt: String!
+  formTitle: String!
+}
+
 type PrescriptionsPageNotes {
   title: String!
   text: String
@@ -601,6 +635,12 @@ type PrescriptionsPage implements Node & Document {
   intro: String
   guideHeading: String
   guideSteps: [PrescriptionsPageGuideSteps]
+  jumpLabel: String!
+  mobilePanel: PrescriptionsPageMobilePanel!
+  order: PrescriptionsPageOrder!
+  generalPractice: PrescriptionsPageGeneralPractice!
+  internalPractice: PrescriptionsPageInternalPractice!
+  notesLabel: String
   notes: [PrescriptionsPageNotes]
   consultationNote: String
   id: ID!
@@ -612,6 +652,36 @@ input PrescriptionsPageGuideStepsFilter {
   title: StringFilter
   text: StringFilter
   icon: StringFilter
+}
+
+input PrescriptionsPageMobilePanelFilter {
+  heading: StringFilter
+  text: StringFilter
+}
+
+input PrescriptionsPageOrderFilter {
+  heading: StringFilter
+  text: StringFilter
+  providerPrivacyLabel: StringFilter
+  practicePrivacyLabel: StringFilter
+  loadLabel: StringFilter
+  closeLabel: StringFilter
+  directLinkLabel: StringFilter
+  noScriptText: StringFilter
+}
+
+input PrescriptionsPageGeneralPracticeFilter {
+  name: StringFilter
+  specialty: StringFilter
+  qrAlt: StringFilter
+  formTitle: StringFilter
+}
+
+input PrescriptionsPageInternalPracticeFilter {
+  name: StringFilter
+  specialty: StringFilter
+  qrAlt: StringFilter
+  formTitle: StringFilter
 }
 
 input PrescriptionsPageNotesFilter {
@@ -628,6 +698,12 @@ input PrescriptionsPageFilter {
   intro: StringFilter
   guideHeading: StringFilter
   guideSteps: PrescriptionsPageGuideStepsFilter
+  jumpLabel: StringFilter
+  mobilePanel: PrescriptionsPageMobilePanelFilter
+  order: PrescriptionsPageOrderFilter
+  generalPractice: PrescriptionsPageGeneralPracticeFilter
+  internalPractice: PrescriptionsPageInternalPracticeFilter
+  notesLabel: StringFilter
   notes: PrescriptionsPageNotesFilter
   consultationNote: StringFilter
 }
@@ -853,19 +929,6 @@ input HomePageFocusAreasMutation {
   cards: [HomePageFocusAreasCardsMutation]
 }
 
-input HomePageOrdinationImagesMutation {
-  image: String
-  imagePosition: String
-  alt: String
-}
-
-input HomePageOrdinationMutation {
-  eyebrow: String
-  title: String
-  text: String
-  images: [HomePageOrdinationImagesMutation]
-}
-
 input HomePageDirectionsMutation {
   eyebrow: String
   title: String
@@ -880,7 +943,6 @@ input HomePageMutation {
   seoDescription: String
   doctors: [HomePageDoctorsMutation]
   focusAreas: HomePageFocusAreasMutation
-  ordination: HomePageOrdinationMutation
   directions: HomePageDirectionsMutation
 }
 
@@ -913,6 +975,18 @@ input DoctorPagesMutation {
   sections: [DoctorPagesSectionsMutation]
 }
 
+input BookingPageGuideStepsMutation {
+  title: String
+  text: String
+  icon: String
+}
+
+input BookingPageChecklistMutation {
+  title: String
+  text: String
+  icon: String
+}
+
 input BookingPageMutation {
   title: String
   seoTitle: String
@@ -921,6 +995,10 @@ input BookingPageMutation {
   heading: String
   intro: String
   portalUrl: String
+  guideHeading: String
+  guideSteps: [BookingPageGuideStepsMutation]
+  checklistHeading: String
+  checklist: [BookingPageChecklistMutation]
 }
 
 input InfoPagesSectionsMutation {
@@ -964,6 +1042,36 @@ input PrescriptionsPageGuideStepsMutation {
   icon: String
 }
 
+input PrescriptionsPageMobilePanelMutation {
+  heading: String
+  text: String
+}
+
+input PrescriptionsPageOrderMutation {
+  heading: String
+  text: String
+  providerPrivacyLabel: String
+  practicePrivacyLabel: String
+  loadLabel: String
+  closeLabel: String
+  directLinkLabel: String
+  noScriptText: String
+}
+
+input PrescriptionsPageGeneralPracticeMutation {
+  name: String
+  specialty: String
+  qrAlt: String
+  formTitle: String
+}
+
+input PrescriptionsPageInternalPracticeMutation {
+  name: String
+  specialty: String
+  qrAlt: String
+  formTitle: String
+}
+
 input PrescriptionsPageNotesMutation {
   title: String
   text: String
@@ -978,6 +1086,12 @@ input PrescriptionsPageMutation {
   intro: String
   guideHeading: String
   guideSteps: [PrescriptionsPageGuideStepsMutation]
+  jumpLabel: String
+  mobilePanel: PrescriptionsPageMobilePanelMutation
+  order: PrescriptionsPageOrderMutation
+  generalPractice: PrescriptionsPageGeneralPracticeMutation
+  internalPractice: PrescriptionsPageInternalPracticeMutation
+  notesLabel: String
   notes: [PrescriptionsPageNotesMutation]
   consultationNote: String
 }

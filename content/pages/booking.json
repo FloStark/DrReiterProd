@@ -4,6 +4,19 @@
   "seoDescription": "Vereinbaren Sie Ihren Termin bei Dr. Sigrid Reiter in Graz online über den Quentis-Terminplaner oder kontaktieren Sie die Ordination.",
   "eyebrow": "Allgemeinmedizin",
   "heading": "Terminvereinbarung",
-  "intro": "Hier können Sie Ihren Termin bei Dr. Sigrid Reiter online vereinbaren. Wählen Sie im Terminplaner „Termin buchen“, um die verfügbaren Termine zu sehen.",
-  "portalUrl": "https://otp.quentis.at/6b28e18b05c843e5e510675a"
+  "intro": "Vereinbaren Sie Ihren Termin bei Dr. Sigrid Reiter online. Hier finden Sie den Terminplaner und eine kurze Checkliste für Ihren Besuch.",
+  "portalUrl": "https://otp.quentis.at/6b28e18b05c843e5e510675a",
+  "guideHeading": "So buchen Sie Ihren Termin",
+  "guideSteps": [
+    { "icon": "request", "title": "Terminplaner öffnen", "text": "Laden Sie den Terminplaner hier auf der Seite oder öffnen Sie ihn in einem neuen Tab. Wählen Sie dort „Termin buchen“." },
+    { "icon": "calendar", "title": "Termin auswählen", "text": "Wählen Sie die passende Kategorie und einen freien Termin im Kalender." },
+    { "icon": "confirm", "title": "Buchung bestätigen", "text": "Tragen Sie die erbetenen Angaben ein. Prüfen Sie Datum und Uhrzeit und bestätigen Sie Ihre Buchung im Terminplaner." }
+  ],
+  "checklistHeading": "Was Sie zum Termin mitbringen sollten",
+  "checklist": [
+    { "icon": "card", "title": "e-card", "text": "Bringen Sie Ihre e-card zur Anmeldung mit." },
+    { "icon": "reports", "title": "Befunde und Arztbriefe", "text": "Nehmen Sie vorhandene Befunde, Laborergebnisse oder Arztbriefe mit, die Ihr Anliegen betreffen." },
+    { "icon": "medication", "title": "Aktuelle Medikamentenliste", "text": "Notieren Sie für jedes Medikament den Namen, die Stärke und wie oft Sie es einnehmen." },
+    { "icon": "referral", "title": "Überweisung, falls vorhanden", "text": "Wenn Sie für diesen Termin eine Überweisung erhalten haben, bringen Sie diese bitte mit." }
+  ]
 }

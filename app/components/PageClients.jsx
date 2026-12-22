@@ -1,71 +1,15 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
 import { tinaField, useTina } from 'tinacms/dist/react';
 import { PageFrame } from './Shell';
-import { PrescriptionGuide } from './PrescriptionGuide';
+import { AppointmentChecklist, BookingOptions } from './BookingOptions';
+import { StepGuide } from './StepGuide';
 import { PrescriptionForms, PrescriptionMobileLinks } from './PrescriptionForms';
 import { isSiteLinkVisible } from '../lib/site-links';
 
 function usePageTina(props) {
   return useTina({ query: props.query, variables: props.variables, data: props.data }).data;
-}
-
-function OrdinationSlideshow({ ordination }) {
-  const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const slides = ordination.images?.length ? ordination.images : [];
-
-  useEffect(() => {
-    if (slides.length < 2 || paused) return undefined;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    const interval = window.setInterval(() => {
-      setActive((current) => (current + 1) % slides.length);
-    }, 4500);
-    return () => window.clearInterval(interval);
-  }, [paused, slides.length]);
-
-  const previousSlide = () => setActive((current) => (current - 1 + slides.length) % slides.length);
-  const nextSlide = () => setActive((current) => (current + 1) % slides.length);
-
-  return (
-    <section className="ordination-gallery px-5 py-16 md:px-8 md:py-24" aria-labelledby="ordination-title">
-      <div className="mx-auto grid max-w-7xl gap-8 rounded-[2rem] bg-white/70 p-4 shadow-2xl shadow-black/5 md:grid-cols-[0.75fr_1.25fr] md:items-center md:rounded-[3rem] md:p-8">
-        <div className="p-2 md:p-6">
-          <p className="eyebrow" data-tina-field={tinaField(ordination, 'eyebrow')}>{ordination.eyebrow}</p>
-          <h2 id="ordination-title" className="safe-text mt-4 text-4xl font-bold leading-[0.95] md:text-6xl" data-tina-field={tinaField(ordination, 'title')}>{ordination.title}</h2>
-          <p className="mt-6 max-w-xl text-lg leading-8 text-black/65" data-tina-field={tinaField(ordination, 'text')}>{ordination.text}</p>
-        </div>
-        <div className="overflow-hidden rounded-[2rem] border border-black/5 bg-white p-3 shadow-2xl shadow-black/10 md:rounded-[2.75rem]" role="region" aria-roledescription="Slideshow" aria-label="Fotos der Ordination">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] bg-reiter/45 md:rounded-[2.2rem]" aria-live="polite">
-            {slides.map((slide, index) => (
-              <div key={`${slide.alt}-${index}`} className={`absolute inset-0 transition-all duration-700 ease-out ${active === index ? 'opacity-100 scale-100' : 'opacity-0 scale-105'}`} aria-hidden={active !== index}>
-                {slide.image ? (
-                  <img className="h-full w-full object-cover" src={slide.image} alt={slide.alt || ordination.title} style={{ objectPosition: slide.imagePosition || 'center' }} data-tina-field={tinaField(slide, 'image')} />
-                ) : (
-                  <div className="grid h-full place-items-center text-center text-black/45" data-tina-field={tinaField(slide, 'image')}>
-                    <span className="max-w-xs px-6 text-sm font-semibold uppercase tracking-[0.24em]">Bild in TinaCMS hochladen</span>
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-          <div className="mt-4 flex flex-col items-start gap-3 px-2">
-            <p className="safe-text max-w-full text-sm text-black/55" data-tina-field={slides[active] ? tinaField(slides[active], 'alt') : undefined}>{slides[active]?.alt || 'Ordinationsfoto'}</p>
-            <div className="flex max-w-full flex-wrap items-center justify-start gap-2">
-              <button className="rounded-full border border-black/15 bg-white px-3 py-1 text-xs transition hover:bg-black hover:text-white" type="button" onClick={previousSlide}>Zurück</button>
-              <button className="rounded-full border border-black/15 bg-white px-3 py-1 text-xs transition hover:bg-black hover:text-white" type="button" aria-pressed={paused} onClick={() => setPaused((value) => !value)}>{paused ? 'Start' : 'Pause'}</button>
-              <button className="rounded-full border border-black/15 bg-white px-3 py-1 text-xs transition hover:bg-black hover:text-white" type="button" onClick={nextSlide}>Weiter</button>
-              {slides.map((slide, index) => (
-                <button key={`${slide.alt}-dot-${index}`} className={`h-2.5 rounded-full transition-all ${active === index ? 'w-8 bg-black' : 'w-2.5 bg-black/20'}`} type="button" aria-label={`Bild ${index + 1} anzeigen`} aria-current={active === index ? 'true' : undefined} onClick={() => setActive(index)} />
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
 }
 
 export function HomeClient(props) {
@@ -131,7 +75,6 @@ export function HomeClient(props) {
           </div>
         </section>
       ) : null}
-      <OrdinationSlideshow ordination={page.ordination} />
       <section id="anfahrt" className="px-5 py-16 md:px-8 md:py-24">
         <div className="mx-auto grid max-w-7xl gap-8 rounded-[2.4rem] bg-[#24384d] p-5 text-white shadow-2xl shadow-black/10 md:grid-cols-[0.8fr_1.2fr] md:items-center md:rounded-[3rem] md:p-8 lg:p-10">
           <div>
@@ -224,36 +167,8 @@ export function BookingClient(props) {
   const site = data.siteSettings;
   const page = data.bookingPage;
   const portalUrl = page.portalUrl?.trim();
-
-  return (
-    <PageFrame site={site}>
-      <section className="mx-auto max-w-6xl px-4 py-8 sm:px-8 sm:py-14">
-        <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-neutral-600" data-tina-field={tinaField(page, 'eyebrow')}>
-          <span aria-hidden="true" className="h-0.5 w-8 bg-reiter" />{page.eyebrow}
-        </p>
-        <h1 className="mt-3 text-4xl font-bold leading-tight tracking-tight sm:text-6xl" data-tina-field={tinaField(page, 'heading')}>{page.heading}</h1>
-        <p className="mt-3 max-w-2xl text-lg leading-relaxed text-neutral-700" data-tina-field={tinaField(page, 'intro')}>{page.intro}</p>
-        {portalUrl?.startsWith('https://otp.quentis.at/') ? (
-          <section aria-labelledby="booking-portal-title" className="mt-7 overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-lg shadow-black/5 sm:mt-9">
-            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-neutral-200 px-4 py-3 sm:px-6">
-              <h2 id="booking-portal-title" className="text-lg font-bold">Quentis-Terminplaner</h2>
-              <a href={portalUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 py-1.5 text-sm font-bold underline decoration-neutral-400 underline-offset-4 hover:decoration-black" data-tina-field={tinaField(page, 'portalUrl')}>
-                In neuem Tab öffnen <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-            <iframe title="Online-Terminvereinbarung über Quentis" src={portalUrl} referrerPolicy="no-referrer" className="block h-[clamp(32rem,75svh,54rem)] w-full border-0" />
-          </section>
-        ) : <p className="mt-7">Der Online-Terminplaner ist derzeit nicht verfügbar.</p>}
-        <p className="mt-5 text-sm leading-6 text-neutral-700">Sie möchten Ihren Termin persönlich vereinbaren? <Link href="/kontakt" className="font-bold text-black underline underline-offset-4">Kontakt zur Ordination</Link></p>
-      </section>
-    </PageFrame>
-  );
-}
-
-export function PrescriptionsClient(props) {
-  const data = usePageTina(props);
-  const site = data.siteSettings;
-  const page = data.prescriptionsPage;
+  const hasPortal = portalUrl?.startsWith('https://otp.quentis.at/');
+  const hasChecklist = page.checklist?.length > 0;
 
   return (
     <PageFrame site={site}>
@@ -262,14 +177,43 @@ export function PrescriptionsClient(props) {
           <p className="text-xs font-semibold uppercase tracking-[0.3em] text-black/50" data-tina-field={tinaField(page, 'eyebrow')}>{page.eyebrow}</p>
           <h1 className="mt-3 max-w-3xl text-4xl font-bold leading-tight tracking-tight md:text-6xl" data-tina-field={tinaField(page, 'heading')}>{page.heading}</h1>
           <p className="mt-5 max-w-2xl leading-7 text-black/65" data-tina-field={tinaField(page, 'intro')}>{page.intro}</p>
-          <a href="#rezeptbestellung" className="mt-4 inline-flex items-center gap-2 font-bold underline underline-offset-4">Direkt zur Bestellung <span aria-hidden="true">↓</span></a>
+          <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 font-bold underline underline-offset-4">
+            {hasPortal && <a href="#terminplaner">Direkt zur Buchung <span aria-hidden="true">↓</span></a>}
+            {hasChecklist && <a href="#mitbringen">Was soll ich mitbringen? <span aria-hidden="true">↓</span></a>}
+          </div>
+        </header>
+        {hasPortal ? <BookingOptions key={portalUrl} page={page} portalUrl={portalUrl} /> : <p>Der Online-Terminplaner ist derzeit nicht verfügbar.</p>}
+        <p className="leading-6 text-neutral-700">Sie möchten Ihren Termin persönlich vereinbaren? <Link href="/kontakt" className="font-bold text-black underline underline-offset-4">Kontakt zur Ordination</Link></p>
+        {hasChecklist && <AppointmentChecklist page={page} />}
+      </div>
+    </PageFrame>
+  );
+}
+
+export function PrescriptionsClient(props) {
+  const data = usePageTina(props);
+  const site = data.siteSettings;
+  const page = data.prescriptionsPage;
+  const practices = [
+    { ...page.generalPractice, id: 'drsigridreiter', department: 'general' },
+    { ...page.internalPractice, id: 'drlukasreiter', department: 'internal' }
+  ];
+
+  return (
+    <PageFrame site={site}>
+      <div className="mx-auto max-w-6xl space-y-12 px-5 py-10 md:space-y-16 md:px-8 md:py-16">
+        <header>
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-black/50" data-tina-field={tinaField(page, 'eyebrow')}>{page.eyebrow}</p>
+          <h1 className="mt-3 max-w-3xl text-4xl font-bold leading-tight tracking-tight md:text-6xl" data-tina-field={tinaField(page, 'heading')}>{page.heading}</h1>
+          <p className="mt-5 max-w-2xl leading-7 text-black/65" data-tina-field={tinaField(page, 'intro')}>{page.intro}</p>
+          <a href="#rezeptbestellung" className="mt-4 inline-flex items-center gap-2 font-bold underline underline-offset-4" data-tina-field={tinaField(page, 'jumpLabel')}>{page.jumpLabel} <span aria-hidden="true">↓</span></a>
         </header>
         <div className={`grid items-start gap-8 ${page.guideSteps?.length ? 'md:grid-cols-[1.35fr_1fr] lg:gap-16' : ''}`}>
-          {page.guideSteps?.length > 0 && <PrescriptionGuide page={page} />}
-          <PrescriptionMobileLinks />
+          {page.guideSteps?.length > 0 && <StepGuide page={page} />}
+          <PrescriptionMobileLinks panel={page.mobilePanel} order={page.order} practices={practices} />
         </div>
-        <PrescriptionForms />
-        <aside aria-label="Hinweise zur Rezeptbestellung" className="space-y-4">
+        <PrescriptionForms order={page.order} practices={practices} />
+        <aside aria-label={page.notesLabel} className="space-y-4" data-tina-field={tinaField(page, 'notesLabel')}>
           <div className="grid gap-4 sm:grid-cols-2">
             {page.notes?.map((note, index) => (
               <div key={index} className="rounded-xl border border-black/10 bg-white p-5">
@@ -329,10 +273,14 @@ export function InfoPageClient(props) {
   return (
     <PageFrame site={site}>
       <section data-department={page.department} className="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-24">
-        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-black/50" data-tina-field={tinaField(page, 'eyebrow')}>{page.eyebrow}</p>
-        <h1 className="safe-text mt-4 max-w-4xl font-serif text-4xl md:text-7xl" data-tina-field={tinaField(page, 'heading')}>{page.heading}</h1>
-        <p className="mt-6 max-w-3xl text-xl leading-9 text-black/65" data-tina-field={tinaField(page, 'intro')}>{page.intro}</p>
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
+        {page.heading ? (
+          <header className="mb-12">
+            {page.eyebrow && <p className="text-xs font-semibold uppercase tracking-[0.3em] text-black/50" data-tina-field={tinaField(page, 'eyebrow')}>{page.eyebrow}</p>}
+            <h1 className="safe-text mt-4 max-w-4xl font-serif text-4xl md:text-7xl" data-tina-field={tinaField(page, 'heading')}>{page.heading}</h1>
+            {page.intro && <p className="mt-6 max-w-3xl text-xl leading-9 text-black/65" data-tina-field={tinaField(page, 'intro')}>{page.intro}</p>}
+          </header>
+        ) : <h1 className="sr-only" data-tina-field={tinaField(page, 'title')}>{page.title}</h1>}
+        <div className="grid gap-6 md:grid-cols-2">
           {page.sections.map((section, index) => (
             <article key={`${section.title}-${index}`} data-department={section.department} className="premium-card min-w-0 overflow-hidden rounded-[2rem] border border-black/10 bg-department p-6 shadow-sm">
               <h2 className="safe-text font-serif text-2xl sm:text-3xl" data-tina-field={tinaField(section, 'title')}>{section.title}</h2>

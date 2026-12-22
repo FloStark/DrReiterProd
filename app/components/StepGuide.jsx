@@ -5,10 +5,23 @@ const pictograms = {
   request: 'M4 3h10a2 2 0 0 1 2 2v5 M16 18v2a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z M7 6h4 M8 19h2 M10 14h12 M18 10l4 4-4 4',
   prescription: 'M5 2h9l5 5v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z M14 2v5h5 M11.5 10v6 M8.5 13h6 M8 19h7',
   review: 'M4 3H2v5a5 5 0 0 0 10 0V3h-2 M4 2v3 M10 2v3 M7 13v1a7 7 0 0 0 14 0v-2 M21 12a2 2 0 1 1 0-4 2 2 0 0 1 0 4z',
-  calendar: 'M5 5h14a2 2 0 0 1 2 2v13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a2 2 0 0 1 2-2z M7 3v4 M17 3v4 M3 10h18 M8 15l3 3 5-5'
+  calendar: 'M5 5h14a2 2 0 0 1 2 2v13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a2 2 0 0 1 2-2z M7 3v4 M17 3v4 M3 10h18 M8 15l3 3 5-5',
+  confirm: 'M8 4H5v17h14V4h-3 M9 2h6v4H9z M8 13l3 3 5-6',
+  card: 'M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z M6 9h4v5H6z M13 10h5 M13 14h3',
+  reports: 'M4 6v15h12 M7 3h9l4 4v11H7z M15 3v5h5 M9 13h2l1-3 2 5 1-2h3',
+  medication: 'M6 10l5-5a5 5 0 0 1 7 7l-5 5a5 5 0 0 1-7-7z M9 7l7 7',
+  referral: 'M13 3H5v18h13v-6 M8 8h4 M8 12h3 M14 10l7-7 M16 3h5v5'
 };
 
-export function PrescriptionGuide({ page }) {
+export function Pictogram({ icon }) {
+  return (
+    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      <path d={pictograms[icon]} />
+    </svg>
+  );
+}
+
+export function StepGuide({ page }) {
   return (
     <section>
       <h2 className="text-3xl font-bold tracking-tight" data-tina-field={tinaField(page, 'guideHeading')}>{page.guideHeading}</h2>
@@ -16,13 +29,11 @@ export function PrescriptionGuide({ page }) {
         {page.guideSteps.map((step, index) => (
           <li key={`${step.icon}-${index}`} className="relative flex gap-5 before:absolute before:-bottom-6 before:left-[1.375rem] before:top-11 before:border-l before:border-reiter last:before:hidden" data-tina-field={tinaField(page, 'guideSteps', index)}>
             <span className="relative grid h-11 w-11 shrink-0 place-items-center rounded-full bg-reiter/55" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                <path d={pictograms[step.icon]} />
-              </svg>
+              <Pictogram icon={step.icon} />
               <span className="absolute -bottom-1 -right-1 grid h-5 w-5 place-items-center rounded-full bg-neutral-800 text-xs font-bold text-white">{index + 1}</span>
             </span>
             <div>
-              <h3 className="text-lg font-bold leading-snug"><span className="sr-only">Schritt {index + 1}: </span><span data-tina-field={tinaField(step, 'title')}>{step.title}</span></h3>
+              <h3 className="text-lg font-bold leading-snug"><span className="sr-only">{index + 1}. </span><span data-tina-field={tinaField(step, 'title')}>{step.title}</span></h3>
               <p className="mt-1 leading-6 text-neutral-700" data-tina-field={tinaField(step, 'text')}>{step.text}</p>
             </div>
           </li>

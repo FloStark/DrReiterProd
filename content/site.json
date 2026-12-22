@@ -72,9 +72,7 @@
       "department": "general",
       "children": [
         { "label": "Allgemeinmedizin", "href": "/sigrid-reiter#allgemeinmedizin" },
-        { "label": "Familienmedizin", "href": "/sigrid-reiter#familienmedizin" },
-        { "label": "Vorsorgeuntersuchung", "href": "/sigrid-reiter#vorsorgeuntersuchungen" },
-        { "label": "Impfberatung", "href": "/sigrid-reiter#impfberatung" }
+        { "label": "Vorsorgeuntersuchung", "href": "/sigrid-reiter#vorsorgeuntersuchungen" }
       ]
     },
     {

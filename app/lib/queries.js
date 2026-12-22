@@ -41,12 +41,6 @@ export const homeFields = `
     text
     cards { title text href linkLabel department }
   }
-  ordination {
-    eyebrow
-    title
-    text
-    images { image imagePosition alt }
-  }
   directions {
     eyebrow
     title
@@ -91,6 +85,10 @@ export const bookingFields = `
   heading
   intro
   portalUrl
+  guideHeading
+  guideSteps { icon title text }
+  checklistHeading
+  checklist { icon title text }
 `;
 
 export const prescriptionsFields = `
@@ -100,8 +98,14 @@ export const prescriptionsFields = `
   eyebrow
   heading
   intro
+  jumpLabel
   guideHeading
   guideSteps { icon title text }
+  mobilePanel { heading text }
+  order { heading text providerPrivacyLabel practicePrivacyLabel loadLabel closeLabel directLinkLabel noScriptText }
+  generalPractice { name specialty qrAlt formTitle }
+  internalPractice { name specialty qrAlt formTitle }
+  notesLabel
   notes { title text }
   consultationNote
 `;

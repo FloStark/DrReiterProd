@@ -80,18 +80,6 @@ export const HomePagePartsFragmentDoc = gql`
       linkLabel
     }
   }
-  ordination {
-    __typename
-    eyebrow
-    title
-    text
-    images {
-      __typename
-      image
-      imagePosition
-      alt
-    }
-  }
   directions {
     __typename
     eyebrow
@@ -142,6 +130,20 @@ export const BookingPagePartsFragmentDoc = gql`
   heading
   intro
   portalUrl
+  guideHeading
+  guideSteps {
+    __typename
+    title
+    text
+    icon
+  }
+  checklistHeading
+  checklist {
+    __typename
+    title
+    text
+    icon
+  }
 }
     `;
 export const InfoPagesPartsFragmentDoc = gql`
@@ -197,6 +199,38 @@ export const PrescriptionsPagePartsFragmentDoc = gql`
     text
     icon
   }
+  jumpLabel
+  mobilePanel {
+    __typename
+    heading
+    text
+  }
+  order {
+    __typename
+    heading
+    text
+    providerPrivacyLabel
+    practicePrivacyLabel
+    loadLabel
+    closeLabel
+    directLinkLabel
+    noScriptText
+  }
+  generalPractice {
+    __typename
+    name
+    specialty
+    qrAlt
+    formTitle
+  }
+  internalPractice {
+    __typename
+    name
+    specialty
+    qrAlt
+    formTitle
+  }
+  notesLabel
   notes {
     __typename
     title
