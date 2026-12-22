@@ -9,12 +9,20 @@
   "sections": [
     {
       "title": "Termin vereinbaren",
+      "icon": "calendar",
+      "image": "/uploads/vorsorge/empfang.webp",
+      "imageAlt": "Empfangstheke der Ordination mit zwei Sitzplätzen",
+      "imagePosition": "center",
       "text": "Vereinbaren Sie einen Termin bei Dr. Sigrid Reiter und geben Sie an, dass Sie zur Vorsorgeuntersuchung kommen möchten.",
       "href": "/terminvereinbarung",
       "linkLabel": "Zur Terminvereinbarung"
     },
     {
       "title": "Unterlagen vorbereiten",
+      "icon": "confirm",
+      "image": "/uploads/vorsorge/wartebereich.webp",
+      "imageAlt": "Wartebereich der Ordination mit blauen Stühlen und einem kleinen Tisch",
+      "imagePosition": "center",
       "text": "Legen Sie diese Unterlagen für Ihren Besuch bereit. Wenn eine Blutabnahme geplant ist, erfahren Sie von der Ordination vorab, ob Sie nüchtern kommen sollen.",
       "items": ["Ihre e-card", "Vorhandene Befunde und Arztbriefe", "Eine aktuelle Liste Ihrer Medikamente"],
       "href": "/faq",
@@ -22,14 +30,26 @@
     },
     {
       "title": "Ihre Gesundheit besprechen",
+      "icon": "conversation",
+      "image": "/uploads/vorsorge/sigrid-reiter.webp",
+      "imageAlt": "Dr. Sigrid Reiter, Ärztin für Allgemeinmedizin",
+      "imagePosition": "top",
       "text": "Zu Beginn fragt Dr. Reiter nach Ihren Beschwerden, früheren Erkrankungen, Medikamenten und Erkrankungen in Ihrer Familie. Hier ist auch Zeit für die Fragen, die Sie mitgebracht haben."
     },
     {
       "title": "Körperliche Untersuchung und Labor",
+      "icon": "review",
+      "image": "/uploads/vorsorge/labor.webp",
+      "imageAlt": "Probenröhrchen in einem Ständer im Ordinationslabor",
+      "imagePosition": "center",
       "text": "Nach dem Gespräch untersucht Sie Dr. Reiter körperlich und misst unter anderem Ihren Blutdruck. Sie bespricht mit Ihnen, welche Laborwerte für Sie sinnvoll sind und wann eine Blutabnahme erfolgen soll."
     },
     {
       "title": "Befunde und nächste Schritte besprechen",
+      "icon": "reports",
+      "image": "/uploads/vorsorge/analysegeraet.webp",
+      "imageAlt": "Analysegerät mit Bildschirm im Labor der Ordination",
+      "imagePosition": "center",
       "text": "Sobald die Ergebnisse vorliegen, erklärt Ihnen Dr. Reiter, was die Werte für Sie bedeuten. Gemeinsam besprechen Sie, was Sie im Alltag für Ihre Gesundheit tun können und ob eine Kontrolle oder eine weitere Untersuchung sinnvoll ist."
     }
   ]

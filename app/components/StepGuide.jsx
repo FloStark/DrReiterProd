@@ -7,6 +7,7 @@ const pictograms = {
   review: 'M4 3H2v5a5 5 0 0 0 10 0V3h-2 M4 2v3 M10 2v3 M7 13v1a7 7 0 0 0 14 0v-2 M21 12a2 2 0 1 1 0-4 2 2 0 0 1 0 4z',
   calendar: 'M5 5h14a2 2 0 0 1 2 2v13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a2 2 0 0 1 2-2z M7 3v4 M17 3v4 M3 10h18 M8 15l3 3 5-5',
   confirm: 'M8 4H5v17h14V4h-3 M9 2h6v4H9z M8 13l3 3 5-6',
+  conversation: 'M3 3h13v10H8l-5 4z M19 8h2v13l-5-4h-5v-1 M6 7h7 M6 10h4',
   card: 'M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z M6 9h4v5H6z M13 10h5 M13 14h3',
   reports: 'M4 6v15h12 M7 3h9l4 4v11H7z M15 3v5h5 M9 13h2l1-3 2 5 1-2h3',
   medication: 'M6 10l5-5a5 5 0 0 1 7 7l-5 5a5 5 0 0 1-7-7z M9 7l7 7',

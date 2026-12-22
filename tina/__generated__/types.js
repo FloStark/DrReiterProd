@@ -161,6 +161,10 @@ export const InfoPagesPartsFragmentDoc = gql`
     department
     title
     text
+    image
+    imageAlt
+    imagePosition
+    icon
     items
     href
     linkLabel

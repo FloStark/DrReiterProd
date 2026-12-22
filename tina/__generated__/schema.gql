@@ -491,6 +491,10 @@ type InfoPagesSections {
   department: String
   title: String!
   text: String
+  image: String
+  imageAlt: String
+  imagePosition: String
+  icon: String
   items: [String]
   href: String
   linkLabel: String
@@ -514,6 +518,10 @@ input InfoPagesSectionsFilter {
   department: StringFilter
   title: StringFilter
   text: StringFilter
+  image: ImageFilter
+  imageAlt: StringFilter
+  imagePosition: StringFilter
+  icon: StringFilter
   items: StringFilter
   href: StringFilter
   linkLabel: StringFilter
@@ -1005,6 +1013,10 @@ input InfoPagesSectionsMutation {
   department: String
   title: String
   text: String
+  image: String
+  imageAlt: String
+  imagePosition: String
+  icon: String
   items: [String]
   href: String
   linkLabel: String

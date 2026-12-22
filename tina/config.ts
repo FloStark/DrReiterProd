@@ -120,10 +120,24 @@ const infoPageFields = [
     name: 'sections',
     label: 'Abschnitte',
     list: true,
+    ui: { itemProps: (item) => ({ label: item.title }) },
     fields: [
       departmentField,
       { type: 'string', name: 'title', label: 'Titel', required: true },
       { type: 'string', name: 'text', label: 'Text', ui: { component: 'textarea' } },
+      { type: 'image', name: 'image', label: 'Foto' },
+      { type: 'string', name: 'imageAlt', label: 'Alternativtext des Fotos' },
+      imagePositionField,
+      {
+        type: 'string', name: 'icon', label: 'Piktogramm', options: [
+          { value: '', label: 'Kein Piktogramm' },
+          { value: 'calendar', label: 'Kalender' },
+          { value: 'confirm', label: 'Checkliste' },
+          { value: 'conversation', label: 'Gespräch' },
+          { value: 'review', label: 'Stethoskop' },
+          { value: 'reports', label: 'Befunde' }
+        ]
+      },
       { type: 'string', name: 'items', label: 'Punkte', list: true },
       { type: 'string', name: 'href', label: 'Link' },
       { type: 'string', name: 'linkLabel', label: 'Link-Text' }

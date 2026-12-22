@@ -133,7 +133,7 @@ export const infoFields = `
   eyebrow
   heading
   intro
-  sections { title text items href linkLabel department }
+  sections { title text image imageAlt imagePosition icon items href linkLabel department }
 `;
 
 export const faqFields = `

@@ -9,6 +9,7 @@ import { isSiteLinkVisible } from '../lib/site-links';
 export function Header({ site }) {
   const [open, setOpen] = useState(false);
   const [submenu, setSubmenu] = useState(null);
+  const [hiddenOnScroll, setHiddenOnScroll] = useState(false);
   const header = useRef(null);
   const menuButton = useRef(null);
   const pathname = usePathname().replace(/\/$/, '') || '/';
@@ -24,6 +25,24 @@ export function Header({ site }) {
     setOpen(false);
     setSubmenu(null);
   }
+
+  useEffect(() => {
+    let previousY = window.scrollY;
+    const onScroll = () => {
+      const maxY = document.documentElement.scrollHeight - window.innerHeight;
+      const y = Math.max(0, Math.min(window.scrollY, maxY));
+      if (y > 0 && Math.abs(y - previousY) < 6) return;
+      const scrollingDown = y > previousY;
+      previousY = y;
+
+      const bar = header.current;
+      const shouldHide = scrollingDown && y > bar.offsetHeight && !open && !bar.querySelector(':focus-visible');
+      setHiddenOnScroll(shouldHide);
+      if (shouldHide) setSubmenu(null);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [open]);
 
   useEffect(() => {
     if (!open && submenu === null) return;
@@ -48,7 +67,7 @@ export function Header({ site }) {
   }, [open, submenu]);
 
   return (
-    <header ref={header} className="site-header relative z-40 border-b border-neutral-200 bg-white" onBlur={(event) => {
+    <header ref={header} className={`site-header sticky top-0 z-40 border-b border-neutral-200 bg-white motion-safe:transition-transform motion-safe:duration-200 ${hiddenOnScroll ? '-translate-y-full' : ''}`} onFocusCapture={() => setHiddenOnScroll(false)} onBlur={(event) => {
       if (!event.currentTarget.contains(event.relatedTarget)) closeMenus();
     }}>
       <div className="mx-auto flex min-h-[4.25rem] max-w-screen-2xl items-center gap-3 px-5 py-3 md:min-h-20 md:px-8 xl:gap-5">

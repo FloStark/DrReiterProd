@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { tinaField, useTina } from 'tinacms/dist/react';
 import { PageFrame } from './Shell';
 import { AppointmentChecklist, BookingOptions } from './BookingOptions';
-import { StepGuide } from './StepGuide';
+import { Pictogram, StepGuide } from './StepGuide';
 import { PrescriptionForms, PrescriptionMobileLinks } from './PrescriptionForms';
 import { isSiteLinkVisible } from '../lib/site-links';
 
@@ -284,25 +284,35 @@ export function InfoPageClient({ stepByStep = false, ...props }) {
         ) : <h1 className="sr-only" data-tina-field={tinaField(page, 'title')}>{page.title}</h1>}
         <SectionList role={stepByStep ? 'list' : undefined} className={stepByStep ? 'space-y-5' : 'grid gap-6 md:grid-cols-2'}>
           {page.sections?.map((section, index) => (
-            <SectionItem key={`${section.title}-${index}`} data-department={section.department} className="premium-card min-w-0 overflow-hidden rounded-[2rem] border border-black/10 bg-department p-6 shadow-sm">
-              {stepByStep && <span className="mb-3 inline-block rounded-full bg-white px-3 py-1 text-sm font-bold">Schritt {index + 1}</span>}
-              <h2 className="safe-text font-serif text-2xl sm:text-3xl" data-tina-field={tinaField(section, 'title')}>{section.title}</h2>
-              {section.text && <p className="mt-4 leading-7 text-black/65" data-tina-field={tinaField(section, 'text')}>{section.text}</p>}
-              {section.items?.length > 0 && (
-                <ul className="mt-5 grid gap-3">
-                  {section.items.map((item, itemIndex) => (
-                    <li key={item} className="flex gap-3 rounded-2xl bg-department-item px-4 py-3" data-tina-field={tinaField(section, 'items', itemIndex)}>
-                      <span className="service-dot mt-2" aria-hidden="true" />
-                      <span className="safe-text min-w-0">{item}</span>
-                    </li>
-                  ))}
-                </ul>
+            <SectionItem key={`${section.title}-${index}`} data-department={section.department} className={`premium-card min-w-0 overflow-hidden rounded-[2rem] border border-black/10 bg-department p-6 shadow-sm ${section.image ? 'grid items-center gap-5 md:grid-cols-[minmax(0,1fr)_32%]' : ''}`}>
+              <div>
+                {(stepByStep || section.icon) && (
+                  <span className="mb-3 inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-sm font-bold">
+                    {section.icon && <span data-tina-field={tinaField(section, 'icon')}><Pictogram icon={section.icon} /></span>}
+                    {stepByStep && `Schritt ${index + 1}`}
+                  </span>
+                )}
+                <h2 className="safe-text font-serif text-2xl sm:text-3xl" data-tina-field={tinaField(section, 'title')}>{section.title}</h2>
+                {section.text && <p className="mt-4 leading-7 text-black/65" data-tina-field={tinaField(section, 'text')}>{section.text}</p>}
+                {section.items?.length > 0 && (
+                  <ul className="mt-5 grid gap-3">
+                    {section.items.map((item, itemIndex) => (
+                      <li key={item} className="flex gap-3 rounded-2xl bg-department-item px-4 py-3" data-tina-field={tinaField(section, 'items', itemIndex)}>
+                        <span className="service-dot mt-2" aria-hidden="true" />
+                        <span className="safe-text min-w-0">{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {isSiteLinkVisible(site, section.href) && (
+                  <Link href={section.href} className="mt-6 inline-flex rounded-full bg-black px-5 py-3 text-sm font-semibold uppercase tracking-[0.16em] text-white" data-tina-field={tinaField(section, 'linkLabel')}>
+                    {section.linkLabel}
+                  </Link>
+                )}
+              </div>
+              {section.image && (
+                <img src={section.image} alt={section.imageAlt || ''} loading="lazy" decoding="async" className="aspect-[4/3] w-full rounded-2xl object-cover" style={{ objectPosition: section.imagePosition || 'center' }} data-tina-field={tinaField(section, 'image')} />
               )}
-              {isSiteLinkVisible(site, section.href) ? (
-                <Link href={section.href} className="mt-6 inline-flex rounded-full bg-black px-5 py-3 text-sm font-semibold uppercase tracking-[0.16em] text-white" data-tina-field={tinaField(section, 'linkLabel')}>
-                  {section.linkLabel}
-                </Link>
-              ) : null}
             </SectionItem>
           ))}
         </SectionList>
