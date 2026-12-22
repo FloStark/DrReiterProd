@@ -16,6 +16,7 @@ export const SiteSettingsPartsFragmentDoc = gql`
   brandLabel
   logo
   favicon
+  showFaq
   vacationPopup {
     __typename
     enabled
@@ -189,11 +190,19 @@ export const PrescriptionsPagePartsFragmentDoc = gql`
   eyebrow
   heading
   intro
-  steps
-  doctorOptions
-  searchPlaceholder
-  emptySelectionText
-  emptyListText
+  guideHeading
+  guideSteps {
+    __typename
+    title
+    text
+    icon
+  }
+  notes {
+    __typename
+    title
+    text
+  }
+  consultationNote
 }
     `;
 export const ContactPagePartsFragmentDoc = gql`

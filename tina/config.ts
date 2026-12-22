@@ -1,4 +1,5 @@
 import { defineConfig } from 'tinacms';
+import { showFaq } from '../content/site.json';
 
 const branch = process.env.GITHUB_BRANCH || process.env.HEAD || 'main';
 const clientId = process.env.NEXT_PUBLIC_TINA_CLIENT_ID || 'a7f121a6-ef75-447d-bd19-ea1b25d3d4e2';
@@ -192,6 +193,7 @@ export default defineConfig({
           { type: 'string', name: 'brandLabel', label: 'Header Title', required: true },
           { type: 'image', name: 'logo', label: 'Header Logo' },
           { type: 'image', name: 'favicon', label: 'Favicon' },
+          { type: 'boolean', name: 'showFaq', label: 'FAQ auf der Website anzeigen', description: 'Schaltet die FAQ-Seite, ihre Links und den Sitemap-Eintrag gemeinsam ein oder aus.' },
           { type: 'object', name: 'vacationPopup', label: 'Urlaubsvertretungs-Popup', fields: vacationPopupFields },
           { type: 'object', name: 'navigation', label: 'Navigation', list: true, fields: navigationFields }
         ]
@@ -314,7 +316,7 @@ export default defineConfig({
         path: 'content/pages',
         format: 'json',
         match: { include: 'faq' },
-        ui: { router: () => '/faq' },
+        ui: { router: () => showFaq ? '/faq' : undefined },
         fields: faqPageFields
       },
       {
@@ -330,11 +332,33 @@ export default defineConfig({
           { type: 'string', name: 'eyebrow', label: 'Eyebrow' },
           { type: 'string', name: 'heading', label: 'Überschrift', required: true },
           { type: 'string', name: 'intro', label: 'Intro', ui: { component: 'textarea' } },
-          { type: 'string', name: 'steps', label: 'Abschnitte', list: true },
-          { type: 'string', name: 'doctorOptions', label: 'Arztoptionen', list: true },
-          { type: 'string', name: 'searchPlaceholder', label: 'Suchfeld Placeholder' },
-          { type: 'string', name: 'emptySelectionText', label: 'Text ohne Medikament' },
-          { type: 'string', name: 'emptyListText', label: 'Text ohne Liste' }
+          { type: 'string', name: 'guideHeading', label: 'Überschrift der Anleitung' },
+          {
+            type: 'object', name: 'guideSteps', label: 'Anleitungsschritte', list: true,
+            ui: { itemProps: (step) => ({ label: step.title }) },
+            fields: [
+              { type: 'string', name: 'title', label: 'Schritttitel', required: true },
+              { type: 'string', name: 'text', label: 'Beschreibung', required: true, ui: { component: 'textarea' } },
+              {
+                type: 'string', name: 'icon', label: 'Piktogramm', required: true,
+                options: [
+                  { value: 'scan', label: 'QR-Code' },
+                  { value: 'request', label: 'Online-Anforderung' },
+                  { value: 'prescription', label: 'Verordnung' },
+                  { value: 'review', label: 'Ärztliche Prüfung' },
+                  { value: 'calendar', label: 'Kalender' }
+                ]
+              }
+            ]
+          },
+          {
+            type: 'object', name: 'notes', label: 'Hinweise unter den Formularen', list: true,
+            fields: [
+              { type: 'string', name: 'title', label: 'Titel', required: true },
+              { type: 'string', name: 'text', label: 'Text', ui: { component: 'textarea' } }
+            ]
+          },
+          { type: 'string', name: 'consultationNote', label: 'Hinweis zum ärztlichen Gespräch', ui: { component: 'textarea' } }
         ]
       },
       {

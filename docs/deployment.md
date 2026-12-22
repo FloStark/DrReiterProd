@@ -13,7 +13,7 @@ Unter **Settings → Secrets and variables → Actions → Repository secrets** 
 
 Die öffentliche Tina-Client-ID ist in `tina/config.ts` hinterlegt. Bei Bedarf lässt sie sich mit dem Secret `NEXT_PUBLIC_TINA_CLIENT_ID` überschreiben.
 
-Der Build-Befehl `NETCUP_EXPORT=1 npm run build:strict` erzeugt `out/`. Nur dessen Inhalt wird per FTPS hochgeladen. Unter `/admin/` liegt der TinaCMS-Editor. Die Rezeptbestellung verwendet die eingebetteten Rezeptblock-Widgets; der separate Next.js-Endpunkt `/api/rezeptbestellung` wird nur im Node-Serverbetrieb bereitgestellt.
+Der Build-Befehl `NETCUP_EXPORT=1 npm run build:strict` erzeugt `out/`. Nur dessen Inhalt wird per FTPS hochgeladen. Unter `/admin/` liegt der TinaCMS-Editor. Die Rezeptbestellung lädt das gewählte Rezeptblock-Formular per Klick; der separate Next.js-Endpunkt `/api/rezeptbestellung` wird nur im Node-Serverbetrieb bereitgestellt.
 
 ## Parallelbetrieb mit Netlify
 

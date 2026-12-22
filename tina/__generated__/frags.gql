@@ -8,6 +8,7 @@ fragment SiteSettingsParts on SiteSettings {
   brandLabel
   logo
   favicon
+  showFaq
   vacationPopup {
     __typename
     enabled
@@ -175,11 +176,19 @@ fragment PrescriptionsPageParts on PrescriptionsPage {
   eyebrow
   heading
   intro
-  steps
-  doctorOptions
-  searchPlaceholder
-  emptySelectionText
-  emptyListText
+  guideHeading
+  guideSteps {
+    __typename
+    title
+    text
+    icon
+  }
+  notes {
+    __typename
+    title
+    text
+  }
+  consultationNote
 }
 
 fragment ContactPageParts on ContactPage {

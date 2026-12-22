@@ -1,0 +1,33 @@
+import { tinaField } from 'tinacms/dist/react';
+
+const pictograms = {
+  scan: 'M3 3h6v6H3z M15 3h6v6h-6z M3 15h6v6H3z M15 14v3h3v4h3v-4 M12 11v2h2 M20 12h1 M12 20v1',
+  request: 'M4 3h10a2 2 0 0 1 2 2v5 M16 18v2a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z M7 6h4 M8 19h2 M10 14h12 M18 10l4 4-4 4',
+  prescription: 'M5 2h9l5 5v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z M14 2v5h5 M11.5 10v6 M8.5 13h6 M8 19h7',
+  review: 'M4 3H2v5a5 5 0 0 0 10 0V3h-2 M4 2v3 M10 2v3 M7 13v1a7 7 0 0 0 14 0v-2 M21 12a2 2 0 1 1 0-4 2 2 0 0 1 0 4z',
+  calendar: 'M5 5h14a2 2 0 0 1 2 2v13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a2 2 0 0 1 2-2z M7 3v4 M17 3v4 M3 10h18 M8 15l3 3 5-5'
+};
+
+export function PrescriptionGuide({ page }) {
+  return (
+    <section>
+      <h2 className="text-3xl font-bold tracking-tight" data-tina-field={tinaField(page, 'guideHeading')}>{page.guideHeading}</h2>
+      <ol className="mt-6 space-y-6" role="list">
+        {page.guideSteps.map((step, index) => (
+          <li key={`${step.icon}-${index}`} className="relative flex gap-5 before:absolute before:-bottom-6 before:left-[1.375rem] before:top-11 before:border-l before:border-reiter last:before:hidden" data-tina-field={tinaField(page, 'guideSteps', index)}>
+            <span className="relative grid h-11 w-11 shrink-0 place-items-center rounded-full bg-reiter/55" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                <path d={pictograms[step.icon]} />
+              </svg>
+              <span className="absolute -bottom-1 -right-1 grid h-5 w-5 place-items-center rounded-full bg-neutral-800 text-xs font-bold text-white">{index + 1}</span>
+            </span>
+            <div>
+              <h3 className="text-lg font-bold leading-snug"><span className="sr-only">Schritt {index + 1}: </span><span data-tina-field={tinaField(step, 'title')}>{step.title}</span></h3>
+              <p className="mt-1 leading-6 text-neutral-700" data-tina-field={tinaField(step, 'text')}>{step.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}

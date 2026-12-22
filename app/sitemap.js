@@ -1,5 +1,6 @@
 import { getSite } from './lib/content';
 import { absoluteUrl } from './lib/seo';
+import { isSiteLinkVisible } from './lib/site-links';
 
 export const dynamic = 'force-static';
 
@@ -22,7 +23,7 @@ export default function sitemap() {
   const site = getSite();
   const lastModified = new Date();
 
-  return routes.map((route) => ({
+  return routes.filter((route) => isSiteLinkVisible(site, route.path)).map((route) => ({
     url: absoluteUrl(site, route.path),
     lastModified,
     changeFrequency: route.changeFrequency,

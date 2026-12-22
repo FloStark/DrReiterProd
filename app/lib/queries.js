@@ -7,6 +7,7 @@ export const siteFields = `
   brandLabel
   logo
   favicon
+  showFaq
   vacationPopup {
     enabled
     endDate
@@ -99,11 +100,10 @@ export const prescriptionsFields = `
   eyebrow
   heading
   intro
-  steps
-  doctorOptions
-  searchPlaceholder
-  emptySelectionText
-  emptyListText
+  guideHeading
+  guideSteps { icon title text }
+  notes { title text }
+  consultationNote
 `;
 
 export const contactFields = `

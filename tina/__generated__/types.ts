@@ -355,6 +355,7 @@ export type SiteSettings = Node & Document & {
   brandLabel: Scalars['String']['output'];
   logo?: Maybe<Scalars['String']['output']>;
   favicon?: Maybe<Scalars['String']['output']>;
+  showFaq?: Maybe<Scalars['Boolean']['output']>;
   vacationPopup?: Maybe<SiteSettingsVacationPopup>;
   navigation?: Maybe<Array<Maybe<SiteSettingsNavigation>>>;
   id: Scalars['ID']['output'];
@@ -427,6 +428,7 @@ export type SiteSettingsFilter = {
   brandLabel?: InputMaybe<StringFilter>;
   logo?: InputMaybe<ImageFilter>;
   favicon?: InputMaybe<ImageFilter>;
+  showFaq?: InputMaybe<BooleanFilter>;
   vacationPopup?: InputMaybe<SiteSettingsVacationPopupFilter>;
   navigation?: InputMaybe<SiteSettingsNavigationFilter>;
 };
@@ -808,6 +810,19 @@ export type FaqPageConnection = Connection & {
   edges?: Maybe<Array<Maybe<FaqPageConnectionEdges>>>;
 };
 
+export type PrescriptionsPageGuideSteps = {
+  __typename?: 'PrescriptionsPageGuideSteps';
+  title: Scalars['String']['output'];
+  text: Scalars['String']['output'];
+  icon: Scalars['String']['output'];
+};
+
+export type PrescriptionsPageNotes = {
+  __typename?: 'PrescriptionsPageNotes';
+  title: Scalars['String']['output'];
+  text?: Maybe<Scalars['String']['output']>;
+};
+
 export type PrescriptionsPage = Node & Document & {
   __typename?: 'PrescriptionsPage';
   title: Scalars['String']['output'];
@@ -816,14 +831,24 @@ export type PrescriptionsPage = Node & Document & {
   eyebrow?: Maybe<Scalars['String']['output']>;
   heading: Scalars['String']['output'];
   intro?: Maybe<Scalars['String']['output']>;
-  steps?: Maybe<Array<Maybe<Scalars['String']['output']>>>;
-  doctorOptions?: Maybe<Array<Maybe<Scalars['String']['output']>>>;
-  searchPlaceholder?: Maybe<Scalars['String']['output']>;
-  emptySelectionText?: Maybe<Scalars['String']['output']>;
-  emptyListText?: Maybe<Scalars['String']['output']>;
+  guideHeading?: Maybe<Scalars['String']['output']>;
+  guideSteps?: Maybe<Array<Maybe<PrescriptionsPageGuideSteps>>>;
+  notes?: Maybe<Array<Maybe<PrescriptionsPageNotes>>>;
+  consultationNote?: Maybe<Scalars['String']['output']>;
   id: Scalars['ID']['output'];
   _sys: SystemInfo;
   _values: Scalars['JSON']['output'];
+};
+
+export type PrescriptionsPageGuideStepsFilter = {
+  title?: InputMaybe<StringFilter>;
+  text?: InputMaybe<StringFilter>;
+  icon?: InputMaybe<StringFilter>;
+};
+
+export type PrescriptionsPageNotesFilter = {
+  title?: InputMaybe<StringFilter>;
+  text?: InputMaybe<StringFilter>;
 };
 
 export type PrescriptionsPageFilter = {
@@ -833,11 +858,10 @@ export type PrescriptionsPageFilter = {
   eyebrow?: InputMaybe<StringFilter>;
   heading?: InputMaybe<StringFilter>;
   intro?: InputMaybe<StringFilter>;
-  steps?: InputMaybe<StringFilter>;
-  doctorOptions?: InputMaybe<StringFilter>;
-  searchPlaceholder?: InputMaybe<StringFilter>;
-  emptySelectionText?: InputMaybe<StringFilter>;
-  emptyListText?: InputMaybe<StringFilter>;
+  guideHeading?: InputMaybe<StringFilter>;
+  guideSteps?: InputMaybe<PrescriptionsPageGuideStepsFilter>;
+  notes?: InputMaybe<PrescriptionsPageNotesFilter>;
+  consultationNote?: InputMaybe<StringFilter>;
 };
 
 export type PrescriptionsPageConnectionEdges = {
@@ -1177,6 +1201,7 @@ export type SiteSettingsMutation = {
   brandLabel?: InputMaybe<Scalars['String']['input']>;
   logo?: InputMaybe<Scalars['String']['input']>;
   favicon?: InputMaybe<Scalars['String']['input']>;
+  showFaq?: InputMaybe<Scalars['Boolean']['input']>;
   vacationPopup?: InputMaybe<SiteSettingsVacationPopupMutation>;
   navigation?: InputMaybe<Array<InputMaybe<SiteSettingsNavigationMutation>>>;
 };
@@ -1316,6 +1341,17 @@ export type FaqPageMutation = {
   faqs?: InputMaybe<Array<InputMaybe<FaqPageFaqsMutation>>>;
 };
 
+export type PrescriptionsPageGuideStepsMutation = {
+  title?: InputMaybe<Scalars['String']['input']>;
+  text?: InputMaybe<Scalars['String']['input']>;
+  icon?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type PrescriptionsPageNotesMutation = {
+  title?: InputMaybe<Scalars['String']['input']>;
+  text?: InputMaybe<Scalars['String']['input']>;
+};
+
 export type PrescriptionsPageMutation = {
   title?: InputMaybe<Scalars['String']['input']>;
   seoTitle?: InputMaybe<Scalars['String']['input']>;
@@ -1323,11 +1359,10 @@ export type PrescriptionsPageMutation = {
   eyebrow?: InputMaybe<Scalars['String']['input']>;
   heading?: InputMaybe<Scalars['String']['input']>;
   intro?: InputMaybe<Scalars['String']['input']>;
-  steps?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-  doctorOptions?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-  searchPlaceholder?: InputMaybe<Scalars['String']['input']>;
-  emptySelectionText?: InputMaybe<Scalars['String']['input']>;
-  emptyListText?: InputMaybe<Scalars['String']['input']>;
+  guideHeading?: InputMaybe<Scalars['String']['input']>;
+  guideSteps?: InputMaybe<Array<InputMaybe<PrescriptionsPageGuideStepsMutation>>>;
+  notes?: InputMaybe<Array<InputMaybe<PrescriptionsPageNotesMutation>>>;
+  consultationNote?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type ContactPageAccessMutation = {
@@ -1424,6 +1459,7 @@ export type SiteSettingsFilter = {
   brandLabel?: StringFilter | null | undefined;
   logo?: ImageFilter | null | undefined;
   favicon?: ImageFilter | null | undefined;
+  showFaq?: BooleanFilter | null | undefined;
   vacationPopup?: SiteSettingsVacationPopupFilter | null | undefined;
   navigation?: SiteSettingsNavigationFilter | null | undefined;
 };
@@ -1563,6 +1599,17 @@ export type FaqPageFilter = {
   faqs?: FaqPageFaqsFilter | null | undefined;
 };
 
+export type PrescriptionsPageGuideStepsFilter = {
+  title?: StringFilter | null | undefined;
+  text?: StringFilter | null | undefined;
+  icon?: StringFilter | null | undefined;
+};
+
+export type PrescriptionsPageNotesFilter = {
+  title?: StringFilter | null | undefined;
+  text?: StringFilter | null | undefined;
+};
+
 export type PrescriptionsPageFilter = {
   title?: StringFilter | null | undefined;
   seoTitle?: StringFilter | null | undefined;
@@ -1570,11 +1617,10 @@ export type PrescriptionsPageFilter = {
   eyebrow?: StringFilter | null | undefined;
   heading?: StringFilter | null | undefined;
   intro?: StringFilter | null | undefined;
-  steps?: StringFilter | null | undefined;
-  doctorOptions?: StringFilter | null | undefined;
-  searchPlaceholder?: StringFilter | null | undefined;
-  emptySelectionText?: StringFilter | null | undefined;
-  emptyListText?: StringFilter | null | undefined;
+  guideHeading?: StringFilter | null | undefined;
+  guideSteps?: PrescriptionsPageGuideStepsFilter | null | undefined;
+  notes?: PrescriptionsPageNotesFilter | null | undefined;
+  consultationNote?: StringFilter | null | undefined;
 };
 
 export type ContactPageAccessFilter = {
@@ -1606,7 +1652,7 @@ export type LegalPagesFilter = {
   body?: StringFilter | null | undefined;
 };
 
-export type SiteSettingsPartsFragment = { __typename: 'SiteSettings', siteTitle: string, siteUrl: string, defaultDescription: string | null, keywords: Array<string | null> | null, socialImage: string | null, brandLabel: string, logo: string | null, favicon: string | null, vacationPopup: { __typename: 'SiteSettingsVacationPopup', enabled: boolean | null, endDate: string | null, title: string | null, lines: Array<{ __typename: 'SiteSettingsVacationPopupLines', segments: Array<{ __typename: 'SiteSettingsVacationPopupLinesSegments', text: string, bold: boolean | null, red: boolean | null } | null> | null } | null> | null } | null, navigation: Array<{ __typename: 'SiteSettingsNavigation', label: string, href: string, department: string | null, children: Array<{ __typename: 'SiteSettingsNavigationChildren', label: string, href: string } | null> | null } | null> | null };
+export type SiteSettingsPartsFragment = { __typename: 'SiteSettings', siteTitle: string, siteUrl: string, defaultDescription: string | null, keywords: Array<string | null> | null, socialImage: string | null, brandLabel: string, logo: string | null, favicon: string | null, showFaq: boolean | null, vacationPopup: { __typename: 'SiteSettingsVacationPopup', enabled: boolean | null, endDate: string | null, title: string | null, lines: Array<{ __typename: 'SiteSettingsVacationPopupLines', segments: Array<{ __typename: 'SiteSettingsVacationPopupLinesSegments', text: string, bold: boolean | null, red: boolean | null } | null> | null } | null> | null } | null, navigation: Array<{ __typename: 'SiteSettingsNavigation', label: string, href: string, department: string | null, children: Array<{ __typename: 'SiteSettingsNavigationChildren', label: string, href: string } | null> | null } | null> | null };
 
 export type HomePagePartsFragment = { __typename: 'HomePage', title: string, seoTitle: string | null, seoDescription: string | null, doctors: Array<{ __typename: 'HomePageDoctors', department: string | null, name: string, initials: string, specialty: string, photo: string | null, photoPosition: string | null, href: string, servicesTitle: string | null, services: Array<string | null> | null, openingHours: string | null, phoneLabel: string | null, phoneHref: string | null } | null> | null, focusAreas: { __typename: 'HomePageFocusAreas', eyebrow: string | null, title: string, text: string | null, cards: Array<{ __typename: 'HomePageFocusAreasCards', department: string | null, title: string, text: string | null, href: string | null, linkLabel: string | null } | null> | null } | null, ordination: { __typename: 'HomePageOrdination', eyebrow: string | null, title: string, text: string | null, images: Array<{ __typename: 'HomePageOrdinationImages', image: string | null, imagePosition: string | null, alt: string | null } | null> | null } | null, directions: { __typename: 'HomePageDirections', eyebrow: string | null, title: string, text: string | null, mapTitle: string | null, mapQuery: string | null } | null };
 
@@ -1618,7 +1664,7 @@ export type InfoPagesPartsFragment = { __typename: 'InfoPages', department: stri
 
 export type FaqPagePartsFragment = { __typename: 'FaqPage', title: string, seoTitle: string | null, seoDescription: string | null, eyebrow: string | null, heading: string, intro: string | null, faqs: Array<{ __typename: 'FaqPageFaqs', question: string, answer: string | null } | null> | null };
 
-export type PrescriptionsPagePartsFragment = { __typename: 'PrescriptionsPage', title: string, seoTitle: string | null, seoDescription: string | null, eyebrow: string | null, heading: string, intro: string | null, steps: Array<string | null> | null, doctorOptions: Array<string | null> | null, searchPlaceholder: string | null, emptySelectionText: string | null, emptyListText: string | null };
+export type PrescriptionsPagePartsFragment = { __typename: 'PrescriptionsPage', title: string, seoTitle: string | null, seoDescription: string | null, eyebrow: string | null, heading: string, intro: string | null, guideHeading: string | null, consultationNote: string | null, guideSteps: Array<{ __typename: 'PrescriptionsPageGuideSteps', title: string, text: string, icon: string } | null> | null, notes: Array<{ __typename: 'PrescriptionsPageNotes', title: string, text: string | null } | null> | null };
 
 export type ContactPagePartsFragment = { __typename: 'ContactPage', title: string, seoTitle: string | null, seoDescription: string | null, eyebrow: string | null, heading: string, addressLines: Array<string | null> | null, phoneLabel: string | null, phoneHref: string | null, email: string | null, mapTitle: string | null, mapQuery: string | null, access: { __typename: 'ContactPageAccess', title: string | null, text: string | null, items: Array<string | null> | null } | null };
 
@@ -1629,7 +1675,7 @@ export type SiteSettingsQueryVariables = Exact<{
 }>;
 
 
-export type SiteSettingsQuery = { siteSettings: { __typename: 'SiteSettings', id: string, siteTitle: string, siteUrl: string, defaultDescription: string | null, keywords: Array<string | null> | null, socialImage: string | null, brandLabel: string, logo: string | null, favicon: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, vacationPopup: { __typename: 'SiteSettingsVacationPopup', enabled: boolean | null, endDate: string | null, title: string | null, lines: Array<{ __typename: 'SiteSettingsVacationPopupLines', segments: Array<{ __typename: 'SiteSettingsVacationPopupLinesSegments', text: string, bold: boolean | null, red: boolean | null } | null> | null } | null> | null } | null, navigation: Array<{ __typename: 'SiteSettingsNavigation', label: string, href: string, department: string | null, children: Array<{ __typename: 'SiteSettingsNavigationChildren', label: string, href: string } | null> | null } | null> | null } };
+export type SiteSettingsQuery = { siteSettings: { __typename: 'SiteSettings', id: string, siteTitle: string, siteUrl: string, defaultDescription: string | null, keywords: Array<string | null> | null, socialImage: string | null, brandLabel: string, logo: string | null, favicon: string | null, showFaq: boolean | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, vacationPopup: { __typename: 'SiteSettingsVacationPopup', enabled: boolean | null, endDate: string | null, title: string | null, lines: Array<{ __typename: 'SiteSettingsVacationPopupLines', segments: Array<{ __typename: 'SiteSettingsVacationPopupLinesSegments', text: string, bold: boolean | null, red: boolean | null } | null> | null } | null> | null } | null, navigation: Array<{ __typename: 'SiteSettingsNavigation', label: string, href: string, department: string | null, children: Array<{ __typename: 'SiteSettingsNavigationChildren', label: string, href: string } | null> | null } | null> | null } };
 
 export type SiteSettingsConnectionQueryVariables = Exact<{
   before?: string | null | undefined;
@@ -1641,7 +1687,7 @@ export type SiteSettingsConnectionQueryVariables = Exact<{
 }>;
 
 
-export type SiteSettingsConnectionQuery = { siteSettingsConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'SiteSettings', id: string, siteTitle: string, siteUrl: string, defaultDescription: string | null, keywords: Array<string | null> | null, socialImage: string | null, brandLabel: string, logo: string | null, favicon: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, vacationPopup: { __typename: 'SiteSettingsVacationPopup', enabled: boolean | null, endDate: string | null, title: string | null, lines: Array<{ __typename: 'SiteSettingsVacationPopupLines', segments: Array<{ __typename: 'SiteSettingsVacationPopupLinesSegments', text: string, bold: boolean | null, red: boolean | null } | null> | null } | null> | null } | null, navigation: Array<{ __typename: 'SiteSettingsNavigation', label: string, href: string, department: string | null, children: Array<{ __typename: 'SiteSettingsNavigationChildren', label: string, href: string } | null> | null } | null> | null } | null } | null> | null } };
+export type SiteSettingsConnectionQuery = { siteSettingsConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'SiteSettings', id: string, siteTitle: string, siteUrl: string, defaultDescription: string | null, keywords: Array<string | null> | null, socialImage: string | null, brandLabel: string, logo: string | null, favicon: string | null, showFaq: boolean | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, vacationPopup: { __typename: 'SiteSettingsVacationPopup', enabled: boolean | null, endDate: string | null, title: string | null, lines: Array<{ __typename: 'SiteSettingsVacationPopupLines', segments: Array<{ __typename: 'SiteSettingsVacationPopupLinesSegments', text: string, bold: boolean | null, red: boolean | null } | null> | null } | null> | null } | null, navigation: Array<{ __typename: 'SiteSettingsNavigation', label: string, href: string, department: string | null, children: Array<{ __typename: 'SiteSettingsNavigationChildren', label: string, href: string } | null> | null } | null> | null } | null } | null> | null } };
 
 export type HomePageQueryVariables = Exact<{
   relativePath: string;
@@ -1743,7 +1789,7 @@ export type PrescriptionsPageQueryVariables = Exact<{
 }>;
 
 
-export type PrescriptionsPageQuery = { prescriptionsPage: { __typename: 'PrescriptionsPage', id: string, title: string, seoTitle: string | null, seoDescription: string | null, eyebrow: string | null, heading: string, intro: string | null, steps: Array<string | null> | null, doctorOptions: Array<string | null> | null, searchPlaceholder: string | null, emptySelectionText: string | null, emptyListText: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string } } };
+export type PrescriptionsPageQuery = { prescriptionsPage: { __typename: 'PrescriptionsPage', id: string, title: string, seoTitle: string | null, seoDescription: string | null, eyebrow: string | null, heading: string, intro: string | null, guideHeading: string | null, consultationNote: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, guideSteps: Array<{ __typename: 'PrescriptionsPageGuideSteps', title: string, text: string, icon: string } | null> | null, notes: Array<{ __typename: 'PrescriptionsPageNotes', title: string, text: string | null } | null> | null } };
 
 export type PrescriptionsPageConnectionQueryVariables = Exact<{
   before?: string | null | undefined;
@@ -1755,7 +1801,7 @@ export type PrescriptionsPageConnectionQueryVariables = Exact<{
 }>;
 
 
-export type PrescriptionsPageConnectionQuery = { prescriptionsPageConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'PrescriptionsPage', id: string, title: string, seoTitle: string | null, seoDescription: string | null, eyebrow: string | null, heading: string, intro: string | null, steps: Array<string | null> | null, doctorOptions: Array<string | null> | null, searchPlaceholder: string | null, emptySelectionText: string | null, emptyListText: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string } } | null } | null> | null } };
+export type PrescriptionsPageConnectionQuery = { prescriptionsPageConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'PrescriptionsPage', id: string, title: string, seoTitle: string | null, seoDescription: string | null, eyebrow: string | null, heading: string, intro: string | null, guideHeading: string | null, consultationNote: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, guideSteps: Array<{ __typename: 'PrescriptionsPageGuideSteps', title: string, text: string, icon: string } | null> | null, notes: Array<{ __typename: 'PrescriptionsPageNotes', title: string, text: string | null } | null> | null } | null } | null> | null } };
 
 export type ContactPageQueryVariables = Exact<{
   relativePath: string;
@@ -1806,6 +1852,7 @@ export const SiteSettingsPartsFragmentDoc = gql`
   brandLabel
   logo
   favicon
+  showFaq
   vacationPopup {
     __typename
     enabled
@@ -1979,11 +2026,19 @@ export const PrescriptionsPagePartsFragmentDoc = gql`
   eyebrow
   heading
   intro
-  steps
-  doctorOptions
-  searchPlaceholder
-  emptySelectionText
-  emptyListText
+  guideHeading
+  guideSteps {
+    __typename
+    title
+    text
+    icon
+  }
+  notes {
+    __typename
+    title
+    text
+  }
+  consultationNote
 }
     `;
 export const ContactPagePartsFragmentDoc = gql`

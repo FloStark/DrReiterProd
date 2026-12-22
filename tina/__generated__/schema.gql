@@ -152,6 +152,7 @@ type SiteSettings implements Node & Document {
   brandLabel: String!
   logo: String
   favicon: String
+  showFaq: Boolean
   vacationPopup: SiteSettingsVacationPopup
   navigation: [SiteSettingsNavigation]
   id: ID!
@@ -224,6 +225,7 @@ input SiteSettingsFilter {
   brandLabel: StringFilter
   logo: ImageFilter
   favicon: ImageFilter
+  showFaq: BooleanFilter
   vacationPopup: SiteSettingsVacationPopupFilter
   navigation: SiteSettingsNavigationFilter
 }
@@ -579,6 +581,17 @@ type FaqPageConnection implements Connection {
   edges: [FaqPageConnectionEdges]
 }
 
+type PrescriptionsPageGuideSteps {
+  title: String!
+  text: String!
+  icon: String!
+}
+
+type PrescriptionsPageNotes {
+  title: String!
+  text: String
+}
+
 type PrescriptionsPage implements Node & Document {
   title: String!
   seoTitle: String
@@ -586,14 +599,24 @@ type PrescriptionsPage implements Node & Document {
   eyebrow: String
   heading: String!
   intro: String
-  steps: [String]
-  doctorOptions: [String]
-  searchPlaceholder: String
-  emptySelectionText: String
-  emptyListText: String
+  guideHeading: String
+  guideSteps: [PrescriptionsPageGuideSteps]
+  notes: [PrescriptionsPageNotes]
+  consultationNote: String
   id: ID!
   _sys: SystemInfo!
   _values: JSON!
+}
+
+input PrescriptionsPageGuideStepsFilter {
+  title: StringFilter
+  text: StringFilter
+  icon: StringFilter
+}
+
+input PrescriptionsPageNotesFilter {
+  title: StringFilter
+  text: StringFilter
 }
 
 input PrescriptionsPageFilter {
@@ -603,11 +626,10 @@ input PrescriptionsPageFilter {
   eyebrow: StringFilter
   heading: StringFilter
   intro: StringFilter
-  steps: StringFilter
-  doctorOptions: StringFilter
-  searchPlaceholder: StringFilter
-  emptySelectionText: StringFilter
-  emptyListText: StringFilter
+  guideHeading: StringFilter
+  guideSteps: PrescriptionsPageGuideStepsFilter
+  notes: PrescriptionsPageNotesFilter
+  consultationNote: StringFilter
 }
 
 type PrescriptionsPageConnectionEdges {
@@ -796,6 +818,7 @@ input SiteSettingsMutation {
   brandLabel: String
   logo: String
   favicon: String
+  showFaq: Boolean
   vacationPopup: SiteSettingsVacationPopupMutation
   navigation: [SiteSettingsNavigationMutation]
 }
@@ -935,6 +958,17 @@ input FaqPageMutation {
   faqs: [FaqPageFaqsMutation]
 }
 
+input PrescriptionsPageGuideStepsMutation {
+  title: String
+  text: String
+  icon: String
+}
+
+input PrescriptionsPageNotesMutation {
+  title: String
+  text: String
+}
+
 input PrescriptionsPageMutation {
   title: String
   seoTitle: String
@@ -942,11 +976,10 @@ input PrescriptionsPageMutation {
   eyebrow: String
   heading: String
   intro: String
-  steps: [String]
-  doctorOptions: [String]
-  searchPlaceholder: String
-  emptySelectionText: String
-  emptyListText: String
+  guideHeading: String
+  guideSteps: [PrescriptionsPageGuideStepsMutation]
+  notes: [PrescriptionsPageNotesMutation]
+  consultationNote: String
 }
 
 input ContactPageAccessMutation {

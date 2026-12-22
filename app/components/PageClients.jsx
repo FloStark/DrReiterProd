@@ -1,9 +1,12 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { tinaField, useTina } from 'tinacms/dist/react';
 import { PageFrame } from './Shell';
+import { PrescriptionGuide } from './PrescriptionGuide';
+import { PrescriptionForms, PrescriptionMobileLinks } from './PrescriptionForms';
+import { isSiteLinkVisible } from '../lib/site-links';
 
 function usePageTina(props) {
   return useTina({ query: props.query, variables: props.variables, data: props.data }).data;
@@ -121,7 +124,7 @@ export function HomeClient(props) {
                     <h3 className="safe-text text-2xl font-bold leading-tight" data-tina-field={tinaField(card, 'title')}>{card.title}</h3>
                     <p className="mt-4 leading-7 text-black/65" data-tina-field={tinaField(card, 'text')}>{card.text}</p>
                   </div>
-                  {card.href && card.linkLabel ? <Link href={card.href} className="mt-6 inline-flex text-sm font-bold underline-offset-4 hover:underline" data-tina-field={tinaField(card, 'linkLabel')}>{card.linkLabel}</Link> : null}
+                  {isSiteLinkVisible(site, card.href) && card.linkLabel ? <Link href={card.href} className="mt-6 inline-flex text-sm font-bold underline-offset-4 hover:underline" data-tina-field={tinaField(card, 'linkLabel')}>{card.linkLabel}</Link> : null}
                 </article>
               ))}
             </div>
@@ -169,6 +172,7 @@ export function DoctorClient(props) {
       </section>
       {doctor.sections.map((section, sectionIndex) => {
         const imageFirst = sectionIndex % 2 === 1;
+        const showLink = section.linkLabel && isSiteLinkVisible(site, section.linkHref);
 
         return (
         <section key={section.id} id={section.id} data-department={doctor.department} className="doctor-section px-5 py-10 md:px-8 md:py-14">
@@ -187,12 +191,12 @@ export function DoctorClient(props) {
                 ))}
               </ul>
               {section.actions ? (
-                <div className={`mt-6 grid gap-3 sm:max-w-3xl ${section.linkHref && section.linkLabel ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
-                  {section.linkHref && section.linkLabel ? <Link href={section.linkHref} className="flex items-center justify-center rounded-full bg-white px-6 py-3 text-center text-sm font-bold transition hover:bg-department-item" data-tina-field={tinaField(section, 'linkLabel')}>{section.linkLabel}</Link> : null}
+                <div className={`mt-6 grid gap-3 sm:max-w-3xl ${showLink ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
+                  {showLink ? <Link href={section.linkHref} className="flex items-center justify-center rounded-full bg-white px-6 py-3 text-center text-sm font-bold transition hover:bg-department-item" data-tina-field={tinaField(section, 'linkLabel')}>{section.linkLabel}</Link> : null}
                   <Link href="/terminvereinbarung" className="flex items-center justify-center rounded-full bg-black px-6 py-3 text-center text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#24384d]">Terminvereinbarung</Link>
                   <Link href="/rezeptbestellung" className="flex items-center justify-center rounded-full border border-black/15 bg-white px-6 py-3 text-center text-sm font-bold text-black transition hover:-translate-y-0.5 hover:border-black">Rezeptbestellung</Link>
                 </div>
-              ) : section.linkHref && section.linkLabel ? (
+              ) : showLink ? (
                 <Link href={section.linkHref} className="mt-6 inline-flex rounded-full bg-white px-6 py-3 text-sm font-bold transition hover:bg-department-item" data-tina-field={tinaField(section, 'linkLabel')}>{section.linkLabel}</Link>
               ) : null}
             </div>
@@ -246,47 +250,6 @@ export function BookingClient(props) {
   );
 }
 
-// Rezeptblock initialisiert jede Ordination nur einmal pro Browserdokument.
-// Beim Zurücknavigieren hängen wir deshalb dasselbe Widget wieder ein.
-const rezeptblockWidgets = new Map();
-
-function RezeptblockWidget({ id, name, department }) {
-  const container = useRef(null);
-
-  useEffect(() => {
-    let widget = rezeptblockWidgets.get(id);
-    if (!widget) {
-      widget = document.createElement('div');
-      const host = document.createElement('div');
-      host.dataset.rezeptblock = id;
-      const script = document.createElement('script');
-      script.async = true;
-      script.src = `https://app.rezeptblock.at/einbetten/${id}`;
-      script.onerror = () => {
-        host.textContent = 'Die Online-Rezeptbestellung ist derzeit nicht erreichbar. Bitte kontaktieren Sie die Ordination.';
-        rezeptblockWidgets.delete(id);
-      };
-      widget.append(host, script);
-      rezeptblockWidgets.set(id, widget);
-    }
-    container.current.appendChild(widget);
-    return () => {
-      for (const child of widget.children) {
-        child.shadowRoot?.querySelector('dialog[open]')?.close();
-      }
-      widget.remove();
-    };
-  }, [id]);
-
-  return (
-    <section aria-labelledby={id} data-department={department} className="rounded-2xl bg-department p-6">
-      <h2 id={id} className="mb-4 font-serif text-3xl">{name}</h2>
-      <div ref={container} />
-      <noscript>Bitte aktivieren Sie JavaScript, um die Online-Rezeptbestellung zu öffnen.</noscript>
-    </section>
-  );
-}
-
 export function PrescriptionsClient(props) {
   const data = usePageTina(props);
   const site = data.siteSettings;
@@ -294,15 +257,30 @@ export function PrescriptionsClient(props) {
 
   return (
     <PageFrame site={site}>
-      <section className="mx-auto max-w-5xl px-5 py-16 md:px-8 md:py-24">
-        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-black/50" data-tina-field={tinaField(page, 'eyebrow')}>{page.eyebrow}</p>
-        <h1 className="mt-4 font-serif text-5xl md:text-7xl" data-tina-field={tinaField(page, 'heading')}>{page.heading}</h1>
-        <p className="mt-5 max-w-2xl leading-7 text-black/65" data-tina-field={tinaField(page, 'intro')}>{page.intro}</p>
-        <div className="mt-10 space-y-8">
-          <RezeptblockWidget id="drsigridreiter" name="Dr. Sigrid Reiter" department="general" />
-          <RezeptblockWidget id="drlukasreiter" name="Dr. Lukas Reiter" department="internal" />
+      <div className="mx-auto max-w-6xl space-y-12 px-5 py-10 md:space-y-16 md:px-8 md:py-16">
+        <header>
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-black/50" data-tina-field={tinaField(page, 'eyebrow')}>{page.eyebrow}</p>
+          <h1 className="mt-3 max-w-3xl text-4xl font-bold leading-tight tracking-tight md:text-6xl" data-tina-field={tinaField(page, 'heading')}>{page.heading}</h1>
+          <p className="mt-5 max-w-2xl leading-7 text-black/65" data-tina-field={tinaField(page, 'intro')}>{page.intro}</p>
+          <a href="#rezeptbestellung" className="mt-4 inline-flex items-center gap-2 font-bold underline underline-offset-4">Direkt zur Bestellung <span aria-hidden="true">↓</span></a>
+        </header>
+        <div className={`grid items-start gap-8 ${page.guideSteps?.length ? 'md:grid-cols-[1.35fr_1fr] lg:gap-16' : ''}`}>
+          {page.guideSteps?.length > 0 && <PrescriptionGuide page={page} />}
+          <PrescriptionMobileLinks />
         </div>
-      </section>
+        <PrescriptionForms />
+        <aside aria-label="Hinweise zur Rezeptbestellung" className="space-y-4">
+          <div className="grid gap-4 sm:grid-cols-2">
+            {page.notes?.map((note, index) => (
+              <div key={index} className="rounded-xl border border-black/10 bg-white p-5">
+                <h2 className="text-lg font-bold" data-tina-field={tinaField(note, 'title')}>{note.title}</h2>
+                <p className="mt-2 leading-6 text-neutral-700" data-tina-field={tinaField(note, 'text')}>{note.text}</p>
+              </div>
+            ))}
+          </div>
+          {page.consultationNote && <p className="rounded-xl bg-reiter/20 p-5 leading-6" data-tina-field={tinaField(page, 'consultationNote')}>{page.consultationNote}</p>}
+        </aside>
+      </div>
     </PageFrame>
   );
 }
@@ -367,7 +345,7 @@ export function InfoPageClient(props) {
                   </li>
                 ))}
               </ul>
-              {section.href ? (
+              {isSiteLinkVisible(site, section.href) ? (
                 <Link href={section.href} className="mt-6 inline-flex rounded-full bg-black px-5 py-3 text-sm font-semibold uppercase tracking-[0.16em] text-white" data-tina-field={tinaField(section, 'linkLabel')}>
                   {section.linkLabel}
                 </Link>

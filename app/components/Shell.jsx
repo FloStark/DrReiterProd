@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { tinaField } from 'tinacms/dist/react';
+import { isSiteLinkVisible } from '../lib/site-links';
 
 export function Header({ site }) {
   const [open, setOpen] = useState(false);
@@ -13,7 +14,11 @@ export function Header({ site }) {
   const pathname = usePathname().replace(/\/$/, '') || '/';
   const brandLabel = site.brandLabel || site.siteTitle;
   const [brandPrefix, ...brandName] = brandLabel.trim().split(/\s+/);
-  const appointmentLink = site.navigation?.find((item) => item.href === '/terminvereinbarung' && !item.children?.length);
+  const navigation = site.navigation?.filter((item) => isSiteLinkVisible(site, item.href)).map((item) => ({
+    ...item,
+    children: item.children?.filter((child) => isSiteLinkVisible(site, child.href))
+  }));
+  const appointmentLink = navigation?.find((item) => item.href === '/terminvereinbarung' && !item.children?.length);
 
   function closeMenus() {
     setOpen(false);
@@ -54,7 +59,7 @@ export function Header({ site }) {
         </button>
         <nav id="main-menu" className={`${open ? 'block' : 'hidden'} absolute inset-x-0 top-full max-h-[75dvh] overflow-y-auto border-y border-neutral-200 bg-white px-5 py-3 shadow-lg shadow-black/5 xl:static xl:block xl:max-h-none xl:overflow-visible xl:border-0 xl:p-0 xl:shadow-none`} aria-label="Hauptnavigation">
           <ul className="grid divide-y divide-neutral-100 xl:flex xl:flex-wrap xl:items-center xl:gap-1 xl:divide-y-0">
-            {site.navigation?.map((item, index) => (
+            {navigation?.map((item, index) => (
               <li key={item.href} className={`relative ${item === appointmentLink ? 'sm:hidden' : ''}`} data-department={item.department} onBlur={(event) => {
                 if (submenu === item.href && !event.currentTarget.contains(event.relatedTarget)) setSubmenu(null);
               }} onKeyDown={(event) => {
