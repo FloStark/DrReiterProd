@@ -140,21 +140,7 @@ export const BookingPagePartsFragmentDoc = gql`
   eyebrow
   heading
   intro
-  steps
-  doctorQuestion
-  doctors {
-    __typename
-    department
-    label
-    name
-    initials
-    photo
-    photoPosition
-  }
-  appointmentHeading
-  appointmentTypes
-  times
-  patientHeading
+  portalUrl
 }
     `;
 export const InfoPagesPartsFragmentDoc = gql`

@@ -11,6 +11,9 @@ export function Header({ site }) {
   const header = useRef(null);
   const menuButton = useRef(null);
   const pathname = usePathname().replace(/\/$/, '') || '/';
+  const brandLabel = site.brandLabel || site.siteTitle;
+  const [brandPrefix, ...brandName] = brandLabel.trim().split(/\s+/);
+  const appointmentLink = site.navigation?.find((item) => item.href === '/terminvereinbarung' && !item.children?.length);
 
   function closeMenus() {
     setOpen(false);
@@ -27,7 +30,7 @@ export function Header({ site }) {
   }, [open, submenu]);
 
   return (
-    <header ref={header} className="sticky top-0 z-40 border-b border-black/10 bg-white shadow-sm" onBlur={(event) => {
+    <header ref={header} className="site-header sticky top-0 z-40 border-b border-neutral-200 bg-white" onBlur={(event) => {
       if (!event.currentTarget.contains(event.relatedTarget)) closeMenus();
     }} onKeyDown={(event) => {
       if (event.key === 'Escape' && open) {
@@ -35,21 +38,24 @@ export function Header({ site }) {
         menuButton.current?.focus();
       }
     }}>
-      <div className="mx-auto flex min-h-16 max-w-7xl items-center gap-3 px-5 py-2 md:min-h-20 md:px-8 xl:gap-2">
-        <Link href="/" onClick={closeMenus} className="logo-title mr-auto min-w-0 text-sm font-bold tracking-wide md:text-base" data-tina-field={tinaField(site, 'brandLabel')}>
+      <div className="mx-auto flex min-h-[4.25rem] max-w-screen-2xl items-center gap-3 px-5 py-3 md:min-h-20 md:px-8 xl:gap-5">
+        <Link href="/" onClick={closeMenus} className="logo-title mr-auto min-w-0 text-sm font-normal uppercase tracking-[0.08em] sm:text-base" data-tina-field={tinaField(site, 'brandLabel')}>
           {site.logo ? (
-            <img className="max-h-9 w-auto" src={site.logo} alt={site.brandLabel} data-tina-field={tinaField(site, 'logo')} />
+            <img className="max-h-9 w-auto" src={site.logo} alt={brandLabel} data-tina-field={tinaField(site, 'logo')} />
           ) : (
-            <span className="header-wordmark">{site.brandLabel}</span>
+            <span className="header-wordmark">
+              {brandPrefix}{' '}<strong className="font-extrabold">{brandName.join(' ')}</strong>
+            </span>
           )}
         </Link>
-        <button ref={menuButton} className="order-last rounded border border-black/20 px-3 py-2 font-semibold xl:hidden" type="button" aria-expanded={open} aria-controls="main-menu" onClick={() => { setOpen(!open); setSubmenu(null); }}>
+        <button ref={menuButton} className="order-last inline-flex min-h-11 shrink-0 items-center gap-2 rounded-md px-2 text-sm font-bold hover:bg-neutral-100 xl:hidden" type="button" aria-expanded={open} aria-controls="main-menu" onClick={() => { setOpen(!open); setSubmenu(null); }}>
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5"><path d={open ? 'M4 4l12 12M16 4L4 16' : 'M2 6h16M2 13h16'} /></svg>
           {open ? 'Schließen' : 'Menü'}
         </button>
-        <nav id="main-menu" className={`${open ? 'block' : 'hidden'} absolute inset-x-0 top-full max-h-[75dvh] overflow-y-auto border-b bg-white p-4 shadow-md xl:static xl:block xl:max-h-none xl:overflow-visible xl:border-0 xl:p-0 xl:shadow-none`} aria-label="Hauptnavigation">
-          <ul className="grid gap-1 text-base font-semibold xl:flex xl:flex-wrap xl:items-center xl:text-sm">
+        <nav id="main-menu" className={`${open ? 'block' : 'hidden'} absolute inset-x-0 top-full max-h-[75dvh] overflow-y-auto border-y border-neutral-200 bg-white px-5 py-3 shadow-lg shadow-black/5 xl:static xl:block xl:max-h-none xl:overflow-visible xl:border-0 xl:p-0 xl:shadow-none`} aria-label="Hauptnavigation">
+          <ul className="grid divide-y divide-neutral-100 xl:flex xl:flex-wrap xl:items-center xl:gap-1 xl:divide-y-0">
             {site.navigation?.map((item, index) => (
-              <li key={item.href} className="relative" data-department={item.department} onBlur={(event) => {
+              <li key={item.href} className={`relative ${item === appointmentLink ? 'sm:hidden' : ''}`} data-department={item.department} onBlur={(event) => {
                 if (submenu === item.href && !event.currentTarget.contains(event.relatedTarget)) setSubmenu(null);
               }} onKeyDown={(event) => {
                 if (event.key === 'Escape' && submenu === item.href) {
@@ -58,18 +64,18 @@ export function Header({ site }) {
                   event.currentTarget.querySelector('button')?.focus();
                 }
               }}>
-                <div className="flex items-center rounded bg-department">
-                  <Link href={item.href} className="flex-1 px-2 py-2.5 underline-offset-4 hover:underline aria-[current=page]:underline" aria-current={pathname === item.href ? 'page' : undefined} onClick={closeMenus} data-tina-field={tinaField(item, 'label')}>{item.label}</Link>
+                <div className="header-nav-row flex items-center rounded-md">
+                  <Link href={item.href} className="flex-1 px-2.5 py-3 text-neutral-800 decoration-2 underline-offset-[6px] aria-[current=page]:underline xl:py-2.5 xl:text-[0.95rem]" aria-current={pathname === item.href ? 'page' : undefined} onClick={closeMenus} data-tina-field={tinaField(item, 'label')}>{item.label}</Link>
                   {item.children?.length > 0 && (
-                    <button type="button" className="self-stretch rounded px-3 hover:bg-department-item xl:px-2" aria-label={`${item.label}: Unterpunkte`} aria-expanded={submenu === item.href} aria-controls={`subnav-${index}`} onClick={() => setSubmenu(submenu === item.href ? null : item.href)}>
-                      <span aria-hidden="true" className={`inline-block h-2 w-2 border-b-2 border-r-2 ${submenu === item.href ? 'rotate-[225deg]' : 'rotate-45'}`} />
+                    <button type="button" className="grid min-w-11 self-stretch place-items-center rounded-md xl:min-w-7" aria-label={`${item.label}: Unterpunkte`} aria-expanded={submenu === item.href} aria-controls={`subnav-${index}`} onClick={() => setSubmenu(submenu === item.href ? null : item.href)}>
+                      <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" className={`transition-transform ${submenu === item.href ? 'rotate-180' : ''}`}><path d="m2 4 4 4 4-4" /></svg>
                     </button>
                   )}
                 </div>
                 {item.children?.length > 0 && (
-                  <ul hidden={submenu !== item.href} id={`subnav-${index}`} className="rounded bg-department-item p-1 xl:absolute xl:top-full xl:z-10 xl:min-w-48 xl:shadow-md">
+                  <ul hidden={submenu !== item.href} id={`subnav-${index}`} className="mb-3 ml-3 border-l border-neutral-200 bg-white pl-2 xl:absolute xl:top-full xl:z-10 xl:m-0 xl:mt-2 xl:w-max xl:min-w-52 xl:max-w-xs xl:rounded-lg xl:border xl:p-1.5 xl:shadow-lg xl:shadow-black/10">
                     {item.children.map((child) => (
-                      <li key={child.href}><Link className="block px-3 py-2 underline-offset-4 hover:underline" href={child.href} onClick={closeMenus} data-tina-field={tinaField(child, 'label')}>{child.label}</Link></li>
+                      <li key={child.href}><Link className="header-sub-link block rounded px-3 py-2.5 text-[0.95rem] text-neutral-800" href={child.href} onClick={closeMenus} data-tina-field={tinaField(child, 'label')}>{child.label}</Link></li>
                     ))}
                   </ul>
                 )}
@@ -77,7 +83,9 @@ export function Header({ site }) {
             ))}
           </ul>
         </nav>
-        <Link href="/terminvereinbarung" onClick={closeMenus} className="hidden shrink-0 rounded bg-[#24384d] px-4 py-2.5 text-sm font-bold text-white hover:bg-black sm:block">Termin buchen</Link>
+        <Link href="/terminvereinbarung" onClick={closeMenus} aria-current={pathname === '/terminvereinbarung' ? 'page' : undefined} data-tina-field={appointmentLink && tinaField(appointmentLink, 'label')} className="hidden shrink-0 items-center gap-3 rounded-md bg-neutral-900 px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-neutral-700 sm:inline-flex">
+          {appointmentLink?.label || 'Termin buchen'} <span aria-hidden="true">→</span>
+        </Link>
       </div>
     </header>
   );

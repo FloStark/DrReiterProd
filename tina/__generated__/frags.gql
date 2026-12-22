@@ -129,21 +129,7 @@ fragment BookingPageParts on BookingPage {
   eyebrow
   heading
   intro
-  steps
-  doctorQuestion
-  doctors {
-    __typename
-    department
-    label
-    name
-    initials
-    photo
-    photoPosition
-  }
-  appointmentHeading
-  appointmentTypes
-  times
-  patientHeading
+  portalUrl
 }
 
 fragment InfoPagesParts on InfoPages {

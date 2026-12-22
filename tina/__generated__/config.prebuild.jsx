@@ -71,14 +71,6 @@ var homeDoctorFields = [
   { type: "string", name: "phoneLabel", label: "Telefonanzeige" },
   { type: "string", name: "phoneHref", label: "Telefonlink" }
 ];
-var bookingDoctorFields = [
-  departmentField,
-  { type: "string", name: "label", label: "Kachel-Label", required: true },
-  { type: "string", name: "name", label: "Name", required: true },
-  { type: "string", name: "initials", label: "Initialen", required: true },
-  { type: "image", name: "photo", label: "Profilbild" },
-  photoPositionField
-];
 var legalFields = [
   { type: "string", name: "title", label: "Meta-Titel", required: true },
   { type: "string", name: "heading", label: "\xDCberschrift", required: true },
@@ -286,13 +278,13 @@ var config_default = defineConfig({
           { type: "string", name: "eyebrow", label: "Eyebrow" },
           { type: "string", name: "heading", label: "\xDCberschrift", required: true },
           { type: "string", name: "intro", label: "Intro", ui: { component: "textarea" } },
-          { type: "string", name: "steps", label: "Schritte", list: true },
-          { type: "string", name: "doctorQuestion", label: "Arztfrage", required: true },
-          { type: "object", name: "doctors", label: "Arzt-Kacheln", list: true, fields: bookingDoctorFields },
-          { type: "string", name: "appointmentHeading", label: "Termin-Schritt \xDCberschrift" },
-          { type: "string", name: "appointmentTypes", label: "Terminarten", list: true },
-          { type: "string", name: "times", label: "Uhrzeiten", list: true },
-          { type: "string", name: "patientHeading", label: "Patientendaten \xDCberschrift" }
+          {
+            type: "string",
+            name: "portalUrl",
+            label: "Link zum Quentis-Terminplaner",
+            required: true,
+            ui: { validate: (value) => value?.trim().startsWith("https://otp.quentis.at/") ? void 0 : "Bitte den vollst\xE4ndigen Link von https://otp.quentis.at/ eintragen." }
+          }
         ]
       },
       {

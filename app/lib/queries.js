@@ -89,13 +89,7 @@ export const bookingFields = `
   eyebrow
   heading
   intro
-  steps
-  doctorQuestion
-  doctors { label name initials photo photoPosition department }
-  appointmentHeading
-  appointmentTypes
-  times
-  patientHeading
+  portalUrl
 `;
 
 export const prescriptionsFields = `

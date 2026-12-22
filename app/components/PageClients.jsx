@@ -73,36 +73,38 @@ export function HomeClient(props) {
 
   return (
     <PageFrame site={site}>
-      <section className="mx-auto grid max-w-7xl gap-6 px-5 py-12 md:grid-cols-2 md:px-8">
-        {page.doctors.map((doctor) => (
-          <article key={doctor.href} data-department={doctor.department} className="flex flex-col items-center justify-between gap-8 rounded-2xl bg-department p-5 text-center md:p-8">
-            <div className="flex w-full flex-col items-center gap-6">
-              <Link href={doctor.href} className="profile-photo" aria-label={doctor.name}>
-                {doctor.photo ? <img src={doctor.photo} alt={doctor.name} style={{ objectPosition: doctor.photoPosition || 'center' }} data-tina-field={tinaField(doctor, 'photo')} /> : <span data-tina-field={tinaField(doctor, 'initials')}>{doctor.initials}</span>}
-              </Link>
-              <div>
-                <p className="text-xs uppercase tracking-[0.28em] text-black/55" data-tina-field={tinaField(doctor, 'specialty')}>{doctor.specialty}</p>
-                <h2 className="mt-3 font-serif text-4xl md:text-6xl" data-tina-field={tinaField(doctor, 'name')}>{doctor.name}</h2>
+      <section className="bg-white px-5 py-8 md:px-8 md:py-12">
+        <div className="mx-auto grid max-w-7xl md:grid-cols-2">
+          {page.doctors.map((doctor) => (
+            <article key={doctor.href} className="flex min-w-0 flex-col items-center justify-between gap-8 border-t border-neutral-200 py-8 text-center first:border-t-0 md:border-t-0 md:px-8 md:even:border-l">
+              <div className="flex w-full flex-col items-center gap-6">
+                <Link href={doctor.href} className="profile-photo" aria-label={doctor.name}>
+                  {doctor.photo ? <img src={doctor.photo} alt={doctor.name} style={{ objectPosition: doctor.photoPosition || 'center' }} data-tina-field={tinaField(doctor, 'photo')} /> : <span data-tina-field={tinaField(doctor, 'initials')}>{doctor.initials}</span>}
+                </Link>
+                <div>
+                  <p className="text-xs uppercase tracking-[0.28em] text-black/55" data-tina-field={tinaField(doctor, 'specialty')}>{doctor.specialty}</p>
+                  <h2 className="mt-3 font-serif text-4xl md:text-6xl" data-tina-field={tinaField(doctor, 'name')}>{doctor.name}</h2>
+                </div>
+                <div className="w-full max-w-md text-left">
+                  <h3 className="text-xs font-semibold uppercase tracking-[0.24em] text-black/70" data-tina-field={tinaField(doctor, 'servicesTitle')}>{doctor.servicesTitle}</h3>
+                  <ul className="mt-4 divide-y divide-neutral-200 border-y border-neutral-200">
+                    {doctor.services.map((service, serviceIndex) => (
+                      <li key={service} className="flex items-start gap-3 py-3" data-tina-field={tinaField(doctor, 'services', serviceIndex)}>
+                        <span className="service-dot" aria-hidden="true" />
+                        <span>{service}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <Link href={doctor.href} className="mt-5 inline-flex rounded-full bg-black px-5 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-neutral-700">Profil und Leistungen ansehen</Link>
+                </div>
               </div>
-              <div className="w-full max-w-md text-left">
-                <h3 className="text-xs font-semibold uppercase tracking-[0.24em] text-black/70" data-tina-field={tinaField(doctor, 'servicesTitle')}>{doctor.servicesTitle}</h3>
-                <ul className="mt-4 grid gap-3">
-                  {doctor.services.map((service, serviceIndex) => (
-                    <li key={service} className="flex items-start gap-3 rounded-lg bg-department-item px-4 py-3" data-tina-field={tinaField(doctor, 'services', serviceIndex)}>
-                      <span className="service-dot" aria-hidden="true" />
-                      <span>{service}</span>
-                    </li>
-                  ))}
-                </ul>
-                <Link href={doctor.href} className="mt-5 inline-flex rounded-full bg-black px-5 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#24384d]">Profil und Leistungen ansehen</Link>
+              <div className="space-y-2 text-sm leading-7">
+                <p><strong>Ordinationszeiten:</strong> <span data-tina-field={tinaField(doctor, 'openingHours')}>{doctor.openingHours}</span></p>
+                <p><strong>Telefon:</strong> <a href={`tel:${doctor.phoneHref}`} data-tina-field={tinaField(doctor, 'phoneLabel')}>{doctor.phoneLabel}</a></p>
               </div>
-            </div>
-            <div className="space-y-2 text-sm leading-7">
-              <p><strong>Ordinationszeiten:</strong> <span data-tina-field={tinaField(doctor, 'openingHours')}>{doctor.openingHours}</span></p>
-              <p><strong>Telefon:</strong> <a href={`tel:${doctor.phoneHref}`} data-tina-field={tinaField(doctor, 'phoneLabel')}>{doctor.phoneLabel}</a></p>
-            </div>
-          </article>
-        ))}
+            </article>
+          ))}
+        </div>
       </section>
       {focusAreas ? (
         <section className="px-5 py-16 md:px-8 md:py-24">
@@ -217,127 +219,28 @@ export function BookingClient(props) {
   const data = usePageTina(props);
   const site = data.siteSettings;
   const page = data.bookingPage;
-  const [step, setStep] = useState(0);
-  const [form, setForm] = useState({});
-  const [submitted, setSubmitted] = useState(false);
-  const steps = page.steps;
-
-  const update = (event) => setForm((current) => ({ ...current, [event.target.name]: event.target.value }));
-
-  const requiredFields = [
-    ['doctor'],
-    ['type', 'date', 'time'],
-    ['firstName', 'lastName', 'birthDate', 'socialNumber', 'address']
-  ];
-
-  const goNext = () => {
-    const missing = requiredFields[step].find((field) => !String(form[field] || '').trim());
-    if (missing) {
-      const field = document.querySelector(`[name="${missing}"]`);
-      field?.focus();
-      return;
-    }
-
-    if (step === steps.length - 1) {
-      setSubmitted(true);
-      return;
-    }
-
-    setStep((current) => Math.min(steps.length - 1, current + 1));
-  };
-
-  const selectedDoctor = page.doctors.find((doctor) => doctor.name === form.doctor);
+  const portalUrl = page.portalUrl?.trim();
 
   return (
     <PageFrame site={site}>
-      <section className="booking-page mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
-        <div className="booking-intro rounded-[2.5rem] bg-gradient-to-br from-reiter/55 via-white to-white p-6 shadow-2xl shadow-black/5 md:p-10">
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-black/50" data-tina-field={tinaField(page, 'eyebrow')}>{page.eyebrow}</p>
-          <h1 className="safe-text mt-4 max-w-full font-serif text-4xl leading-[0.98] sm:text-5xl md:text-7xl" data-tina-field={tinaField(page, 'heading')}>{page.heading}</h1>
-          <p className="mt-5 max-w-2xl leading-7 text-black/65" data-tina-field={tinaField(page, 'intro')}>{page.intro}</p>
-        </div>
-        <div className="booking-progress mt-8" aria-label="Fortschritt der Terminvereinbarung">
-          {steps.map((label, index) => (
-            <div key={label} className={`booking-progress-step ${index <= step ? 'is-active' : ''}`}>
-              <span className="booking-progress-number">{index + 1}</span>
-              <span className="booking-progress-label" data-tina-field={tinaField(page, 'steps', index)}>{label.replace(/^\d+\s*/, '')}</span>
+      <section className="mx-auto max-w-6xl px-4 py-8 sm:px-8 sm:py-14">
+        <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-neutral-600" data-tina-field={tinaField(page, 'eyebrow')}>
+          <span aria-hidden="true" className="h-0.5 w-8 bg-reiter" />{page.eyebrow}
+        </p>
+        <h1 className="mt-3 text-4xl font-bold leading-tight tracking-tight sm:text-6xl" data-tina-field={tinaField(page, 'heading')}>{page.heading}</h1>
+        <p className="mt-3 max-w-2xl text-lg leading-relaxed text-neutral-700" data-tina-field={tinaField(page, 'intro')}>{page.intro}</p>
+        {portalUrl?.startsWith('https://otp.quentis.at/') ? (
+          <section aria-labelledby="booking-portal-title" className="mt-7 overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-lg shadow-black/5 sm:mt-9">
+            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-neutral-200 px-4 py-3 sm:px-6">
+              <h2 id="booking-portal-title" className="text-lg font-bold">Quentis-Terminplaner</h2>
+              <a href={portalUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 py-1.5 text-sm font-bold underline decoration-neutral-400 underline-offset-4 hover:decoration-black" data-tina-field={tinaField(page, 'portalUrl')}>
+                In neuem Tab öffnen <span aria-hidden="true">↗</span>
+              </a>
             </div>
-          ))}
-        </div>
-        <form data-department={selectedDoctor?.department} className="appointment-panel mt-8 rounded-[2rem] border border-black/10 bg-white p-5 shadow-xl shadow-black/5 md:p-10" aria-describedby="booking-status" onSubmit={(event) => event.preventDefault()}>
-          {selectedDoctor && step > 0 ? (
-            <div className="mb-8 flex items-center justify-between gap-4 rounded-2xl bg-department px-4 py-3 text-sm">
-              <span><span className="text-black/50">Arzt:</span> <strong>{selectedDoctor.name}</strong></span>
-              <button type="button" className="font-semibold underline underline-offset-4" onClick={() => setStep(0)}>Ändern</button>
-            </div>
-          ) : null}
-          {step === 0 ? (
-            <section key="doctor" className="booking-step space-y-6">
-              <div>
-                <p className="eyebrow">Schritt 1 von 3</p>
-                <h2 className="safe-text mt-2 font-serif text-3xl md:text-4xl" data-tina-field={tinaField(page, 'doctorQuestion')}>{page.doctorQuestion}</h2>
-              </div>
-              <div className="grid gap-4 md:grid-cols-2">
-                {page.doctors.map((doctor, index) => (
-                  <label key={doctor.name} data-department={doctor.department} className="doctor-booking-card" data-tina-field={tinaField(page, 'doctors', index)}>
-                    <input className="sr-only" required type="radio" name="doctor" value={doctor.name} checked={form.doctor === doctor.name} onChange={update} />
-                    <span className="booking-photo" data-tina-field={tinaField(doctor, doctor.photo ? 'photo' : 'initials')}>
-                      {doctor.photo ? <img src={doctor.photo} alt={doctor.name} style={{ objectPosition: doctor.photoPosition || 'center' }} /> : doctor.initials}
-                    </span>
-                    <span className="grid gap-1">
-                      <strong data-tina-field={tinaField(doctor, 'label')}>{doctor.label}</strong>
-                      <small data-tina-field={tinaField(doctor, 'name')}>{doctor.name}</small>
-                    </span>
-                  </label>
-                ))}
-              </div>
-            </section>
-          ) : null}
-          {step === 1 ? (
-            <section key="appointment" className="booking-step space-y-6">
-              <div>
-                <p className="eyebrow">Schritt 2 von 3</p>
-                <h2 className="safe-text mt-2 font-serif text-3xl md:text-4xl" data-tina-field={tinaField(page, 'appointmentHeading')}>{page.appointmentHeading}</h2>
-              </div>
-              <div className="grid gap-4 sm:grid-cols-2">
-                {page.appointmentTypes.map((type, index) => (
-                  <label key={type} className="choice-card booking-type-card min-h-28" data-tina-field={tinaField(page, 'appointmentTypes', index)}>
-                    <input required type="radio" name="type" value={type} checked={form.type === type} onChange={update} />{type}
-                  </label>
-                ))}
-                <label className="booking-field-card field-label">Tag<input required className="field-input" type="date" name="date" value={form.date || ''} onChange={update} /></label>
-                <label className="booking-field-card field-label">Uhrzeit<select required className="field-input" name="time" value={form.time || ''} onChange={update}><option value="">Bitte wählen</option>{page.times.map((time) => <option key={time}>{time}</option>)}</select></label>
-              </div>
-            </section>
-          ) : null}
-          {step === 2 ? (
-            <section key="patient" className="booking-step space-y-6">
-              <div>
-                <p className="eyebrow">Schritt 3 von 3</p>
-                <h2 className="safe-text mt-2 font-serif text-3xl md:text-4xl" data-tina-field={tinaField(page, 'patientHeading')}>{page.patientHeading}</h2>
-              </div>
-              <div className="grid gap-4 md:grid-cols-2">
-                <label className="field-label">Vorname<input required className="field-input" name="firstName" value={form.firstName || ''} onChange={update} /></label>
-                <label className="field-label">Nachname<input required className="field-input" name="lastName" value={form.lastName || ''} onChange={update} /></label>
-                <label className="field-label">Geburtsdatum<input required className="field-input" type="date" name="birthDate" value={form.birthDate || ''} onChange={update} /></label>
-                <label className="field-label">SV-Nummer<input required className="field-input" inputMode="numeric" name="socialNumber" value={form.socialNumber || ''} onChange={update} /></label>
-                <label className="field-label md:col-span-2">Adresse<input required className="field-input" name="address" value={form.address || ''} onChange={update} /></label>
-              </div>
-            </section>
-          ) : null}
-          {submitted ? (
-            <div className="booking-success mt-8 rounded-3xl bg-[#24384d] p-6 text-white" role="status">
-              <p className="eyebrow !text-white/70">Anfrage vorbereitet</p>
-              <h3 className="mt-2 font-serif text-3xl">Vielen Dank.</h3>
-              <p className="mt-3 leading-7 text-white/80">Ihre Angaben wurden erfasst. Die finale Übergabe an das Buchungssystem wird mit der AWEB-/Quentis-Anbindung aktiviert.</p>
-            </div>
-          ) : null}
-          <div className="mt-8 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <button className="rounded-full border border-black px-5 py-3 text-sm font-semibold uppercase tracking-[0.16em] transition hover:bg-black hover:text-white" type="button" hidden={step === 0} onClick={() => setStep((current) => Math.max(0, current - 1))}>Zurück</button>
-            <button className="w-full rounded-full bg-black px-6 py-3 text-sm font-semibold uppercase tracking-[0.16em] text-white transition hover:-translate-y-0.5 hover:bg-[#24384d] disabled:opacity-50 sm:ml-auto sm:w-auto" type="button" disabled={submitted} onClick={goNext}>{submitted ? 'Gesendet' : step === steps.length - 1 ? 'Anfrage abschließen' : 'Weiter'}</button>
-          </div>
-          <p id="booking-status" className="mt-4 text-center text-sm text-black/60" aria-live="polite">{submitted ? 'Ihre Terminanfrage wurde vorbereitet.' : `Schritt ${step + 1} von ${steps.length}`}</p>
-        </form>
+            <iframe title="Online-Terminvereinbarung über Quentis" src={portalUrl} referrerPolicy="no-referrer" className="block h-[clamp(32rem,75svh,54rem)] w-full border-0" />
+          </section>
+        ) : <p className="mt-7">Der Online-Terminplaner ist derzeit nicht verfügbar.</p>}
+        <p className="mt-5 text-sm leading-6 text-neutral-700">Sie möchten Ihren Termin persönlich vereinbaren? <Link href="/kontakt" className="font-bold text-black underline underline-offset-4">Kontakt zur Ordination</Link></p>
       </section>
     </PageFrame>
   );

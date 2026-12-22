@@ -447,15 +447,6 @@ type DoctorPagesConnection implements Connection {
   edges: [DoctorPagesConnectionEdges]
 }
 
-type BookingPageDoctors {
-  department: String
-  label: String!
-  name: String!
-  initials: String!
-  photo: String
-  photoPosition: String
-}
-
 type BookingPage implements Node & Document {
   title: String!
   seoTitle: String
@@ -463,25 +454,10 @@ type BookingPage implements Node & Document {
   eyebrow: String
   heading: String!
   intro: String
-  steps: [String]
-  doctorQuestion: String!
-  doctors: [BookingPageDoctors]
-  appointmentHeading: String
-  appointmentTypes: [String]
-  times: [String]
-  patientHeading: String
+  portalUrl: String!
   id: ID!
   _sys: SystemInfo!
   _values: JSON!
-}
-
-input BookingPageDoctorsFilter {
-  department: StringFilter
-  label: StringFilter
-  name: StringFilter
-  initials: StringFilter
-  photo: ImageFilter
-  photoPosition: StringFilter
 }
 
 input BookingPageFilter {
@@ -491,13 +467,7 @@ input BookingPageFilter {
   eyebrow: StringFilter
   heading: StringFilter
   intro: StringFilter
-  steps: StringFilter
-  doctorQuestion: StringFilter
-  doctors: BookingPageDoctorsFilter
-  appointmentHeading: StringFilter
-  appointmentTypes: StringFilter
-  times: StringFilter
-  patientHeading: StringFilter
+  portalUrl: StringFilter
 }
 
 type BookingPageConnectionEdges {
@@ -920,15 +890,6 @@ input DoctorPagesMutation {
   sections: [DoctorPagesSectionsMutation]
 }
 
-input BookingPageDoctorsMutation {
-  department: String
-  label: String
-  name: String
-  initials: String
-  photo: String
-  photoPosition: String
-}
-
 input BookingPageMutation {
   title: String
   seoTitle: String
@@ -936,13 +897,7 @@ input BookingPageMutation {
   eyebrow: String
   heading: String
   intro: String
-  steps: [String]
-  doctorQuestion: String
-  doctors: [BookingPageDoctorsMutation]
-  appointmentHeading: String
-  appointmentTypes: [String]
-  times: [String]
-  patientHeading: String
+  portalUrl: String
 }
 
 input InfoPagesSectionsMutation {

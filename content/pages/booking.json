@@ -1,18 +1,9 @@
 {
   "title": "Terminvereinbarung",
   "seoTitle": "Terminvereinbarung | Ordination Dr. Reiter Graz",
-  "seoDescription": "Online-Termin in der Ordination Dr. Reiter in Graz anfragen: Arzt wählen, Terminart auswählen und Patientendaten erfassen.",
-  "eyebrow": "Termin online anfragen",
+  "seoDescription": "Vereinbaren Sie Ihren Termin bei Dr. Sigrid Reiter in Graz online über den Quentis-Terminplaner oder kontaktieren Sie die Ordination.",
+  "eyebrow": "Allgemeinmedizin",
   "heading": "Terminvereinbarung",
-  "intro": "Wählen Sie zuerst die gewünschte Ärztin oder den gewünschten Arzt. Danach folgen Terminart, Tag, Uhrzeit und Patientendaten.",
-  "steps": ["1 Arzt", "2 Termin", "3 Daten"],
-  "doctorQuestion": "Bei wem möchten Sie einen Termin vereinbaren?",
-  "doctors": [
-    { "label": "Dr. L. R.", "name": "Dr. Lukas Reiter", "department": "internal", "initials": "LR", "photo": "", "photoPosition": "center" },
-    { "label": "Dr. S. R.", "name": "Dr. Sigrid Reiter", "department": "general", "initials": "SR", "photo": "", "photoPosition": "center" }
-  ],
-  "appointmentHeading": "Terminart, Tag und Uhrzeit wählen",
-  "appointmentTypes": ["Innere Medizin", "Allgemeinmedizin"],
-  "times": ["08:30", "10:00", "14:30", "16:00"],
-  "patientHeading": "Patientendaten"
+  "intro": "Hier können Sie Ihren Termin bei Dr. Sigrid Reiter online vereinbaren. Wählen Sie im Terminplaner „Termin buchen“, um die verfügbaren Termine zu sehen.",
+  "portalUrl": "https://otp.quentis.at/6b28e18b05c843e5e510675a"
 }
