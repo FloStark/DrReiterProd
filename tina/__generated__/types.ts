@@ -331,10 +331,18 @@ export type SiteSettingsVacationPopup = {
   lines?: Maybe<Array<Maybe<SiteSettingsVacationPopupLines>>>;
 };
 
+export type SiteSettingsNavigationChildren = {
+  __typename?: 'SiteSettingsNavigationChildren';
+  label: Scalars['String']['output'];
+  href: Scalars['String']['output'];
+};
+
 export type SiteSettingsNavigation = {
   __typename?: 'SiteSettingsNavigation';
   label: Scalars['String']['output'];
   href: Scalars['String']['output'];
+  department?: Maybe<Scalars['String']['output']>;
+  children?: Maybe<Array<Maybe<SiteSettingsNavigationChildren>>>;
 };
 
 export type SiteSettings = Node & Document & {
@@ -398,9 +406,16 @@ export type SiteSettingsVacationPopupFilter = {
   lines?: InputMaybe<SiteSettingsVacationPopupLinesFilter>;
 };
 
+export type SiteSettingsNavigationChildrenFilter = {
+  label?: InputMaybe<StringFilter>;
+  href?: InputMaybe<StringFilter>;
+};
+
 export type SiteSettingsNavigationFilter = {
   label?: InputMaybe<StringFilter>;
   href?: InputMaybe<StringFilter>;
+  department?: InputMaybe<StringFilter>;
+  children?: InputMaybe<SiteSettingsNavigationChildrenFilter>;
 };
 
 export type SiteSettingsFilter = {
@@ -431,6 +446,7 @@ export type SiteSettingsConnection = Connection & {
 
 export type HomePageDoctors = {
   __typename?: 'HomePageDoctors';
+  department?: Maybe<Scalars['String']['output']>;
   name: Scalars['String']['output'];
   initials: Scalars['String']['output'];
   specialty: Scalars['String']['output'];
@@ -446,6 +462,7 @@ export type HomePageDoctors = {
 
 export type HomePageFocusAreasCards = {
   __typename?: 'HomePageFocusAreasCards';
+  department?: Maybe<Scalars['String']['output']>;
   title: Scalars['String']['output'];
   text?: Maybe<Scalars['String']['output']>;
   href?: Maybe<Scalars['String']['output']>;
@@ -499,6 +516,7 @@ export type HomePage = Node & Document & {
 };
 
 export type HomePageDoctorsFilter = {
+  department?: InputMaybe<StringFilter>;
   name?: InputMaybe<StringFilter>;
   initials?: InputMaybe<StringFilter>;
   specialty?: InputMaybe<StringFilter>;
@@ -513,6 +531,7 @@ export type HomePageDoctorsFilter = {
 };
 
 export type HomePageFocusAreasCardsFilter = {
+  department?: InputMaybe<StringFilter>;
   title?: InputMaybe<StringFilter>;
   text?: InputMaybe<StringFilter>;
   href?: InputMaybe<StringFilter>;
@@ -589,6 +608,7 @@ export type DoctorPagesSections = {
 export type DoctorPages = Node & Document & {
   __typename?: 'DoctorPages';
   slug: Scalars['String']['output'];
+  department?: Maybe<Scalars['String']['output']>;
   title: Scalars['String']['output'];
   seoTitle?: Maybe<Scalars['String']['output']>;
   seoDescription?: Maybe<Scalars['String']['output']>;
@@ -620,6 +640,7 @@ export type DoctorPagesSectionsFilter = {
 
 export type DoctorPagesFilter = {
   slug?: InputMaybe<StringFilter>;
+  department?: InputMaybe<StringFilter>;
   title?: InputMaybe<StringFilter>;
   seoTitle?: InputMaybe<StringFilter>;
   seoDescription?: InputMaybe<StringFilter>;
@@ -646,6 +667,7 @@ export type DoctorPagesConnection = Connection & {
 
 export type BookingPageDoctors = {
   __typename?: 'BookingPageDoctors';
+  department?: Maybe<Scalars['String']['output']>;
   label: Scalars['String']['output'];
   name: Scalars['String']['output'];
   initials: Scalars['String']['output'];
@@ -674,6 +696,7 @@ export type BookingPage = Node & Document & {
 };
 
 export type BookingPageDoctorsFilter = {
+  department?: InputMaybe<StringFilter>;
   label?: InputMaybe<StringFilter>;
   name?: InputMaybe<StringFilter>;
   initials?: InputMaybe<StringFilter>;
@@ -712,6 +735,7 @@ export type BookingPageConnection = Connection & {
 
 export type InfoPagesSections = {
   __typename?: 'InfoPagesSections';
+  department?: Maybe<Scalars['String']['output']>;
   title: Scalars['String']['output'];
   text?: Maybe<Scalars['String']['output']>;
   items?: Maybe<Array<Maybe<Scalars['String']['output']>>>;
@@ -721,6 +745,7 @@ export type InfoPagesSections = {
 
 export type InfoPages = Node & Document & {
   __typename?: 'InfoPages';
+  department?: Maybe<Scalars['String']['output']>;
   title: Scalars['String']['output'];
   seoTitle?: Maybe<Scalars['String']['output']>;
   seoDescription?: Maybe<Scalars['String']['output']>;
@@ -734,6 +759,7 @@ export type InfoPages = Node & Document & {
 };
 
 export type InfoPagesSectionsFilter = {
+  department?: InputMaybe<StringFilter>;
   title?: InputMaybe<StringFilter>;
   text?: InputMaybe<StringFilter>;
   items?: InputMaybe<StringFilter>;
@@ -742,6 +768,7 @@ export type InfoPagesSectionsFilter = {
 };
 
 export type InfoPagesFilter = {
+  department?: InputMaybe<StringFilter>;
   title?: InputMaybe<StringFilter>;
   seoTitle?: InputMaybe<StringFilter>;
   seoDescription?: InputMaybe<StringFilter>;
@@ -1160,9 +1187,16 @@ export type SiteSettingsVacationPopupMutation = {
   lines?: InputMaybe<Array<InputMaybe<SiteSettingsVacationPopupLinesMutation>>>;
 };
 
+export type SiteSettingsNavigationChildrenMutation = {
+  label?: InputMaybe<Scalars['String']['input']>;
+  href?: InputMaybe<Scalars['String']['input']>;
+};
+
 export type SiteSettingsNavigationMutation = {
   label?: InputMaybe<Scalars['String']['input']>;
   href?: InputMaybe<Scalars['String']['input']>;
+  department?: InputMaybe<Scalars['String']['input']>;
+  children?: InputMaybe<Array<InputMaybe<SiteSettingsNavigationChildrenMutation>>>;
 };
 
 export type SiteSettingsMutation = {
@@ -1179,6 +1213,7 @@ export type SiteSettingsMutation = {
 };
 
 export type HomePageDoctorsMutation = {
+  department?: InputMaybe<Scalars['String']['input']>;
   name?: InputMaybe<Scalars['String']['input']>;
   initials?: InputMaybe<Scalars['String']['input']>;
   specialty?: InputMaybe<Scalars['String']['input']>;
@@ -1193,6 +1228,7 @@ export type HomePageDoctorsMutation = {
 };
 
 export type HomePageFocusAreasCardsMutation = {
+  department?: InputMaybe<Scalars['String']['input']>;
   title?: InputMaybe<Scalars['String']['input']>;
   text?: InputMaybe<Scalars['String']['input']>;
   href?: InputMaybe<Scalars['String']['input']>;
@@ -1254,6 +1290,7 @@ export type DoctorPagesSectionsMutation = {
 
 export type DoctorPagesMutation = {
   slug?: InputMaybe<Scalars['String']['input']>;
+  department?: InputMaybe<Scalars['String']['input']>;
   title?: InputMaybe<Scalars['String']['input']>;
   seoTitle?: InputMaybe<Scalars['String']['input']>;
   seoDescription?: InputMaybe<Scalars['String']['input']>;
@@ -1266,6 +1303,7 @@ export type DoctorPagesMutation = {
 };
 
 export type BookingPageDoctorsMutation = {
+  department?: InputMaybe<Scalars['String']['input']>;
   label?: InputMaybe<Scalars['String']['input']>;
   name?: InputMaybe<Scalars['String']['input']>;
   initials?: InputMaybe<Scalars['String']['input']>;
@@ -1290,6 +1328,7 @@ export type BookingPageMutation = {
 };
 
 export type InfoPagesSectionsMutation = {
+  department?: InputMaybe<Scalars['String']['input']>;
   title?: InputMaybe<Scalars['String']['input']>;
   text?: InputMaybe<Scalars['String']['input']>;
   items?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
@@ -1298,6 +1337,7 @@ export type InfoPagesSectionsMutation = {
 };
 
 export type InfoPagesMutation = {
+  department?: InputMaybe<Scalars['String']['input']>;
   title?: InputMaybe<Scalars['String']['input']>;
   seoTitle?: InputMaybe<Scalars['String']['input']>;
   seoDescription?: InputMaybe<Scalars['String']['input']>;
@@ -1409,9 +1449,16 @@ export type SiteSettingsVacationPopupFilter = {
   lines?: SiteSettingsVacationPopupLinesFilter | null | undefined;
 };
 
+export type SiteSettingsNavigationChildrenFilter = {
+  label?: StringFilter | null | undefined;
+  href?: StringFilter | null | undefined;
+};
+
 export type SiteSettingsNavigationFilter = {
   label?: StringFilter | null | undefined;
   href?: StringFilter | null | undefined;
+  department?: StringFilter | null | undefined;
+  children?: SiteSettingsNavigationChildrenFilter | null | undefined;
 };
 
 export type SiteSettingsFilter = {
@@ -1428,6 +1475,7 @@ export type SiteSettingsFilter = {
 };
 
 export type HomePageDoctorsFilter = {
+  department?: StringFilter | null | undefined;
   name?: StringFilter | null | undefined;
   initials?: StringFilter | null | undefined;
   specialty?: StringFilter | null | undefined;
@@ -1442,6 +1490,7 @@ export type HomePageDoctorsFilter = {
 };
 
 export type HomePageFocusAreasCardsFilter = {
+  department?: StringFilter | null | undefined;
   title?: StringFilter | null | undefined;
   text?: StringFilter | null | undefined;
   href?: StringFilter | null | undefined;
@@ -1503,6 +1552,7 @@ export type DoctorPagesSectionsFilter = {
 
 export type DoctorPagesFilter = {
   slug?: StringFilter | null | undefined;
+  department?: StringFilter | null | undefined;
   title?: StringFilter | null | undefined;
   seoTitle?: StringFilter | null | undefined;
   seoDescription?: StringFilter | null | undefined;
@@ -1515,6 +1565,7 @@ export type DoctorPagesFilter = {
 };
 
 export type BookingPageDoctorsFilter = {
+  department?: StringFilter | null | undefined;
   label?: StringFilter | null | undefined;
   name?: StringFilter | null | undefined;
   initials?: StringFilter | null | undefined;
@@ -1539,6 +1590,7 @@ export type BookingPageFilter = {
 };
 
 export type InfoPagesSectionsFilter = {
+  department?: StringFilter | null | undefined;
   title?: StringFilter | null | undefined;
   text?: StringFilter | null | undefined;
   items?: StringFilter | null | undefined;
@@ -1547,6 +1599,7 @@ export type InfoPagesSectionsFilter = {
 };
 
 export type InfoPagesFilter = {
+  department?: StringFilter | null | undefined;
   title?: StringFilter | null | undefined;
   seoTitle?: StringFilter | null | undefined;
   seoDescription?: StringFilter | null | undefined;
@@ -1614,15 +1667,15 @@ export type LegalPagesFilter = {
   body?: StringFilter | null | undefined;
 };
 
-export type SiteSettingsPartsFragment = { __typename: 'SiteSettings', siteTitle: string, siteUrl: string, defaultDescription: string | null, keywords: Array<string | null> | null, socialImage: string | null, brandLabel: string, logo: string | null, favicon: string | null, vacationPopup: { __typename: 'SiteSettingsVacationPopup', enabled: boolean | null, endDate: string | null, title: string | null, lines: Array<{ __typename: 'SiteSettingsVacationPopupLines', segments: Array<{ __typename: 'SiteSettingsVacationPopupLinesSegments', text: string, bold: boolean | null, red: boolean | null } | null> | null } | null> | null } | null, navigation: Array<{ __typename: 'SiteSettingsNavigation', label: string, href: string } | null> | null };
+export type SiteSettingsPartsFragment = { __typename: 'SiteSettings', siteTitle: string, siteUrl: string, defaultDescription: string | null, keywords: Array<string | null> | null, socialImage: string | null, brandLabel: string, logo: string | null, favicon: string | null, vacationPopup: { __typename: 'SiteSettingsVacationPopup', enabled: boolean | null, endDate: string | null, title: string | null, lines: Array<{ __typename: 'SiteSettingsVacationPopupLines', segments: Array<{ __typename: 'SiteSettingsVacationPopupLinesSegments', text: string, bold: boolean | null, red: boolean | null } | null> | null } | null> | null } | null, navigation: Array<{ __typename: 'SiteSettingsNavigation', label: string, href: string, department: string | null, children: Array<{ __typename: 'SiteSettingsNavigationChildren', label: string, href: string } | null> | null } | null> | null };
 
-export type HomePagePartsFragment = { __typename: 'HomePage', title: string, seoTitle: string | null, seoDescription: string | null, doctors: Array<{ __typename: 'HomePageDoctors', name: string, initials: string, specialty: string, photo: string | null, photoPosition: string | null, href: string, servicesTitle: string | null, services: Array<string | null> | null, openingHours: string | null, phoneLabel: string | null, phoneHref: string | null } | null> | null, focusAreas: { __typename: 'HomePageFocusAreas', eyebrow: string | null, title: string, text: string | null, cards: Array<{ __typename: 'HomePageFocusAreasCards', title: string, text: string | null, href: string | null, linkLabel: string | null } | null> | null } | null, ordination: { __typename: 'HomePageOrdination', eyebrow: string | null, title: string, text: string | null, images: Array<{ __typename: 'HomePageOrdinationImages', image: string | null, imagePosition: string | null, alt: string | null } | null> | null } | null, directions: { __typename: 'HomePageDirections', eyebrow: string | null, title: string, text: string | null, mapTitle: string | null, mapQuery: string | null } | null };
+export type HomePagePartsFragment = { __typename: 'HomePage', title: string, seoTitle: string | null, seoDescription: string | null, doctors: Array<{ __typename: 'HomePageDoctors', department: string | null, name: string, initials: string, specialty: string, photo: string | null, photoPosition: string | null, href: string, servicesTitle: string | null, services: Array<string | null> | null, openingHours: string | null, phoneLabel: string | null, phoneHref: string | null } | null> | null, focusAreas: { __typename: 'HomePageFocusAreas', eyebrow: string | null, title: string, text: string | null, cards: Array<{ __typename: 'HomePageFocusAreasCards', department: string | null, title: string, text: string | null, href: string | null, linkLabel: string | null } | null> | null } | null, ordination: { __typename: 'HomePageOrdination', eyebrow: string | null, title: string, text: string | null, images: Array<{ __typename: 'HomePageOrdinationImages', image: string | null, imagePosition: string | null, alt: string | null } | null> | null } | null, directions: { __typename: 'HomePageDirections', eyebrow: string | null, title: string, text: string | null, mapTitle: string | null, mapQuery: string | null } | null };
 
-export type DoctorPagesPartsFragment = { __typename: 'DoctorPages', slug: string, title: string, seoTitle: string | null, seoDescription: string | null, subtitle: string, intro: string | null, portrait: string | null, photoPosition: string | null, credentials: Array<string | null> | null, sections: Array<{ __typename: 'DoctorPagesSections', id: string, short: string, title: string, theme: string | null, text: string | null, details: string | null, image: string | null, imagePosition: string | null, services: Array<string | null> | null, linkHref: string | null, linkLabel: string | null, actions: boolean | null } | null> | null };
+export type DoctorPagesPartsFragment = { __typename: 'DoctorPages', slug: string, department: string | null, title: string, seoTitle: string | null, seoDescription: string | null, subtitle: string, intro: string | null, portrait: string | null, photoPosition: string | null, credentials: Array<string | null> | null, sections: Array<{ __typename: 'DoctorPagesSections', id: string, short: string, title: string, theme: string | null, text: string | null, details: string | null, image: string | null, imagePosition: string | null, services: Array<string | null> | null, linkHref: string | null, linkLabel: string | null, actions: boolean | null } | null> | null };
 
-export type BookingPagePartsFragment = { __typename: 'BookingPage', title: string, seoTitle: string | null, seoDescription: string | null, eyebrow: string | null, heading: string, intro: string | null, steps: Array<string | null> | null, doctorQuestion: string, appointmentHeading: string | null, appointmentTypes: Array<string | null> | null, times: Array<string | null> | null, patientHeading: string | null, doctors: Array<{ __typename: 'BookingPageDoctors', label: string, name: string, initials: string, photo: string | null, photoPosition: string | null } | null> | null };
+export type BookingPagePartsFragment = { __typename: 'BookingPage', title: string, seoTitle: string | null, seoDescription: string | null, eyebrow: string | null, heading: string, intro: string | null, steps: Array<string | null> | null, doctorQuestion: string, appointmentHeading: string | null, appointmentTypes: Array<string | null> | null, times: Array<string | null> | null, patientHeading: string | null, doctors: Array<{ __typename: 'BookingPageDoctors', department: string | null, label: string, name: string, initials: string, photo: string | null, photoPosition: string | null } | null> | null };
 
-export type InfoPagesPartsFragment = { __typename: 'InfoPages', title: string, seoTitle: string | null, seoDescription: string | null, eyebrow: string | null, heading: string, intro: string | null, sections: Array<{ __typename: 'InfoPagesSections', title: string, text: string | null, items: Array<string | null> | null, href: string | null, linkLabel: string | null } | null> | null };
+export type InfoPagesPartsFragment = { __typename: 'InfoPages', department: string | null, title: string, seoTitle: string | null, seoDescription: string | null, eyebrow: string | null, heading: string, intro: string | null, sections: Array<{ __typename: 'InfoPagesSections', department: string | null, title: string, text: string | null, items: Array<string | null> | null, href: string | null, linkLabel: string | null } | null> | null };
 
 export type FaqPagePartsFragment = { __typename: 'FaqPage', title: string, seoTitle: string | null, seoDescription: string | null, eyebrow: string | null, heading: string, intro: string | null, faqs: Array<{ __typename: 'FaqPageFaqs', question: string, answer: string | null } | null> | null };
 
@@ -1637,7 +1690,7 @@ export type SiteSettingsQueryVariables = Exact<{
 }>;
 
 
-export type SiteSettingsQuery = { siteSettings: { __typename: 'SiteSettings', id: string, siteTitle: string, siteUrl: string, defaultDescription: string | null, keywords: Array<string | null> | null, socialImage: string | null, brandLabel: string, logo: string | null, favicon: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, vacationPopup: { __typename: 'SiteSettingsVacationPopup', enabled: boolean | null, endDate: string | null, title: string | null, lines: Array<{ __typename: 'SiteSettingsVacationPopupLines', segments: Array<{ __typename: 'SiteSettingsVacationPopupLinesSegments', text: string, bold: boolean | null, red: boolean | null } | null> | null } | null> | null } | null, navigation: Array<{ __typename: 'SiteSettingsNavigation', label: string, href: string } | null> | null } };
+export type SiteSettingsQuery = { siteSettings: { __typename: 'SiteSettings', id: string, siteTitle: string, siteUrl: string, defaultDescription: string | null, keywords: Array<string | null> | null, socialImage: string | null, brandLabel: string, logo: string | null, favicon: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, vacationPopup: { __typename: 'SiteSettingsVacationPopup', enabled: boolean | null, endDate: string | null, title: string | null, lines: Array<{ __typename: 'SiteSettingsVacationPopupLines', segments: Array<{ __typename: 'SiteSettingsVacationPopupLinesSegments', text: string, bold: boolean | null, red: boolean | null } | null> | null } | null> | null } | null, navigation: Array<{ __typename: 'SiteSettingsNavigation', label: string, href: string, department: string | null, children: Array<{ __typename: 'SiteSettingsNavigationChildren', label: string, href: string } | null> | null } | null> | null } };
 
 export type SiteSettingsConnectionQueryVariables = Exact<{
   before?: string | null | undefined;
@@ -1649,14 +1702,14 @@ export type SiteSettingsConnectionQueryVariables = Exact<{
 }>;
 
 
-export type SiteSettingsConnectionQuery = { siteSettingsConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'SiteSettings', id: string, siteTitle: string, siteUrl: string, defaultDescription: string | null, keywords: Array<string | null> | null, socialImage: string | null, brandLabel: string, logo: string | null, favicon: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, vacationPopup: { __typename: 'SiteSettingsVacationPopup', enabled: boolean | null, endDate: string | null, title: string | null, lines: Array<{ __typename: 'SiteSettingsVacationPopupLines', segments: Array<{ __typename: 'SiteSettingsVacationPopupLinesSegments', text: string, bold: boolean | null, red: boolean | null } | null> | null } | null> | null } | null, navigation: Array<{ __typename: 'SiteSettingsNavigation', label: string, href: string } | null> | null } | null } | null> | null } };
+export type SiteSettingsConnectionQuery = { siteSettingsConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'SiteSettings', id: string, siteTitle: string, siteUrl: string, defaultDescription: string | null, keywords: Array<string | null> | null, socialImage: string | null, brandLabel: string, logo: string | null, favicon: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, vacationPopup: { __typename: 'SiteSettingsVacationPopup', enabled: boolean | null, endDate: string | null, title: string | null, lines: Array<{ __typename: 'SiteSettingsVacationPopupLines', segments: Array<{ __typename: 'SiteSettingsVacationPopupLinesSegments', text: string, bold: boolean | null, red: boolean | null } | null> | null } | null> | null } | null, navigation: Array<{ __typename: 'SiteSettingsNavigation', label: string, href: string, department: string | null, children: Array<{ __typename: 'SiteSettingsNavigationChildren', label: string, href: string } | null> | null } | null> | null } | null } | null> | null } };
 
 export type HomePageQueryVariables = Exact<{
   relativePath: string;
 }>;
 
 
-export type HomePageQuery = { homePage: { __typename: 'HomePage', id: string, title: string, seoTitle: string | null, seoDescription: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, doctors: Array<{ __typename: 'HomePageDoctors', name: string, initials: string, specialty: string, photo: string | null, photoPosition: string | null, href: string, servicesTitle: string | null, services: Array<string | null> | null, openingHours: string | null, phoneLabel: string | null, phoneHref: string | null } | null> | null, focusAreas: { __typename: 'HomePageFocusAreas', eyebrow: string | null, title: string, text: string | null, cards: Array<{ __typename: 'HomePageFocusAreasCards', title: string, text: string | null, href: string | null, linkLabel: string | null } | null> | null } | null, ordination: { __typename: 'HomePageOrdination', eyebrow: string | null, title: string, text: string | null, images: Array<{ __typename: 'HomePageOrdinationImages', image: string | null, imagePosition: string | null, alt: string | null } | null> | null } | null, directions: { __typename: 'HomePageDirections', eyebrow: string | null, title: string, text: string | null, mapTitle: string | null, mapQuery: string | null } | null } };
+export type HomePageQuery = { homePage: { __typename: 'HomePage', id: string, title: string, seoTitle: string | null, seoDescription: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, doctors: Array<{ __typename: 'HomePageDoctors', department: string | null, name: string, initials: string, specialty: string, photo: string | null, photoPosition: string | null, href: string, servicesTitle: string | null, services: Array<string | null> | null, openingHours: string | null, phoneLabel: string | null, phoneHref: string | null } | null> | null, focusAreas: { __typename: 'HomePageFocusAreas', eyebrow: string | null, title: string, text: string | null, cards: Array<{ __typename: 'HomePageFocusAreasCards', department: string | null, title: string, text: string | null, href: string | null, linkLabel: string | null } | null> | null } | null, ordination: { __typename: 'HomePageOrdination', eyebrow: string | null, title: string, text: string | null, images: Array<{ __typename: 'HomePageOrdinationImages', image: string | null, imagePosition: string | null, alt: string | null } | null> | null } | null, directions: { __typename: 'HomePageDirections', eyebrow: string | null, title: string, text: string | null, mapTitle: string | null, mapQuery: string | null } | null } };
 
 export type HomePageConnectionQueryVariables = Exact<{
   before?: string | null | undefined;
@@ -1668,14 +1721,14 @@ export type HomePageConnectionQueryVariables = Exact<{
 }>;
 
 
-export type HomePageConnectionQuery = { homePageConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'HomePage', id: string, title: string, seoTitle: string | null, seoDescription: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, doctors: Array<{ __typename: 'HomePageDoctors', name: string, initials: string, specialty: string, photo: string | null, photoPosition: string | null, href: string, servicesTitle: string | null, services: Array<string | null> | null, openingHours: string | null, phoneLabel: string | null, phoneHref: string | null } | null> | null, focusAreas: { __typename: 'HomePageFocusAreas', eyebrow: string | null, title: string, text: string | null, cards: Array<{ __typename: 'HomePageFocusAreasCards', title: string, text: string | null, href: string | null, linkLabel: string | null } | null> | null } | null, ordination: { __typename: 'HomePageOrdination', eyebrow: string | null, title: string, text: string | null, images: Array<{ __typename: 'HomePageOrdinationImages', image: string | null, imagePosition: string | null, alt: string | null } | null> | null } | null, directions: { __typename: 'HomePageDirections', eyebrow: string | null, title: string, text: string | null, mapTitle: string | null, mapQuery: string | null } | null } | null } | null> | null } };
+export type HomePageConnectionQuery = { homePageConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'HomePage', id: string, title: string, seoTitle: string | null, seoDescription: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, doctors: Array<{ __typename: 'HomePageDoctors', department: string | null, name: string, initials: string, specialty: string, photo: string | null, photoPosition: string | null, href: string, servicesTitle: string | null, services: Array<string | null> | null, openingHours: string | null, phoneLabel: string | null, phoneHref: string | null } | null> | null, focusAreas: { __typename: 'HomePageFocusAreas', eyebrow: string | null, title: string, text: string | null, cards: Array<{ __typename: 'HomePageFocusAreasCards', department: string | null, title: string, text: string | null, href: string | null, linkLabel: string | null } | null> | null } | null, ordination: { __typename: 'HomePageOrdination', eyebrow: string | null, title: string, text: string | null, images: Array<{ __typename: 'HomePageOrdinationImages', image: string | null, imagePosition: string | null, alt: string | null } | null> | null } | null, directions: { __typename: 'HomePageDirections', eyebrow: string | null, title: string, text: string | null, mapTitle: string | null, mapQuery: string | null } | null } | null } | null> | null } };
 
 export type DoctorPagesQueryVariables = Exact<{
   relativePath: string;
 }>;
 
 
-export type DoctorPagesQuery = { doctorPages: { __typename: 'DoctorPages', id: string, slug: string, title: string, seoTitle: string | null, seoDescription: string | null, subtitle: string, intro: string | null, portrait: string | null, photoPosition: string | null, credentials: Array<string | null> | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, sections: Array<{ __typename: 'DoctorPagesSections', id: string, short: string, title: string, theme: string | null, text: string | null, details: string | null, image: string | null, imagePosition: string | null, services: Array<string | null> | null, linkHref: string | null, linkLabel: string | null, actions: boolean | null } | null> | null } };
+export type DoctorPagesQuery = { doctorPages: { __typename: 'DoctorPages', id: string, slug: string, department: string | null, title: string, seoTitle: string | null, seoDescription: string | null, subtitle: string, intro: string | null, portrait: string | null, photoPosition: string | null, credentials: Array<string | null> | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, sections: Array<{ __typename: 'DoctorPagesSections', id: string, short: string, title: string, theme: string | null, text: string | null, details: string | null, image: string | null, imagePosition: string | null, services: Array<string | null> | null, linkHref: string | null, linkLabel: string | null, actions: boolean | null } | null> | null } };
 
 export type DoctorPagesConnectionQueryVariables = Exact<{
   before?: string | null | undefined;
@@ -1687,14 +1740,14 @@ export type DoctorPagesConnectionQueryVariables = Exact<{
 }>;
 
 
-export type DoctorPagesConnectionQuery = { doctorPagesConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'DoctorPages', id: string, slug: string, title: string, seoTitle: string | null, seoDescription: string | null, subtitle: string, intro: string | null, portrait: string | null, photoPosition: string | null, credentials: Array<string | null> | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, sections: Array<{ __typename: 'DoctorPagesSections', id: string, short: string, title: string, theme: string | null, text: string | null, details: string | null, image: string | null, imagePosition: string | null, services: Array<string | null> | null, linkHref: string | null, linkLabel: string | null, actions: boolean | null } | null> | null } | null } | null> | null } };
+export type DoctorPagesConnectionQuery = { doctorPagesConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'DoctorPages', id: string, slug: string, department: string | null, title: string, seoTitle: string | null, seoDescription: string | null, subtitle: string, intro: string | null, portrait: string | null, photoPosition: string | null, credentials: Array<string | null> | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, sections: Array<{ __typename: 'DoctorPagesSections', id: string, short: string, title: string, theme: string | null, text: string | null, details: string | null, image: string | null, imagePosition: string | null, services: Array<string | null> | null, linkHref: string | null, linkLabel: string | null, actions: boolean | null } | null> | null } | null } | null> | null } };
 
 export type BookingPageQueryVariables = Exact<{
   relativePath: string;
 }>;
 
 
-export type BookingPageQuery = { bookingPage: { __typename: 'BookingPage', id: string, title: string, seoTitle: string | null, seoDescription: string | null, eyebrow: string | null, heading: string, intro: string | null, steps: Array<string | null> | null, doctorQuestion: string, appointmentHeading: string | null, appointmentTypes: Array<string | null> | null, times: Array<string | null> | null, patientHeading: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, doctors: Array<{ __typename: 'BookingPageDoctors', label: string, name: string, initials: string, photo: string | null, photoPosition: string | null } | null> | null } };
+export type BookingPageQuery = { bookingPage: { __typename: 'BookingPage', id: string, title: string, seoTitle: string | null, seoDescription: string | null, eyebrow: string | null, heading: string, intro: string | null, steps: Array<string | null> | null, doctorQuestion: string, appointmentHeading: string | null, appointmentTypes: Array<string | null> | null, times: Array<string | null> | null, patientHeading: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, doctors: Array<{ __typename: 'BookingPageDoctors', department: string | null, label: string, name: string, initials: string, photo: string | null, photoPosition: string | null } | null> | null } };
 
 export type BookingPageConnectionQueryVariables = Exact<{
   before?: string | null | undefined;
@@ -1706,14 +1759,14 @@ export type BookingPageConnectionQueryVariables = Exact<{
 }>;
 
 
-export type BookingPageConnectionQuery = { bookingPageConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'BookingPage', id: string, title: string, seoTitle: string | null, seoDescription: string | null, eyebrow: string | null, heading: string, intro: string | null, steps: Array<string | null> | null, doctorQuestion: string, appointmentHeading: string | null, appointmentTypes: Array<string | null> | null, times: Array<string | null> | null, patientHeading: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, doctors: Array<{ __typename: 'BookingPageDoctors', label: string, name: string, initials: string, photo: string | null, photoPosition: string | null } | null> | null } | null } | null> | null } };
+export type BookingPageConnectionQuery = { bookingPageConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'BookingPage', id: string, title: string, seoTitle: string | null, seoDescription: string | null, eyebrow: string | null, heading: string, intro: string | null, steps: Array<string | null> | null, doctorQuestion: string, appointmentHeading: string | null, appointmentTypes: Array<string | null> | null, times: Array<string | null> | null, patientHeading: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, doctors: Array<{ __typename: 'BookingPageDoctors', department: string | null, label: string, name: string, initials: string, photo: string | null, photoPosition: string | null } | null> | null } | null } | null> | null } };
 
 export type InfoPagesQueryVariables = Exact<{
   relativePath: string;
 }>;
 
 
-export type InfoPagesQuery = { infoPages: { __typename: 'InfoPages', id: string, title: string, seoTitle: string | null, seoDescription: string | null, eyebrow: string | null, heading: string, intro: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, sections: Array<{ __typename: 'InfoPagesSections', title: string, text: string | null, items: Array<string | null> | null, href: string | null, linkLabel: string | null } | null> | null } };
+export type InfoPagesQuery = { infoPages: { __typename: 'InfoPages', id: string, department: string | null, title: string, seoTitle: string | null, seoDescription: string | null, eyebrow: string | null, heading: string, intro: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, sections: Array<{ __typename: 'InfoPagesSections', department: string | null, title: string, text: string | null, items: Array<string | null> | null, href: string | null, linkLabel: string | null } | null> | null } };
 
 export type InfoPagesConnectionQueryVariables = Exact<{
   before?: string | null | undefined;
@@ -1725,7 +1778,7 @@ export type InfoPagesConnectionQueryVariables = Exact<{
 }>;
 
 
-export type InfoPagesConnectionQuery = { infoPagesConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'InfoPages', id: string, title: string, seoTitle: string | null, seoDescription: string | null, eyebrow: string | null, heading: string, intro: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, sections: Array<{ __typename: 'InfoPagesSections', title: string, text: string | null, items: Array<string | null> | null, href: string | null, linkLabel: string | null } | null> | null } | null } | null> | null } };
+export type InfoPagesConnectionQuery = { infoPagesConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'InfoPages', id: string, department: string | null, title: string, seoTitle: string | null, seoDescription: string | null, eyebrow: string | null, heading: string, intro: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, sections: Array<{ __typename: 'InfoPagesSections', department: string | null, title: string, text: string | null, items: Array<string | null> | null, href: string | null, linkLabel: string | null } | null> | null } | null } | null> | null } };
 
 export type FaqPageQueryVariables = Exact<{
   relativePath: string;
@@ -1833,6 +1886,12 @@ export const SiteSettingsPartsFragmentDoc = gql`
     __typename
     label
     href
+    department
+    children {
+      __typename
+      label
+      href
+    }
   }
 }
     `;
@@ -1844,6 +1903,7 @@ export const HomePagePartsFragmentDoc = gql`
   seoDescription
   doctors {
     __typename
+    department
     name
     initials
     specialty
@@ -1863,6 +1923,7 @@ export const HomePagePartsFragmentDoc = gql`
     text
     cards {
       __typename
+      department
       title
       text
       href
@@ -1895,6 +1956,7 @@ export const DoctorPagesPartsFragmentDoc = gql`
     fragment DoctorPagesParts on DoctorPages {
   __typename
   slug
+  department
   title
   seoTitle
   seoDescription
@@ -1933,6 +1995,7 @@ export const BookingPagePartsFragmentDoc = gql`
   doctorQuestion
   doctors {
     __typename
+    department
     label
     name
     initials
@@ -1948,6 +2011,7 @@ export const BookingPagePartsFragmentDoc = gql`
 export const InfoPagesPartsFragmentDoc = gql`
     fragment InfoPagesParts on InfoPages {
   __typename
+  department
   title
   seoTitle
   seoDescription
@@ -1956,6 +2020,7 @@ export const InfoPagesPartsFragmentDoc = gql`
   intro
   sections {
     __typename
+    department
     title
     text
     items

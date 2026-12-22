@@ -4,22 +4,35 @@
 
 @font-face {
   font-display: swap;
-  font-family: 'Futura';
+  font-family: 'Carlito';
   font-style: normal;
   font-weight: 400;
-  src: local('Futura'), local('Futura PT'), url('/fonts/futura/Futura-Book.woff2') format('woff2');
+  src: local('Carlito'), url('/fonts/carlito/carlito-latin-400-normal.woff2') format('woff2');
 }
 
 @font-face {
   font-display: swap;
-  font-family: 'Futura';
+  font-family: 'Carlito';
   font-style: normal;
-  font-weight: 600 700;
-  src: local('Futura Bold'), local('Futura PT Bold'), url('/fonts/futura/Futura-Bold.woff2') format('woff2');
+  font-weight: 700;
+  src: local('Carlito Bold'), url('/fonts/carlito/carlito-latin-700-normal.woff2') format('woff2');
 }
 
 html {
+  --department: #fff;
+  --department-item: #eef0f2;
+  scroll-padding-top: 6rem;
   scroll-behavior: smooth;
+}
+
+[data-department='general'] {
+  --department: theme('colors.reiter');
+  --department-item: #adbfce;
+}
+
+[data-department='internal'] {
+  --department: #f4efe7;
+  --department-item: #e1d6c6;
 }
 
 :focus-visible {
@@ -44,7 +57,6 @@ body {
   background:
     radial-gradient(circle at 8% 0%, rgb(195 207 219 / 0.45), transparent 32rem),
     linear-gradient(180deg, #ffffff 0%, #ffffff 100%);
-  font-family: Futura, 'Futura PT', 'Century Gothic', ui-sans-serif, system-ui, sans-serif;
 }
 
 ::selection {
@@ -63,7 +75,6 @@ body {
 .logo-title {
   align-items: center;
   display: inline-flex;
-  font-family: Futura, 'Futura PT', 'Century Gothic', ui-sans-serif, system-ui, sans-serif;
   min-height: 2.25rem;
 }
 
@@ -73,48 +84,8 @@ body {
 }
 
 .header-wordmark {
-  white-space: nowrap;
-}
-
-.header-wordmark strong {
-  font-weight: 800;
-  letter-spacing: 0.08em;
-}
-
-.menu-link {
-  border-bottom: 1px solid rgb(0 0 0 / 0.08);
-  padding: 0.75rem 0;
-}
-
-.nav-pill {
-  border-radius: 999px;
-  color: rgb(0 0 0 / 0.68);
-  padding: 0.7rem 0.9rem;
-  position: relative;
-  transition: background 180ms ease, color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
-}
-
-.nav-pill::after {
-  display: none;
-}
-
-.nav-pill:hover,
-.nav-pill.is-active {
-  background: #fff;
-  color: #000;
-  box-shadow: 0 0.6rem 1.5rem rgb(0 0 0 / 0.06);
-  transform: translateY(-1px);
-}
-
-.mobile-menu-link {
-  opacity: 0;
-  transform: translateX(1rem);
-  transition: opacity 260ms ease, transform 260ms ease;
-}
-
-nav.translate-x-0 .mobile-menu-link {
-  opacity: 1;
-  transform: translateX(0);
+  overflow-wrap: anywhere;
+  line-height: 1.15;
 }
 
 .profile-photo {
@@ -170,11 +141,6 @@ nav.translate-x-0 .mobile-menu-link {
 }
 
 @media (max-width: 420px) {
-  .header-wordmark {
-    font-size: 0.72rem;
-    letter-spacing: 0.04em;
-  }
-
   .booking-progress-label {
     font-size: 0.58rem;
     letter-spacing: 0.06em;
@@ -232,8 +198,8 @@ nav.translate-x-0 .mobile-menu-link {
 }
 
 .choice-card:has(input:checked) {
-  background: #C3CFDB;
-  border-color: #C3CFDB;
+  background: var(--department-item);
+  border-color: currentColor;
 }
 
 .choice-card input[type='radio'] {
@@ -364,7 +330,7 @@ nav.translate-x-0 .mobile-menu-link {
 }
 
 .booking-field-card {
-  background: rgb(244 239 231 / 0.7);
+  background: var(--department);
   border: 1px solid rgb(0 0 0 / 0.08);
   border-radius: 1.5rem;
   padding: 1rem;
@@ -377,7 +343,7 @@ nav.translate-x-0 .mobile-menu-link {
 
 .doctor-booking-card {
   align-items: center;
-  background: #fff;
+  background: var(--department);
   border: 1px solid rgb(0 0 0 / 0.1);
   border-radius: 2rem;
   cursor: pointer;
@@ -390,32 +356,17 @@ nav.translate-x-0 .mobile-menu-link {
   transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
 }
 
-.doctor-booking-card::after {
-  background: linear-gradient(90deg, transparent, rgb(195 207 219 / 0.42));
-  bottom: 0;
-  content: '';
-  opacity: 0;
-  position: absolute;
-  right: 0;
-  top: 0;
-  transition: opacity 180ms ease;
-  width: 55%;
-}
-
 .doctor-booking-card:hover,
 .doctor-booking-card:has(input:checked) {
-  border-color: #C3CFDB;
+  background: var(--department-item);
+  border-color: currentColor;
   box-shadow: 0 1.25rem 3rem rgb(0 0 0 / 0.08);
   transform: translateY(-2px);
 }
 
-.doctor-booking-card:has(input:checked)::after {
-  opacity: 1;
-}
-
-.doctor-booking-card > * {
-  position: relative;
-  z-index: 1;
+.doctor-booking-card:focus-within {
+  outline: 3px solid #000;
+  outline-offset: 3px;
 }
 
 .doctor-booking-card strong {
@@ -432,7 +383,7 @@ nav.translate-x-0 .mobile-menu-link {
 
 .booking-photo {
   align-items: center;
-  background: #C3CFDB;
+  background: var(--department-item);
   border: 0.45rem solid #fff;
   border-radius: 999px;
   box-shadow: 0 0.75rem 1.75rem rgb(0 0 0 / 0.08);

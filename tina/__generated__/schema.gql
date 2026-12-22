@@ -131,9 +131,16 @@ type SiteSettingsVacationPopup {
   lines: [SiteSettingsVacationPopupLines]
 }
 
+type SiteSettingsNavigationChildren {
+  label: String!
+  href: String!
+}
+
 type SiteSettingsNavigation {
   label: String!
   href: String!
+  department: String
+  children: [SiteSettingsNavigationChildren]
 }
 
 type SiteSettings implements Node & Document {
@@ -196,9 +203,16 @@ input SiteSettingsVacationPopupFilter {
   lines: SiteSettingsVacationPopupLinesFilter
 }
 
+input SiteSettingsNavigationChildrenFilter {
+  label: StringFilter
+  href: StringFilter
+}
+
 input SiteSettingsNavigationFilter {
   label: StringFilter
   href: StringFilter
+  department: StringFilter
+  children: SiteSettingsNavigationChildrenFilter
 }
 
 input SiteSettingsFilter {
@@ -226,6 +240,7 @@ type SiteSettingsConnection implements Connection {
 }
 
 type HomePageDoctors {
+  department: String
   name: String!
   initials: String!
   specialty: String!
@@ -240,6 +255,7 @@ type HomePageDoctors {
 }
 
 type HomePageFocusAreasCards {
+  department: String
   title: String!
   text: String
   href: String
@@ -288,6 +304,7 @@ type HomePage implements Node & Document {
 }
 
 input HomePageDoctorsFilter {
+  department: StringFilter
   name: StringFilter
   initials: StringFilter
   specialty: StringFilter
@@ -302,6 +319,7 @@ input HomePageDoctorsFilter {
 }
 
 input HomePageFocusAreasCardsFilter {
+  department: StringFilter
   title: StringFilter
   text: StringFilter
   href: StringFilter
@@ -374,6 +392,7 @@ type DoctorPagesSections {
 
 type DoctorPages implements Node & Document {
   slug: String!
+  department: String
   title: String!
   seoTitle: String
   seoDescription: String
@@ -405,6 +424,7 @@ input DoctorPagesSectionsFilter {
 
 input DoctorPagesFilter {
   slug: StringFilter
+  department: StringFilter
   title: StringFilter
   seoTitle: StringFilter
   seoDescription: StringFilter
@@ -428,6 +448,7 @@ type DoctorPagesConnection implements Connection {
 }
 
 type BookingPageDoctors {
+  department: String
   label: String!
   name: String!
   initials: String!
@@ -455,6 +476,7 @@ type BookingPage implements Node & Document {
 }
 
 input BookingPageDoctorsFilter {
+  department: StringFilter
   label: StringFilter
   name: StringFilter
   initials: StringFilter
@@ -490,6 +512,7 @@ type BookingPageConnection implements Connection {
 }
 
 type InfoPagesSections {
+  department: String
   title: String!
   text: String
   items: [String]
@@ -498,6 +521,7 @@ type InfoPagesSections {
 }
 
 type InfoPages implements Node & Document {
+  department: String
   title: String!
   seoTitle: String
   seoDescription: String
@@ -511,6 +535,7 @@ type InfoPages implements Node & Document {
 }
 
 input InfoPagesSectionsFilter {
+  department: StringFilter
   title: StringFilter
   text: StringFilter
   items: StringFilter
@@ -519,6 +544,7 @@ input InfoPagesSectionsFilter {
 }
 
 input InfoPagesFilter {
+  department: StringFilter
   title: StringFilter
   seoTitle: StringFilter
   seoDescription: StringFilter
@@ -779,9 +805,16 @@ input SiteSettingsVacationPopupMutation {
   lines: [SiteSettingsVacationPopupLinesMutation]
 }
 
+input SiteSettingsNavigationChildrenMutation {
+  label: String
+  href: String
+}
+
 input SiteSettingsNavigationMutation {
   label: String
   href: String
+  department: String
+  children: [SiteSettingsNavigationChildrenMutation]
 }
 
 input SiteSettingsMutation {
@@ -798,6 +831,7 @@ input SiteSettingsMutation {
 }
 
 input HomePageDoctorsMutation {
+  department: String
   name: String
   initials: String
   specialty: String
@@ -812,6 +846,7 @@ input HomePageDoctorsMutation {
 }
 
 input HomePageFocusAreasCardsMutation {
+  department: String
   title: String
   text: String
   href: String
@@ -873,6 +908,7 @@ input DoctorPagesSectionsMutation {
 
 input DoctorPagesMutation {
   slug: String
+  department: String
   title: String
   seoTitle: String
   seoDescription: String
@@ -885,6 +921,7 @@ input DoctorPagesMutation {
 }
 
 input BookingPageDoctorsMutation {
+  department: String
   label: String
   name: String
   initials: String
@@ -909,6 +946,7 @@ input BookingPageMutation {
 }
 
 input InfoPagesSectionsMutation {
+  department: String
   title: String
   text: String
   items: [String]
@@ -917,6 +955,7 @@ input InfoPagesSectionsMutation {
 }
 
 input InfoPagesMutation {
+  department: String
   title: String
   seoTitle: String
   seoDescription: String

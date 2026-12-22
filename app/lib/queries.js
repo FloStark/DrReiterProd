@@ -13,7 +13,7 @@ export const siteFields = `
     title
     lines { segments { text bold red } }
   }
-  navigation { label href }
+  navigation { label href department children { label href } }
 `;
 
 export const homeFields = `
@@ -21,6 +21,7 @@ export const homeFields = `
   seoTitle
   seoDescription
   doctors {
+    department
     name
     initials
     specialty
@@ -37,7 +38,7 @@ export const homeFields = `
     eyebrow
     title
     text
-    cards { title text href linkLabel }
+    cards { title text href linkLabel department }
   }
   ordination {
     eyebrow
@@ -55,6 +56,7 @@ export const homeFields = `
 `;
 
 export const doctorFields = `
+  department
   slug
   title
   seoTitle
@@ -89,7 +91,7 @@ export const bookingFields = `
   intro
   steps
   doctorQuestion
-  doctors { label name initials photo photoPosition }
+  doctors { label name initials photo photoPosition department }
   appointmentHeading
   appointmentTypes
   times
@@ -126,13 +128,14 @@ export const contactFields = `
 `;
 
 export const infoFields = `
+  department
   title
   seoTitle
   seoDescription
   eyebrow
   heading
   intro
-  sections { title text items href linkLabel }
+  sections { title text items href linkLabel department }
 `;
 
 export const faqFields = `

@@ -8,8 +8,8 @@
   "steps": ["1 Arzt", "2 Termin", "3 Daten"],
   "doctorQuestion": "Bei wem möchten Sie einen Termin vereinbaren?",
   "doctors": [
-    { "label": "Dr. L. R.", "name": "Dr. Lukas Reiter", "initials": "LR", "photo": "", "photoPosition": "center" },
-    { "label": "Dr. S. R.", "name": "Dr. Sigrid Reiter", "initials": "SR", "photo": "", "photoPosition": "center" }
+    { "label": "Dr. L. R.", "name": "Dr. Lukas Reiter", "department": "internal", "initials": "LR", "photo": "", "photoPosition": "center" },
+    { "label": "Dr. S. R.", "name": "Dr. Sigrid Reiter", "department": "general", "initials": "SR", "photo": "", "photoPosition": "center" }
   ],
   "appointmentHeading": "Terminart, Tag und Uhrzeit wählen",
   "appointmentTypes": ["Innere Medizin", "Allgemeinmedizin"],

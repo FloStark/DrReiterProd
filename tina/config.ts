@@ -3,9 +3,25 @@ import { defineConfig } from 'tinacms';
 const branch = process.env.GITHUB_BRANCH || process.env.HEAD || 'main';
 const clientId = process.env.NEXT_PUBLIC_TINA_CLIENT_ID || 'a7f121a6-ef75-447d-bd19-ea1b25d3d4e2';
 
-const navigationFields = [
+const departmentField = {
+  type: 'string',
+  name: 'department',
+  label: 'Fachbereich (Akzentfarbe)',
+  options: [
+    { label: 'Allgemeinmedizin – Blau', value: 'general' },
+    { label: 'Innere Medizin – Beige', value: 'internal' }
+  ]
+} as const;
+
+const navigationLinkFields = [
   { type: 'string', name: 'label', label: 'Label', required: true },
   { type: 'string', name: 'href', label: 'Link', required: true }
+] as const;
+
+const navigationFields = [
+  ...navigationLinkFields,
+  departmentField,
+  { type: 'object', name: 'children', label: 'Unterpunkte', list: true, fields: navigationLinkFields }
 ] as const;
 
 const seoFields = [
@@ -44,6 +60,7 @@ const mapFields = [
 ] as const;
 
 const linkCardFields = [
+  departmentField,
   { type: 'string', name: 'title', label: 'Titel', required: true },
   { type: 'string', name: 'text', label: 'Text', ui: { component: 'textarea' } },
   { type: 'string', name: 'href', label: 'Link' },
@@ -51,6 +68,7 @@ const linkCardFields = [
 ] as const;
 
 const homeDoctorFields = [
+  departmentField,
   { type: 'string', name: 'name', label: 'Name', required: true },
   { type: 'string', name: 'initials', label: 'Initialen', required: true },
   { type: 'string', name: 'specialty', label: 'Facharztbezeichnung', required: true },
@@ -65,6 +83,7 @@ const homeDoctorFields = [
 ] as const;
 
 const bookingDoctorFields = [
+  departmentField,
   { type: 'string', name: 'label', label: 'Kachel-Label', required: true },
   { type: 'string', name: 'name', label: 'Name', required: true },
   { type: 'string', name: 'initials', label: 'Initialen', required: true },
@@ -79,6 +98,7 @@ const legalFields = [
 ] as const;
 
 const infoPageFields = [
+  departmentField,
   { type: 'string', name: 'title', label: 'Meta-Titel', required: true },
   ...seoFields,
   { type: 'string', name: 'eyebrow', label: 'Eyebrow' },
@@ -90,6 +110,7 @@ const infoPageFields = [
     label: 'Abschnitte',
     list: true,
     fields: [
+      departmentField,
       { type: 'string', name: 'title', label: 'Titel', required: true },
       { type: 'string', name: 'text', label: 'Text', ui: { component: 'textarea' } },
       { type: 'string', name: 'items', label: 'Punkte', list: true },
@@ -238,6 +259,7 @@ export default defineConfig({
         ui: { router: ({ document }) => `/${document._sys.filename}` },
         fields: [
           { type: 'string', name: 'slug', label: 'Slug', required: true },
+          departmentField,
           { type: 'string', name: 'title', label: 'Überschrift', required: true },
           ...seoFields,
           { type: 'string', name: 'subtitle', label: 'Untertitel', required: true },
@@ -254,7 +276,7 @@ export default defineConfig({
               { type: 'string', name: 'id', label: 'HTML-ID', required: true },
               { type: 'string', name: 'short', label: 'Side-Nav Kurzlabel', required: true },
               { type: 'string', name: 'title', label: 'Abschnittstitel', required: true },
-              { type: 'string', name: 'theme', label: 'Farbschema', options: ['light', 'accent'] },
+              { type: 'string', name: 'theme', label: 'Abschnittshintergrund', options: [{ label: 'Hell', value: 'light' }, { label: 'Fachbereichsfarbe', value: 'accent' }] },
               { type: 'string', name: 'text', label: 'Beschreibung', ui: { component: 'textarea' } },
               { type: 'string', name: 'details', label: 'Detailtext', ui: { component: 'textarea' } },
               { type: 'image', name: 'image', label: 'Abschnittsbild' },

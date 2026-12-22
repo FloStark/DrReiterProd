@@ -27,6 +27,12 @@ fragment SiteSettingsParts on SiteSettings {
     __typename
     label
     href
+    department
+    children {
+      __typename
+      label
+      href
+    }
   }
 }
 
@@ -37,6 +43,7 @@ fragment HomePageParts on HomePage {
   seoDescription
   doctors {
     __typename
+    department
     name
     initials
     specialty
@@ -56,6 +63,7 @@ fragment HomePageParts on HomePage {
     text
     cards {
       __typename
+      department
       title
       text
       href
@@ -87,6 +95,7 @@ fragment HomePageParts on HomePage {
 fragment DoctorPagesParts on DoctorPages {
   __typename
   slug
+  department
   title
   seoTitle
   seoDescription
@@ -124,6 +133,7 @@ fragment BookingPageParts on BookingPage {
   doctorQuestion
   doctors {
     __typename
+    department
     label
     name
     initials
@@ -138,6 +148,7 @@ fragment BookingPageParts on BookingPage {
 
 fragment InfoPagesParts on InfoPages {
   __typename
+  department
   title
   seoTitle
   seoDescription
@@ -146,6 +157,7 @@ fragment InfoPagesParts on InfoPages {
   intro
   sections {
     __typename
+    department
     title
     text
     items

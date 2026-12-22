@@ -8,6 +8,7 @@
   "sections": [
     {
       "title": "Innere Medizin",
+      "department": "internal",
       "text": "Abklärung, Behandlung und Verlaufskontrolle internistischer Beschwerden mit strukturierter Diagnostik und verständlicher Befundbesprechung.",
       "href": "/lukas-reiter#innere-medizin",
       "linkLabel": "Zu Dr. Lukas Reiter",
@@ -15,6 +16,7 @@
     },
     {
       "title": "Allgemeinmedizin",
+      "department": "general",
       "text": "Hausärztliche Versorgung für akute Beschwerden, chronische Erkrankungen, Kontrollen und persönliche medizinische Anliegen.",
       "href": "/sigrid-reiter#allgemeinmedizin",
       "linkLabel": "Zu Dr. Sigrid Reiter",
@@ -22,6 +24,7 @@
     },
     {
       "title": "Vorsorgeuntersuchung",
+      "department": "general",
       "text": "Vorsorge mit Fokus auf Früherkennung, Risikoeinschätzung, Laborplanung und verständliche Einordnung der Ergebnisse.",
       "href": "/vorsorgeuntersuchung",
       "linkLabel": "Mehr zur Vorsorge",
@@ -29,6 +32,7 @@
     },
     {
       "title": "Gutachten",
+      "department": "internal",
       "text": "Medizinische Gutachten und Stellungnahmen nach individueller Terminvereinbarung und strukturierter Befunderhebung.",
       "href": "/gutachten",
       "linkLabel": "Mehr zu Gutachten",

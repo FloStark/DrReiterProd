@@ -73,10 +73,9 @@ export function HomeClient(props) {
 
   return (
     <PageFrame site={site}>
-      <section className="relative mx-auto grid max-w-7xl divide-y divide-black/15 px-5 py-12 md:grid-cols-2 md:divide-y-0 md:px-8">
-        <div className="absolute bottom-12 left-1/2 top-12 hidden w-px -translate-x-1/2 bg-black/15 md:block" aria-hidden="true" />
-        {page.doctors.map((doctor, index) => (
-          <article key={doctor.href} className={`flex flex-col items-center justify-between gap-8 rounded-[2.4rem] text-center ${index === 0 ? 'pb-10 md:pr-12 md:pb-0' : 'pt-10 md:pt-0 md:pl-12'}`}>
+      <section className="mx-auto grid max-w-7xl gap-6 px-5 py-12 md:grid-cols-2 md:px-8">
+        {page.doctors.map((doctor) => (
+          <article key={doctor.href} data-department={doctor.department} className="flex flex-col items-center justify-between gap-8 rounded-2xl bg-department p-5 text-center md:p-8">
             <div className="flex w-full flex-col items-center gap-6">
               <Link href={doctor.href} className="profile-photo" aria-label={doctor.name}>
                 {doctor.photo ? <img src={doctor.photo} alt={doctor.name} style={{ objectPosition: doctor.photoPosition || 'center' }} data-tina-field={tinaField(doctor, 'photo')} /> : <span data-tina-field={tinaField(doctor, 'initials')}>{doctor.initials}</span>}
@@ -85,11 +84,11 @@ export function HomeClient(props) {
                 <p className="text-xs uppercase tracking-[0.28em] text-black/55" data-tina-field={tinaField(doctor, 'specialty')}>{doctor.specialty}</p>
                 <h2 className="mt-3 font-serif text-4xl md:text-6xl" data-tina-field={tinaField(doctor, 'name')}>{doctor.name}</h2>
               </div>
-              <div className="premium-card w-full max-w-md rounded-[2rem] border border-black/10 bg-white p-5 text-left shadow-sm">
-                <h3 className="text-xs font-semibold uppercase tracking-[0.24em] text-black/45" data-tina-field={tinaField(doctor, 'servicesTitle')}>{doctor.servicesTitle}</h3>
+              <div className="w-full max-w-md text-left">
+                <h3 className="text-xs font-semibold uppercase tracking-[0.24em] text-black/70" data-tina-field={tinaField(doctor, 'servicesTitle')}>{doctor.servicesTitle}</h3>
                 <ul className="mt-4 grid gap-3">
                   {doctor.services.map((service, serviceIndex) => (
-                    <li key={service} className="flex items-start gap-3 rounded-2xl bg-reiter/35 px-4 py-3" data-tina-field={tinaField(doctor, 'services', serviceIndex)}>
+                    <li key={service} className="flex items-start gap-3 rounded-lg bg-department-item px-4 py-3" data-tina-field={tinaField(doctor, 'services', serviceIndex)}>
                       <span className="service-dot" aria-hidden="true" />
                       <span>{service}</span>
                     </li>
@@ -115,7 +114,7 @@ export function HomeClient(props) {
             </div>
             <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
               {focusAreas.cards?.map((card, index) => (
-                <article key={card.title} className="premium-card flex min-h-72 flex-col justify-between rounded-[2rem] border border-black/10 bg-white p-6 shadow-sm" data-tina-field={tinaField(focusAreas, 'cards', index)}>
+                <article key={card.title} data-department={card.department} className="premium-card flex min-h-72 flex-col justify-between rounded-[2rem] border border-black/10 bg-department p-6 shadow-sm" data-tina-field={tinaField(focusAreas, 'cards', index)}>
                   <div>
                     <h3 className="safe-text text-2xl font-bold leading-tight" data-tina-field={tinaField(card, 'title')}>{card.title}</h3>
                     <p className="mt-4 leading-7 text-black/65" data-tina-field={tinaField(card, 'text')}>{card.text}</p>
@@ -149,15 +148,15 @@ export function DoctorClient(props) {
 
   return (
     <PageFrame site={site}>
-      <section className="doctor-heading mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-24">
-        <div className="grid gap-8 rounded-[2.4rem] bg-[#f4efe7] p-7 shadow-2xl shadow-black/5 md:grid-cols-[1fr_0.72fr] md:items-end md:rounded-[3.5rem] md:p-10 lg:p-12">
+      <section data-department={doctor.department} className="doctor-heading mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-24">
+        <div className="grid gap-8 rounded-[2.4rem] bg-department p-7 shadow-2xl shadow-black/5 md:grid-cols-[1fr_0.72fr] md:items-end md:rounded-[3.5rem] md:p-10 lg:p-12">
           <div>
             <p className="eyebrow" data-tina-field={tinaField(doctor, 'subtitle')}>{doctor.subtitle}</p>
             <h1 className="safe-text mt-5 text-5xl font-bold leading-[0.92] tracking-[-0.05em] md:text-8xl" data-tina-field={tinaField(doctor, 'title')}>{doctor.title}</h1>
             {doctor.intro ? <p className="mt-7 max-w-3xl text-lg leading-8 text-black/70 md:text-xl md:leading-9" data-tina-field={tinaField(doctor, 'intro')}>{doctor.intro}</p> : null}
             {doctor.credentials?.length ? (
               <div className="mt-8 flex flex-wrap gap-3">
-                {doctor.credentials.map((credential, index) => <span key={credential} className="rounded-full bg-white px-4 py-2 text-sm font-semibold shadow-sm" data-tina-field={tinaField(doctor, 'credentials', index)}>{credential}</span>)}
+                {doctor.credentials.map((credential, index) => <span key={credential} className="rounded-full bg-department-item px-4 py-2 text-sm font-semibold" data-tina-field={tinaField(doctor, 'credentials', index)}>{credential}</span>)}
               </div>
             ) : null}
           </div>
@@ -170,37 +169,37 @@ export function DoctorClient(props) {
         const imageFirst = sectionIndex % 2 === 1;
 
         return (
-        <section key={section.id} id={section.id} className="doctor-section px-5 py-10 md:px-8 md:py-14">
-          <div className={`mx-auto grid max-w-7xl gap-10 overflow-hidden rounded-[2.4rem] p-6 shadow-2xl md:grid-cols-2 md:items-center md:rounded-[3rem] md:p-10 ${section.theme === 'accent' ? 'bg-[#24384d] text-white shadow-black/10' : 'bg-white/75 text-black shadow-black/5'}`}>
+        <section key={section.id} id={section.id} data-department={doctor.department} className="doctor-section px-5 py-10 md:px-8 md:py-14">
+          <div className={`mx-auto grid max-w-7xl gap-10 overflow-hidden rounded-[2.4rem] p-6 shadow-xl shadow-black/5 md:grid-cols-2 md:items-center md:rounded-[3rem] md:p-10 ${section.theme === 'accent' ? 'bg-department' : 'bg-department-light'}`}>
             <div className={`min-w-0 ${imageFirst ? 'md:order-2' : ''}`}>
-              <p className={`eyebrow ${section.theme === 'accent' ? '!text-white/75' : ''}`} data-tina-field={tinaField(section, 'short')}>{section.short}</p>
+              <p className="eyebrow !text-black/70" data-tina-field={tinaField(section, 'short')}>{section.short}</p>
               <h2 className="safe-text mt-4 text-3xl font-bold leading-none tracking-[-0.04em] sm:text-4xl md:text-6xl" data-tina-field={tinaField(section, 'title')}>{section.title}</h2>
-              <p className={`mt-6 text-xl leading-9 ${section.theme === 'accent' ? 'text-white/90' : 'text-black/70'}`} data-tina-field={tinaField(section, 'text')}>{section.text}</p>
-              {section.details ? <p className={`mt-5 leading-8 ${section.theme === 'accent' ? 'text-white/75' : 'text-black/62'}`} data-tina-field={tinaField(section, 'details')}>{section.details}</p> : null}
+              <p className="mt-6 text-xl leading-9 text-black/75" data-tina-field={tinaField(section, 'text')}>{section.text}</p>
+              {section.details ? <p className="mt-5 leading-8 text-black/70" data-tina-field={tinaField(section, 'details')}>{section.details}</p> : null}
               <ul className="mt-8 grid gap-3 sm:grid-cols-2">
                 {section.services.map((service, index) => (
-                  <li key={service} className={`flex items-start gap-3 rounded-[1.5rem] border p-5 ${section.theme === 'accent' ? 'border-white/10 bg-white/10 text-white' : 'border-black/5 bg-[#f4efe7]'}`} data-tina-field={tinaField(section, 'services', index)}>
-                    <span className={section.theme === 'accent' ? 'mt-2 h-2 w-2 flex-none rounded-full bg-reiter shadow-[0_0_0_5px_rgb(195_207_219_/_0.18)]' : 'service-dot'} aria-hidden="true" />
+                  <li key={service} className="flex items-start gap-3 rounded-[1.5rem] bg-department-item p-5" data-tina-field={tinaField(section, 'services', index)}>
+                    <span className="service-dot" aria-hidden="true" />
                     <span className="safe-text min-w-0">{service}</span>
                   </li>
                 ))}
               </ul>
               {section.actions ? (
                 <div className={`mt-6 grid gap-3 sm:max-w-3xl ${section.linkHref && section.linkLabel ? 'sm:grid-cols-3' : 'sm:grid-cols-2'}`}>
-                  {section.linkHref && section.linkLabel ? <Link href={section.linkHref} className={`flex items-center justify-center rounded-full px-6 py-3 text-center text-sm font-bold transition hover:-translate-y-0.5 ${section.theme === 'accent' ? 'bg-white text-black hover:bg-reiter' : 'bg-black text-white hover:bg-[#24384d]'}`} data-tina-field={tinaField(section, 'linkLabel')}>{section.linkLabel}</Link> : null}
+                  {section.linkHref && section.linkLabel ? <Link href={section.linkHref} className="flex items-center justify-center rounded-full bg-white px-6 py-3 text-center text-sm font-bold transition hover:bg-department-item" data-tina-field={tinaField(section, 'linkLabel')}>{section.linkLabel}</Link> : null}
                   <Link href="/terminvereinbarung" className="flex items-center justify-center rounded-full bg-black px-6 py-3 text-center text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#24384d]">Terminvereinbarung</Link>
                   <Link href="/rezeptbestellung" className="flex items-center justify-center rounded-full border border-black/15 bg-white px-6 py-3 text-center text-sm font-bold text-black transition hover:-translate-y-0.5 hover:border-black">Rezeptbestellung</Link>
                 </div>
               ) : section.linkHref && section.linkLabel ? (
-                <Link href={section.linkHref} className={`mt-6 inline-flex rounded-full px-6 py-3 text-sm font-bold transition hover:-translate-y-0.5 ${section.theme === 'accent' ? 'bg-white text-black hover:bg-reiter' : 'bg-black text-white hover:bg-[#24384d]'}`} data-tina-field={tinaField(section, 'linkLabel')}>{section.linkLabel}</Link>
+                <Link href={section.linkHref} className="mt-6 inline-flex rounded-full bg-white px-6 py-3 text-sm font-bold transition hover:bg-department-item" data-tina-field={tinaField(section, 'linkLabel')}>{section.linkLabel}</Link>
               ) : null}
             </div>
             <div className={`min-w-0 ${imageFirst ? 'md:order-1' : ''}`}>
-              <div className={`overflow-hidden rounded-[2rem] p-3 shadow-2xl ${section.theme === 'accent' ? 'bg-white/10 shadow-black/20' : 'bg-[#f4efe7] shadow-black/5'}`}>
+              <div className="overflow-hidden rounded-[2rem] bg-white p-3 shadow-xl shadow-black/5">
                 {section.image ? (
                   <img className="aspect-[4/3] w-full rounded-[1.5rem] object-cover" src={section.image} alt={section.title} style={{ objectPosition: section.imagePosition || 'center' }} data-tina-field={tinaField(section, 'image')} />
                 ) : (
-                  <div className={`grid aspect-[4/3] place-items-center rounded-[1.5rem] text-center ${section.theme === 'accent' ? 'bg-white/10 text-white/60' : 'bg-reiter/40 text-black/45'}`} data-tina-field={tinaField(section, 'image')}>
+                  <div className="grid aspect-[4/3] place-items-center rounded-[1.5rem] bg-department-light text-center text-black/70" data-tina-field={tinaField(section, 'image')}>
                     <span className="max-w-xs px-6 text-sm font-semibold uppercase tracking-[0.24em]">Bild in TinaCMS hochladen</span>
                   </div>
                 )}
@@ -265,9 +264,9 @@ export function BookingClient(props) {
             </div>
           ))}
         </div>
-        <form className="appointment-panel mt-8 rounded-[2rem] border border-black/10 bg-white p-5 shadow-xl shadow-black/5 md:p-10" aria-describedby="booking-status" onSubmit={(event) => event.preventDefault()}>
+        <form data-department={selectedDoctor?.department} className="appointment-panel mt-8 rounded-[2rem] border border-black/10 bg-white p-5 shadow-xl shadow-black/5 md:p-10" aria-describedby="booking-status" onSubmit={(event) => event.preventDefault()}>
           {selectedDoctor && step > 0 ? (
-            <div className="mb-8 flex items-center justify-between gap-4 rounded-2xl bg-[#f4efe7] px-4 py-3 text-sm">
+            <div className="mb-8 flex items-center justify-between gap-4 rounded-2xl bg-department px-4 py-3 text-sm">
               <span><span className="text-black/50">Arzt:</span> <strong>{selectedDoctor.name}</strong></span>
               <button type="button" className="font-semibold underline underline-offset-4" onClick={() => setStep(0)}>Ändern</button>
             </div>
@@ -280,7 +279,7 @@ export function BookingClient(props) {
               </div>
               <div className="grid gap-4 md:grid-cols-2">
                 {page.doctors.map((doctor, index) => (
-                  <label key={doctor.name} className="doctor-booking-card" data-tina-field={tinaField(page, 'doctors', index)}>
+                  <label key={doctor.name} data-department={doctor.department} className="doctor-booking-card" data-tina-field={tinaField(page, 'doctors', index)}>
                     <input className="sr-only" required type="radio" name="doctor" value={doctor.name} checked={form.doctor === doctor.name} onChange={update} />
                     <span className="booking-photo" data-tina-field={tinaField(doctor, doctor.photo ? 'photo' : 'initials')}>
                       {doctor.photo ? <img src={doctor.photo} alt={doctor.name} style={{ objectPosition: doctor.photoPosition || 'center' }} /> : doctor.initials}
@@ -348,7 +347,7 @@ export function BookingClient(props) {
 // Beim Zurücknavigieren hängen wir deshalb dasselbe Widget wieder ein.
 const rezeptblockWidgets = new Map();
 
-function RezeptblockWidget({ id, name }) {
+function RezeptblockWidget({ id, name, department }) {
   const container = useRef(null);
 
   useEffect(() => {
@@ -377,7 +376,7 @@ function RezeptblockWidget({ id, name }) {
   }, [id]);
 
   return (
-    <section aria-labelledby={id}>
+    <section aria-labelledby={id} data-department={department} className="rounded-2xl bg-department p-6">
       <h2 id={id} className="mb-4 font-serif text-3xl">{name}</h2>
       <div ref={container} />
       <noscript>Bitte aktivieren Sie JavaScript, um die Online-Rezeptbestellung zu öffnen.</noscript>
@@ -397,8 +396,8 @@ export function PrescriptionsClient(props) {
         <h1 className="mt-4 font-serif text-5xl md:text-7xl" data-tina-field={tinaField(page, 'heading')}>{page.heading}</h1>
         <p className="mt-5 max-w-2xl leading-7 text-black/65" data-tina-field={tinaField(page, 'intro')}>{page.intro}</p>
         <div className="mt-10 space-y-8">
-          <RezeptblockWidget id="drsigridreiter" name="Dr. Sigrid Reiter" />
-          <RezeptblockWidget id="drlukasreiter" name="Dr. Lukas Reiter" />
+          <RezeptblockWidget id="drsigridreiter" name="Dr. Sigrid Reiter" department="general" />
+          <RezeptblockWidget id="drlukasreiter" name="Dr. Lukas Reiter" department="internal" />
         </div>
       </section>
     </PageFrame>
@@ -448,18 +447,18 @@ export function InfoPageClient(props) {
 
   return (
     <PageFrame site={site}>
-      <section className="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-24">
+      <section data-department={page.department} className="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-24">
         <p className="text-xs font-semibold uppercase tracking-[0.3em] text-black/50" data-tina-field={tinaField(page, 'eyebrow')}>{page.eyebrow}</p>
         <h1 className="safe-text mt-4 max-w-4xl font-serif text-4xl md:text-7xl" data-tina-field={tinaField(page, 'heading')}>{page.heading}</h1>
         <p className="mt-6 max-w-3xl text-xl leading-9 text-black/65" data-tina-field={tinaField(page, 'intro')}>{page.intro}</p>
         <div className="mt-12 grid gap-6 md:grid-cols-2">
           {page.sections.map((section, index) => (
-            <article key={`${section.title}-${index}`} className="premium-card min-w-0 overflow-hidden rounded-[2rem] border border-black/10 bg-white p-6 shadow-sm">
+            <article key={`${section.title}-${index}`} data-department={section.department} className="premium-card min-w-0 overflow-hidden rounded-[2rem] border border-black/10 bg-department p-6 shadow-sm">
               <h2 className="safe-text font-serif text-2xl sm:text-3xl" data-tina-field={tinaField(section, 'title')}>{section.title}</h2>
               <p className="mt-4 leading-7 text-black/65" data-tina-field={tinaField(section, 'text')}>{section.text}</p>
               <ul className="mt-5 grid gap-3">
                 {section.items.map((item, itemIndex) => (
-                  <li key={item} className="flex gap-3 rounded-2xl bg-reiter/30 px-4 py-3" data-tina-field={tinaField(section, 'items', itemIndex)}>
+                  <li key={item} className="flex gap-3 rounded-2xl bg-department-item px-4 py-3" data-tina-field={tinaField(section, 'items', itemIndex)}>
                     <span className="service-dot mt-2" aria-hidden="true" />
                     <span className="safe-text min-w-0">{item}</span>
                   </li>

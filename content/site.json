@@ -56,11 +56,25 @@
     },
     {
       "label": "Dr. Lukas Reiter",
-      "href": "/lukas-reiter"
+      "href": "/lukas-reiter",
+      "department": "internal",
+      "children": [
+        { "label": "Innere Medizin", "href": "/lukas-reiter#innere-medizin" },
+        { "label": "Herz-Kreislauf", "href": "/lukas-reiter#herz-kreislauf" },
+        { "label": "Befundbesprechung", "href": "/lukas-reiter#befundbesprechung" },
+        { "label": "Gutachten", "href": "/lukas-reiter#gutachten" }
+      ]
     },
     {
       "label": "Dr. Sigrid Reiter",
-      "href": "/sigrid-reiter"
+      "href": "/sigrid-reiter",
+      "department": "general",
+      "children": [
+        { "label": "Allgemeinmedizin", "href": "/sigrid-reiter#allgemeinmedizin" },
+        { "label": "Familienmedizin", "href": "/sigrid-reiter#familienmedizin" },
+        { "label": "Vorsorgeuntersuchung", "href": "/sigrid-reiter#vorsorgeuntersuchungen" },
+        { "label": "Impfberatung", "href": "/sigrid-reiter#impfberatung" }
+      ]
     },
     {
       "label": "Leistungen",

@@ -35,6 +35,12 @@ export const SiteSettingsPartsFragmentDoc = gql`
     __typename
     label
     href
+    department
+    children {
+      __typename
+      label
+      href
+    }
   }
 }
     `;
@@ -46,6 +52,7 @@ export const HomePagePartsFragmentDoc = gql`
   seoDescription
   doctors {
     __typename
+    department
     name
     initials
     specialty
@@ -65,6 +72,7 @@ export const HomePagePartsFragmentDoc = gql`
     text
     cards {
       __typename
+      department
       title
       text
       href
@@ -97,6 +105,7 @@ export const DoctorPagesPartsFragmentDoc = gql`
     fragment DoctorPagesParts on DoctorPages {
   __typename
   slug
+  department
   title
   seoTitle
   seoDescription
@@ -135,6 +144,7 @@ export const BookingPagePartsFragmentDoc = gql`
   doctorQuestion
   doctors {
     __typename
+    department
     label
     name
     initials
@@ -150,6 +160,7 @@ export const BookingPagePartsFragmentDoc = gql`
 export const InfoPagesPartsFragmentDoc = gql`
     fragment InfoPagesParts on InfoPages {
   __typename
+  department
   title
   seoTitle
   seoDescription
@@ -158,6 +169,7 @@ export const InfoPagesPartsFragmentDoc = gql`
   intro
   sections {
     __typename
+    department
     title
     text
     items

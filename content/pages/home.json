@@ -5,6 +5,7 @@
   "doctors": [
     {
       "name": "Dr. Lukas Reiter",
+      "department": "internal",
       "initials": "LR",
       "specialty": "FA f. Innere Med.",
       "photo": "/uploads/DSC03100-Bearbeitet-51.jpg",
@@ -23,6 +24,7 @@
     },
     {
       "name": "Dr. Sigrid Reiter",
+      "department": "general",
       "initials": "SR",
       "specialty": "FA f. Allgemeinmedizin",
       "photo": "/uploads/DSC03126-Bearbeitet-64.jpg",
@@ -47,18 +49,21 @@
     "cards": [
       {
         "title": "Internistische Abklärung",
+        "department": "internal",
         "text": "Strukturierte Diagnostik bei Herz-Kreislauf-Beschwerden, Stoffwechselthemen, unklarer Müdigkeit oder auffälligen Vorbefunden.",
         "href": "/lukas-reiter#innere-medizin",
         "linkLabel": "Zu Dr. Lukas Reiter"
       },
       {
         "title": "Hausärztliche Betreuung",
+        "department": "general",
         "text": "Erste Anlaufstelle für akute Beschwerden, Kontrollen, chronische Erkrankungen, Überweisungen und medizinische Orientierung.",
         "href": "/sigrid-reiter#allgemeinmedizin",
         "linkLabel": "Zu Dr. Sigrid Reiter"
       },
       {
         "title": "Vorsorge & Prävention",
+        "department": "general",
         "text": "Vorsorgeuntersuchungen mit Labor, Risikoeinschätzung und persönlichen Empfehlungen für Alltag, Lebensstil und weitere Kontrollen.",
         "href": "/vorsorgeuntersuchung",
         "linkLabel": "Mehr zur Vorsorge"
