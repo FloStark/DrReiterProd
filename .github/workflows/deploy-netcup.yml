@@ -1,0 +1,59 @@
+name: Deploy Ordination Dr. Reiter to Netcup
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-netcup-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build TinaCMS and export the site
+        env:
+          GITHUB_BRANCH: main
+          NEXT_PUBLIC_TINA_CLIENT_ID: ${{ secrets.NEXT_PUBLIC_TINA_CLIENT_ID || secrets.TINA_CLIENT_ID }}
+          TINA_TOKEN: ${{ secrets.TINA_TOKEN }}
+          TINA_SEARCH_TOKEN: ${{ secrets.TINA_SEARCH_TOKEN }}
+          NETCUP_EXPORT: '1'
+        run: |
+          : "${TINA_TOKEN:?Missing GitHub secret TINA_TOKEN}"
+          : "${TINA_SEARCH_TOKEN:?Missing GitHub secret TINA_SEARCH_TOKEN}"
+          npm run build:strict
+
+      - name: Verify static site and TinaCMS admin
+        run: |
+          test -s out/index.html
+          test -s out/kontakt/index.html
+          test -s out/robots.txt
+          test -s out/sitemap.xml
+          cmp public/admin/index.html out/admin/index.html
+          compgen -G 'out/admin/assets/*.js' > /dev/null
+
+      - name: Deploy to Netcup via FTPS
+        uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          security: strict
+          local-dir: ./out/
+          server-dir: /drreiter.hosting250149.a150f.netcup.net/httpdocs/
+          dangerous-clean-slate: false

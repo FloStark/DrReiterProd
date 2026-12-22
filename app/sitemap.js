@@ -1,6 +1,8 @@
 import { getSite } from './lib/content';
 import { absoluteUrl } from './lib/seo';
 
+export const dynamic = 'force-static';
+
 const routes = [
   { path: '/', priority: 1, changeFrequency: 'weekly' },
   { path: '/lukas-reiter', priority: 0.9, changeFrequency: 'monthly' },

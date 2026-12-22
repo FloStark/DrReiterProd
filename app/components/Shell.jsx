@@ -8,7 +8,7 @@ import { tinaField } from 'tinacms/dist/react';
 export function Header({ site }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const pathname = usePathname();
+  const pathname = usePathname().replace(/\/$/, '') || '/';
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
