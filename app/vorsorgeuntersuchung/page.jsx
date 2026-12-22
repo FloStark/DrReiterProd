@@ -11,5 +11,5 @@ export default function VorsorgePage() {
   const site = getSite();
   const page = getPage('vorsorgeuntersuchung', 'infoPages');
 
-  return <InfoPageClient query={infoQuery} variables={variablesFor('vorsorgeuntersuchung.json')} data={{ siteSettings: site, infoPages: page }} />;
+  return <InfoPageClient stepByStep query={infoQuery} variables={variablesFor('vorsorgeuntersuchung.json')} data={{ siteSettings: site, infoPages: page }} />;
 }

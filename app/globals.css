@@ -21,7 +21,7 @@
 html {
   --department: #fff;
   --department-item: #eef0f2;
-  scroll-padding-top: 6rem;
+  scroll-padding-top: 1rem;
   scroll-behavior: smooth;
 }
 

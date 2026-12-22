@@ -30,18 +30,26 @@ export function Header({ site }) {
     const closeOutside = (event) => {
       if (!header.current?.contains(event.target)) closeMenus();
     };
+    const dismissOnEscape = (event) => {
+      if (event.key !== 'Escape') return;
+      if (submenu !== null) {
+        setSubmenu(null);
+      } else {
+        setOpen(false);
+        menuButton.current?.focus();
+      }
+    };
     document.addEventListener('pointerdown', closeOutside);
-    return () => document.removeEventListener('pointerdown', closeOutside);
+    document.addEventListener('keydown', dismissOnEscape);
+    return () => {
+      document.removeEventListener('pointerdown', closeOutside);
+      document.removeEventListener('keydown', dismissOnEscape);
+    };
   }, [open, submenu]);
 
   return (
-    <header ref={header} className="site-header sticky top-0 z-40 border-b border-neutral-200 bg-white" onBlur={(event) => {
+    <header ref={header} className="site-header relative z-40 border-b border-neutral-200 bg-white" onBlur={(event) => {
       if (!event.currentTarget.contains(event.relatedTarget)) closeMenus();
-    }} onKeyDown={(event) => {
-      if (event.key === 'Escape' && open) {
-        closeMenus();
-        menuButton.current?.focus();
-      }
     }}>
       <div className="mx-auto flex min-h-[4.25rem] max-w-screen-2xl items-center gap-3 px-5 py-3 md:min-h-20 md:px-8 xl:gap-5">
         <Link href="/" onClick={closeMenus} className="logo-title mr-auto min-w-0 text-sm font-normal uppercase tracking-[0.08em] sm:text-base" data-tina-field={tinaField(site, 'brandLabel')}>
@@ -60,7 +68,11 @@ export function Header({ site }) {
         <nav id="main-menu" className={`${open ? 'block' : 'hidden'} absolute inset-x-0 top-full max-h-[75dvh] overflow-y-auto border-y border-neutral-200 bg-white px-5 py-3 shadow-lg shadow-black/5 xl:static xl:block xl:max-h-none xl:overflow-visible xl:border-0 xl:p-0 xl:shadow-none`} aria-label="Hauptnavigation">
           <ul className="grid divide-y divide-neutral-100 xl:flex xl:flex-wrap xl:items-center xl:gap-1 xl:divide-y-0">
             {navigation?.map((item, index) => (
-              <li key={item.href} className={`relative ${item === appointmentLink ? 'sm:hidden' : ''}`} data-department={item.department} onBlur={(event) => {
+              <li key={item.href} className={`relative ${item === appointmentLink ? 'sm:hidden' : ''}`} data-department={item.department} onPointerEnter={(event) => {
+                if (event.pointerType === 'mouse' && item.children?.length && window.matchMedia('(min-width: 1280px)').matches) setSubmenu(item.href);
+              }} onPointerLeave={(event) => {
+                if (event.pointerType === 'mouse' && submenu === item.href && !event.currentTarget.contains(document.activeElement)) setSubmenu(null);
+              }} onBlur={(event) => {
                 if (submenu === item.href && !event.currentTarget.contains(event.relatedTarget)) setSubmenu(null);
               }} onKeyDown={(event) => {
                 if (event.key === 'Escape' && submenu === item.href) {
@@ -78,7 +90,7 @@ export function Header({ site }) {
                   )}
                 </div>
                 {item.children?.length > 0 && (
-                  <ul hidden={submenu !== item.href} id={`subnav-${index}`} className="mb-3 ml-3 border-l border-neutral-200 bg-white pl-2 xl:absolute xl:top-full xl:z-10 xl:m-0 xl:mt-2 xl:w-max xl:min-w-52 xl:max-w-xs xl:rounded-lg xl:border xl:p-1.5 xl:shadow-lg xl:shadow-black/10">
+                  <ul hidden={submenu !== item.href} id={`subnav-${index}`} className="mb-3 ml-3 border-l border-neutral-200 bg-white pl-2 xl:absolute xl:top-full xl:z-10 xl:m-0 xl:w-max xl:min-w-52 xl:max-w-xs xl:rounded-lg xl:border xl:p-1.5 xl:shadow-lg xl:shadow-black/10">
                     {item.children.map((child) => (
                       <li key={child.href}><Link className="header-sub-link block rounded px-3 py-2.5 text-[0.95rem] text-neutral-800" href={child.href} onClick={closeMenus} data-tina-field={tinaField(child, 'label')}>{child.label}</Link></li>
                     ))}

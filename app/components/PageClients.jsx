@@ -265,42 +265,47 @@ export function ContactClient(props) {
   );
 }
 
-export function InfoPageClient(props) {
+export function InfoPageClient({ stepByStep = false, ...props }) {
   const data = usePageTina(props);
   const site = data.siteSettings;
   const page = data.infoPages;
+  const SectionList = stepByStep ? 'ol' : 'div';
+  const SectionItem = stepByStep ? 'li' : 'article';
 
   return (
     <PageFrame site={site}>
-      <section data-department={page.department} className="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-24">
+      <section data-department={page.department} className={`mx-auto px-5 py-16 md:px-8 md:py-24 ${stepByStep ? 'max-w-4xl' : 'max-w-7xl'}`}>
         {page.heading ? (
           <header className="mb-12">
             {page.eyebrow && <p className="text-xs font-semibold uppercase tracking-[0.3em] text-black/50" data-tina-field={tinaField(page, 'eyebrow')}>{page.eyebrow}</p>}
-            <h1 className="safe-text mt-4 max-w-4xl font-serif text-4xl md:text-7xl" data-tina-field={tinaField(page, 'heading')}>{page.heading}</h1>
+            <h1 className={`safe-text mt-4 max-w-4xl font-serif md:text-7xl ${stepByStep ? 'text-3xl sm:text-4xl' : 'text-4xl'}`} data-tina-field={tinaField(page, 'heading')}>{page.heading}</h1>
             {page.intro && <p className="mt-6 max-w-3xl text-xl leading-9 text-black/65" data-tina-field={tinaField(page, 'intro')}>{page.intro}</p>}
           </header>
         ) : <h1 className="sr-only" data-tina-field={tinaField(page, 'title')}>{page.title}</h1>}
-        <div className="grid gap-6 md:grid-cols-2">
-          {page.sections.map((section, index) => (
-            <article key={`${section.title}-${index}`} data-department={section.department} className="premium-card min-w-0 overflow-hidden rounded-[2rem] border border-black/10 bg-department p-6 shadow-sm">
+        <SectionList role={stepByStep ? 'list' : undefined} className={stepByStep ? 'space-y-5' : 'grid gap-6 md:grid-cols-2'}>
+          {page.sections?.map((section, index) => (
+            <SectionItem key={`${section.title}-${index}`} data-department={section.department} className="premium-card min-w-0 overflow-hidden rounded-[2rem] border border-black/10 bg-department p-6 shadow-sm">
+              {stepByStep && <span className="mb-3 inline-block rounded-full bg-white px-3 py-1 text-sm font-bold">Schritt {index + 1}</span>}
               <h2 className="safe-text font-serif text-2xl sm:text-3xl" data-tina-field={tinaField(section, 'title')}>{section.title}</h2>
-              <p className="mt-4 leading-7 text-black/65" data-tina-field={tinaField(section, 'text')}>{section.text}</p>
-              <ul className="mt-5 grid gap-3">
-                {section.items.map((item, itemIndex) => (
-                  <li key={item} className="flex gap-3 rounded-2xl bg-department-item px-4 py-3" data-tina-field={tinaField(section, 'items', itemIndex)}>
-                    <span className="service-dot mt-2" aria-hidden="true" />
-                    <span className="safe-text min-w-0">{item}</span>
-                  </li>
-                ))}
-              </ul>
+              {section.text && <p className="mt-4 leading-7 text-black/65" data-tina-field={tinaField(section, 'text')}>{section.text}</p>}
+              {section.items?.length > 0 && (
+                <ul className="mt-5 grid gap-3">
+                  {section.items.map((item, itemIndex) => (
+                    <li key={item} className="flex gap-3 rounded-2xl bg-department-item px-4 py-3" data-tina-field={tinaField(section, 'items', itemIndex)}>
+                      <span className="service-dot mt-2" aria-hidden="true" />
+                      <span className="safe-text min-w-0">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
               {isSiteLinkVisible(site, section.href) ? (
                 <Link href={section.href} className="mt-6 inline-flex rounded-full bg-black px-5 py-3 text-sm font-semibold uppercase tracking-[0.16em] text-white" data-tina-field={tinaField(section, 'linkLabel')}>
                   {section.linkLabel}
                 </Link>
               ) : null}
-            </article>
+            </SectionItem>
           ))}
-        </div>
+        </SectionList>
       </section>
     </PageFrame>
   );
