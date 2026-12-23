@@ -636,6 +636,33 @@ export type DoctorPagesConnection = Connection & {
   edges?: Maybe<Array<Maybe<DoctorPagesConnectionEdges>>>;
 };
 
+export type BookingPagePortal = {
+  __typename?: 'BookingPagePortal';
+  heading: Scalars['String']['output'];
+  notice?: Maybe<Scalars['String']['output']>;
+  privacyLinkLabel: Scalars['String']['output'];
+  privacyLinkHref: Scalars['String']['output'];
+  specialty?: Maybe<Scalars['String']['output']>;
+  doctorName: Scalars['String']['output'];
+  openLabel: Scalars['String']['output'];
+  provider: Scalars['String']['output'];
+  viewsLabel: Scalars['String']['output'];
+  calendarLabel: Scalars['String']['output'];
+  calendarTitle: Scalars['String']['output'];
+  imprintLabel: Scalars['String']['output'];
+  imprintUrl: Scalars['String']['output'];
+  privacyLabel: Scalars['String']['output'];
+  privacyUrl: Scalars['String']['output'];
+  unavailableText: Scalars['String']['output'];
+};
+
+export type BookingPageContact = {
+  __typename?: 'BookingPageContact';
+  text?: Maybe<Scalars['String']['output']>;
+  linkLabel: Scalars['String']['output'];
+  href: Scalars['String']['output'];
+};
+
 export type BookingPageGuideSteps = {
   __typename?: 'BookingPageGuideSteps';
   title: Scalars['String']['output'];
@@ -658,7 +685,11 @@ export type BookingPage = Node & Document & {
   eyebrow?: Maybe<Scalars['String']['output']>;
   heading: Scalars['String']['output'];
   intro?: Maybe<Scalars['String']['output']>;
+  bookingJumpLabel: Scalars['String']['output'];
+  checklistJumpLabel: Scalars['String']['output'];
   portalUrl: Scalars['String']['output'];
+  portal: BookingPagePortal;
+  contact: BookingPageContact;
   guideHeading?: Maybe<Scalars['String']['output']>;
   guideSteps?: Maybe<Array<Maybe<BookingPageGuideSteps>>>;
   checklistHeading?: Maybe<Scalars['String']['output']>;
@@ -666,6 +697,31 @@ export type BookingPage = Node & Document & {
   id: Scalars['ID']['output'];
   _sys: SystemInfo;
   _values: Scalars['JSON']['output'];
+};
+
+export type BookingPagePortalFilter = {
+  heading?: InputMaybe<StringFilter>;
+  notice?: InputMaybe<StringFilter>;
+  privacyLinkLabel?: InputMaybe<StringFilter>;
+  privacyLinkHref?: InputMaybe<StringFilter>;
+  specialty?: InputMaybe<StringFilter>;
+  doctorName?: InputMaybe<StringFilter>;
+  openLabel?: InputMaybe<StringFilter>;
+  provider?: InputMaybe<StringFilter>;
+  viewsLabel?: InputMaybe<StringFilter>;
+  calendarLabel?: InputMaybe<StringFilter>;
+  calendarTitle?: InputMaybe<StringFilter>;
+  imprintLabel?: InputMaybe<StringFilter>;
+  imprintUrl?: InputMaybe<StringFilter>;
+  privacyLabel?: InputMaybe<StringFilter>;
+  privacyUrl?: InputMaybe<StringFilter>;
+  unavailableText?: InputMaybe<StringFilter>;
+};
+
+export type BookingPageContactFilter = {
+  text?: InputMaybe<StringFilter>;
+  linkLabel?: InputMaybe<StringFilter>;
+  href?: InputMaybe<StringFilter>;
 };
 
 export type BookingPageGuideStepsFilter = {
@@ -687,7 +743,11 @@ export type BookingPageFilter = {
   eyebrow?: InputMaybe<StringFilter>;
   heading?: InputMaybe<StringFilter>;
   intro?: InputMaybe<StringFilter>;
+  bookingJumpLabel?: InputMaybe<StringFilter>;
+  checklistJumpLabel?: InputMaybe<StringFilter>;
   portalUrl?: InputMaybe<StringFilter>;
+  portal?: InputMaybe<BookingPagePortalFilter>;
+  contact?: InputMaybe<BookingPageContactFilter>;
   guideHeading?: InputMaybe<StringFilter>;
   guideSteps?: InputMaybe<BookingPageGuideStepsFilter>;
   checklistHeading?: InputMaybe<StringFilter>;
@@ -898,6 +958,14 @@ export type PrescriptionsPageConnection = Connection & {
   edges?: Maybe<Array<Maybe<PrescriptionsPageConnectionEdges>>>;
 };
 
+export type ContactPageOnlineServices = {
+  __typename?: 'ContactPageOnlineServices';
+  title: Scalars['String']['output'];
+  text?: Maybe<Scalars['String']['output']>;
+  href: Scalars['String']['output'];
+  icon?: Maybe<Scalars['String']['output']>;
+};
+
 export type ContactPageAccess = {
   __typename?: 'ContactPageAccess';
   title?: Maybe<Scalars['String']['output']>;
@@ -913,15 +981,26 @@ export type ContactPage = Node & Document & {
   eyebrow?: Maybe<Scalars['String']['output']>;
   heading: Scalars['String']['output'];
   addressLines?: Maybe<Array<Maybe<Scalars['String']['output']>>>;
+  intro?: Maybe<Scalars['String']['output']>;
+  photo?: Maybe<Scalars['String']['output']>;
+  photoAlt?: Maybe<Scalars['String']['output']>;
   phoneLabel?: Maybe<Scalars['String']['output']>;
   phoneHref?: Maybe<Scalars['String']['output']>;
   email?: Maybe<Scalars['String']['output']>;
+  onlineServices?: Maybe<Array<Maybe<ContactPageOnlineServices>>>;
   access?: Maybe<ContactPageAccess>;
   mapTitle?: Maybe<Scalars['String']['output']>;
   mapQuery?: Maybe<Scalars['String']['output']>;
   id: Scalars['ID']['output'];
   _sys: SystemInfo;
   _values: Scalars['JSON']['output'];
+};
+
+export type ContactPageOnlineServicesFilter = {
+  title?: InputMaybe<StringFilter>;
+  text?: InputMaybe<StringFilter>;
+  href?: InputMaybe<StringFilter>;
+  icon?: InputMaybe<StringFilter>;
 };
 
 export type ContactPageAccessFilter = {
@@ -937,9 +1016,13 @@ export type ContactPageFilter = {
   eyebrow?: InputMaybe<StringFilter>;
   heading?: InputMaybe<StringFilter>;
   addressLines?: InputMaybe<StringFilter>;
+  intro?: InputMaybe<StringFilter>;
+  photo?: InputMaybe<ImageFilter>;
+  photoAlt?: InputMaybe<StringFilter>;
   phoneLabel?: InputMaybe<StringFilter>;
   phoneHref?: InputMaybe<StringFilter>;
   email?: InputMaybe<StringFilter>;
+  onlineServices?: InputMaybe<ContactPageOnlineServicesFilter>;
   access?: InputMaybe<ContactPageAccessFilter>;
   mapTitle?: InputMaybe<StringFilter>;
   mapQuery?: InputMaybe<StringFilter>;
@@ -1295,6 +1378,31 @@ export type DoctorPagesMutation = {
   sections?: InputMaybe<Array<InputMaybe<DoctorPagesSectionsMutation>>>;
 };
 
+export type BookingPagePortalMutation = {
+  heading?: InputMaybe<Scalars['String']['input']>;
+  notice?: InputMaybe<Scalars['String']['input']>;
+  privacyLinkLabel?: InputMaybe<Scalars['String']['input']>;
+  privacyLinkHref?: InputMaybe<Scalars['String']['input']>;
+  specialty?: InputMaybe<Scalars['String']['input']>;
+  doctorName?: InputMaybe<Scalars['String']['input']>;
+  openLabel?: InputMaybe<Scalars['String']['input']>;
+  provider?: InputMaybe<Scalars['String']['input']>;
+  viewsLabel?: InputMaybe<Scalars['String']['input']>;
+  calendarLabel?: InputMaybe<Scalars['String']['input']>;
+  calendarTitle?: InputMaybe<Scalars['String']['input']>;
+  imprintLabel?: InputMaybe<Scalars['String']['input']>;
+  imprintUrl?: InputMaybe<Scalars['String']['input']>;
+  privacyLabel?: InputMaybe<Scalars['String']['input']>;
+  privacyUrl?: InputMaybe<Scalars['String']['input']>;
+  unavailableText?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type BookingPageContactMutation = {
+  text?: InputMaybe<Scalars['String']['input']>;
+  linkLabel?: InputMaybe<Scalars['String']['input']>;
+  href?: InputMaybe<Scalars['String']['input']>;
+};
+
 export type BookingPageGuideStepsMutation = {
   title?: InputMaybe<Scalars['String']['input']>;
   text?: InputMaybe<Scalars['String']['input']>;
@@ -1314,7 +1422,11 @@ export type BookingPageMutation = {
   eyebrow?: InputMaybe<Scalars['String']['input']>;
   heading?: InputMaybe<Scalars['String']['input']>;
   intro?: InputMaybe<Scalars['String']['input']>;
+  bookingJumpLabel?: InputMaybe<Scalars['String']['input']>;
+  checklistJumpLabel?: InputMaybe<Scalars['String']['input']>;
   portalUrl?: InputMaybe<Scalars['String']['input']>;
+  portal?: InputMaybe<BookingPagePortalMutation>;
+  contact?: InputMaybe<BookingPageContactMutation>;
   guideHeading?: InputMaybe<Scalars['String']['input']>;
   guideSteps?: InputMaybe<Array<InputMaybe<BookingPageGuideStepsMutation>>>;
   checklistHeading?: InputMaybe<Scalars['String']['input']>;
@@ -1396,6 +1508,13 @@ export type PrescriptionsPageMutation = {
   consultationNote?: InputMaybe<Scalars['String']['input']>;
 };
 
+export type ContactPageOnlineServicesMutation = {
+  title?: InputMaybe<Scalars['String']['input']>;
+  text?: InputMaybe<Scalars['String']['input']>;
+  href?: InputMaybe<Scalars['String']['input']>;
+  icon?: InputMaybe<Scalars['String']['input']>;
+};
+
 export type ContactPageAccessMutation = {
   title?: InputMaybe<Scalars['String']['input']>;
   text?: InputMaybe<Scalars['String']['input']>;
@@ -1409,9 +1528,13 @@ export type ContactPageMutation = {
   eyebrow?: InputMaybe<Scalars['String']['input']>;
   heading?: InputMaybe<Scalars['String']['input']>;
   addressLines?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  intro?: InputMaybe<Scalars['String']['input']>;
+  photo?: InputMaybe<Scalars['String']['input']>;
+  photoAlt?: InputMaybe<Scalars['String']['input']>;
   phoneLabel?: InputMaybe<Scalars['String']['input']>;
   phoneHref?: InputMaybe<Scalars['String']['input']>;
   email?: InputMaybe<Scalars['String']['input']>;
+  onlineServices?: InputMaybe<Array<InputMaybe<ContactPageOnlineServicesMutation>>>;
   access?: InputMaybe<ContactPageAccessMutation>;
   mapTitle?: InputMaybe<Scalars['String']['input']>;
   mapQuery?: InputMaybe<Scalars['String']['input']>;
@@ -1579,6 +1702,31 @@ export type DoctorPagesFilter = {
   sections?: DoctorPagesSectionsFilter | null | undefined;
 };
 
+export type BookingPagePortalFilter = {
+  heading?: StringFilter | null | undefined;
+  notice?: StringFilter | null | undefined;
+  privacyLinkLabel?: StringFilter | null | undefined;
+  privacyLinkHref?: StringFilter | null | undefined;
+  specialty?: StringFilter | null | undefined;
+  doctorName?: StringFilter | null | undefined;
+  openLabel?: StringFilter | null | undefined;
+  provider?: StringFilter | null | undefined;
+  viewsLabel?: StringFilter | null | undefined;
+  calendarLabel?: StringFilter | null | undefined;
+  calendarTitle?: StringFilter | null | undefined;
+  imprintLabel?: StringFilter | null | undefined;
+  imprintUrl?: StringFilter | null | undefined;
+  privacyLabel?: StringFilter | null | undefined;
+  privacyUrl?: StringFilter | null | undefined;
+  unavailableText?: StringFilter | null | undefined;
+};
+
+export type BookingPageContactFilter = {
+  text?: StringFilter | null | undefined;
+  linkLabel?: StringFilter | null | undefined;
+  href?: StringFilter | null | undefined;
+};
+
 export type BookingPageGuideStepsFilter = {
   title?: StringFilter | null | undefined;
   text?: StringFilter | null | undefined;
@@ -1598,7 +1746,11 @@ export type BookingPageFilter = {
   eyebrow?: StringFilter | null | undefined;
   heading?: StringFilter | null | undefined;
   intro?: StringFilter | null | undefined;
+  bookingJumpLabel?: StringFilter | null | undefined;
+  checklistJumpLabel?: StringFilter | null | undefined;
   portalUrl?: StringFilter | null | undefined;
+  portal?: BookingPagePortalFilter | null | undefined;
+  contact?: BookingPageContactFilter | null | undefined;
   guideHeading?: StringFilter | null | undefined;
   guideSteps?: BookingPageGuideStepsFilter | null | undefined;
   checklistHeading?: StringFilter | null | undefined;
@@ -1680,6 +1832,13 @@ export type PrescriptionsPageFilter = {
   consultationNote?: StringFilter | null | undefined;
 };
 
+export type ContactPageOnlineServicesFilter = {
+  title?: StringFilter | null | undefined;
+  text?: StringFilter | null | undefined;
+  href?: StringFilter | null | undefined;
+  icon?: StringFilter | null | undefined;
+};
+
 export type ContactPageAccessFilter = {
   title?: StringFilter | null | undefined;
   text?: StringFilter | null | undefined;
@@ -1693,9 +1852,13 @@ export type ContactPageFilter = {
   eyebrow?: StringFilter | null | undefined;
   heading?: StringFilter | null | undefined;
   addressLines?: StringFilter | null | undefined;
+  intro?: StringFilter | null | undefined;
+  photo?: ImageFilter | null | undefined;
+  photoAlt?: StringFilter | null | undefined;
   phoneLabel?: StringFilter | null | undefined;
   phoneHref?: StringFilter | null | undefined;
   email?: StringFilter | null | undefined;
+  onlineServices?: ContactPageOnlineServicesFilter | null | undefined;
   access?: ContactPageAccessFilter | null | undefined;
   mapTitle?: StringFilter | null | undefined;
   mapQuery?: StringFilter | null | undefined;
@@ -1715,13 +1878,13 @@ export type HomePagePartsFragment = { __typename: 'HomePage', title: string, seo
 
 export type DoctorPagesPartsFragment = { __typename: 'DoctorPages', slug: string, department: string | null, title: string, seoTitle: string | null, seoDescription: string | null, subtitle: string, intro: string | null, portrait: string | null, marginArt: { __typename: 'DoctorPagesMarginArt', upperLeft: string | null, upperRight: string | null, lowerLeft: string | null, lowerRight: string | null } | null, sections: Array<{ __typename: 'DoctorPagesSections', id: string, short: string, title: string, theme: string | null, text: string | null, details: string | null, image: string | null, services: Array<string | null> | null, guideHeading: string | null, linkHref: string | null, linkLabel: string | null, actions: boolean | null, guideSteps: Array<{ __typename: 'DoctorPagesSectionsGuideSteps', title: string, text: string, icon: string } | null> | null } | null> | null };
 
-export type BookingPagePartsFragment = { __typename: 'BookingPage', title: string, seoTitle: string | null, seoDescription: string | null, eyebrow: string | null, heading: string, intro: string | null, portalUrl: string, guideHeading: string | null, checklistHeading: string | null, guideSteps: Array<{ __typename: 'BookingPageGuideSteps', title: string, text: string, icon: string } | null> | null, checklist: Array<{ __typename: 'BookingPageChecklist', title: string, text: string, icon: string } | null> | null };
+export type BookingPagePartsFragment = { __typename: 'BookingPage', title: string, seoTitle: string | null, seoDescription: string | null, eyebrow: string | null, heading: string, intro: string | null, bookingJumpLabel: string, checklistJumpLabel: string, portalUrl: string, guideHeading: string | null, checklistHeading: string | null, portal: { __typename: 'BookingPagePortal', heading: string, notice: string | null, privacyLinkLabel: string, privacyLinkHref: string, specialty: string | null, doctorName: string, openLabel: string, provider: string, viewsLabel: string, calendarLabel: string, calendarTitle: string, imprintLabel: string, imprintUrl: string, privacyLabel: string, privacyUrl: string, unavailableText: string }, contact: { __typename: 'BookingPageContact', text: string | null, linkLabel: string, href: string }, guideSteps: Array<{ __typename: 'BookingPageGuideSteps', title: string, text: string, icon: string } | null> | null, checklist: Array<{ __typename: 'BookingPageChecklist', title: string, text: string, icon: string } | null> | null };
 
 export type FaqPagePartsFragment = { __typename: 'FaqPage', title: string, seoTitle: string | null, seoDescription: string | null, eyebrow: string | null, heading: string, intro: string | null, faqs: Array<{ __typename: 'FaqPageFaqs', question: string, answer: string | null } | null> | null };
 
 export type PrescriptionsPagePartsFragment = { __typename: 'PrescriptionsPage', title: string, seoTitle: string | null, seoDescription: string | null, eyebrow: string | null, heading: string, intro: string | null, guideHeading: string | null, jumpLabel: string, notesLabel: string | null, consultationNote: string | null, guideSteps: Array<{ __typename: 'PrescriptionsPageGuideSteps', title: string, text: string, icon: string } | null> | null, mobilePanel: { __typename: 'PrescriptionsPageMobilePanel', heading: string, text: string | null }, order: { __typename: 'PrescriptionsPageOrder', heading: string, text: string | null, providerPrivacyLabel: string, practicePrivacyLabel: string, loadLabel: string, closeLabel: string, directLinkLabel: string, noScriptText: string | null }, generalPractice: { __typename: 'PrescriptionsPageGeneralPractice', name: string, specialty: string, qrAlt: string, formTitle: string }, internalPractice: { __typename: 'PrescriptionsPageInternalPractice', name: string, specialty: string, qrAlt: string, formTitle: string }, notes: Array<{ __typename: 'PrescriptionsPageNotes', title: string, text: string | null } | null> | null };
 
-export type ContactPagePartsFragment = { __typename: 'ContactPage', title: string, seoTitle: string | null, seoDescription: string | null, eyebrow: string | null, heading: string, addressLines: Array<string | null> | null, phoneLabel: string | null, phoneHref: string | null, email: string | null, mapTitle: string | null, mapQuery: string | null, access: { __typename: 'ContactPageAccess', title: string | null, text: string | null, items: Array<string | null> | null } | null };
+export type ContactPagePartsFragment = { __typename: 'ContactPage', title: string, seoTitle: string | null, seoDescription: string | null, eyebrow: string | null, heading: string, addressLines: Array<string | null> | null, intro: string | null, photo: string | null, photoAlt: string | null, phoneLabel: string | null, phoneHref: string | null, email: string | null, mapTitle: string | null, mapQuery: string | null, onlineServices: Array<{ __typename: 'ContactPageOnlineServices', title: string, text: string | null, href: string, icon: string | null } | null> | null, access: { __typename: 'ContactPageAccess', title: string | null, text: string | null, items: Array<string | null> | null } | null };
 
 export type LegalPagesPartsFragment = { __typename: 'LegalPages', seoTitle: string | null, seoDescription: string | null, title: string, heading: string, body: Array<string | null> | null };
 
@@ -1787,7 +1950,7 @@ export type BookingPageQueryVariables = Exact<{
 }>;
 
 
-export type BookingPageQuery = { bookingPage: { __typename: 'BookingPage', id: string, title: string, seoTitle: string | null, seoDescription: string | null, eyebrow: string | null, heading: string, intro: string | null, portalUrl: string, guideHeading: string | null, checklistHeading: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, guideSteps: Array<{ __typename: 'BookingPageGuideSteps', title: string, text: string, icon: string } | null> | null, checklist: Array<{ __typename: 'BookingPageChecklist', title: string, text: string, icon: string } | null> | null } };
+export type BookingPageQuery = { bookingPage: { __typename: 'BookingPage', id: string, title: string, seoTitle: string | null, seoDescription: string | null, eyebrow: string | null, heading: string, intro: string | null, bookingJumpLabel: string, checklistJumpLabel: string, portalUrl: string, guideHeading: string | null, checklistHeading: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, portal: { __typename: 'BookingPagePortal', heading: string, notice: string | null, privacyLinkLabel: string, privacyLinkHref: string, specialty: string | null, doctorName: string, openLabel: string, provider: string, viewsLabel: string, calendarLabel: string, calendarTitle: string, imprintLabel: string, imprintUrl: string, privacyLabel: string, privacyUrl: string, unavailableText: string }, contact: { __typename: 'BookingPageContact', text: string | null, linkLabel: string, href: string }, guideSteps: Array<{ __typename: 'BookingPageGuideSteps', title: string, text: string, icon: string } | null> | null, checklist: Array<{ __typename: 'BookingPageChecklist', title: string, text: string, icon: string } | null> | null } };
 
 export type BookingPageConnectionQueryVariables = Exact<{
   before?: string | null | undefined;
@@ -1799,7 +1962,7 @@ export type BookingPageConnectionQueryVariables = Exact<{
 }>;
 
 
-export type BookingPageConnectionQuery = { bookingPageConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'BookingPage', id: string, title: string, seoTitle: string | null, seoDescription: string | null, eyebrow: string | null, heading: string, intro: string | null, portalUrl: string, guideHeading: string | null, checklistHeading: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, guideSteps: Array<{ __typename: 'BookingPageGuideSteps', title: string, text: string, icon: string } | null> | null, checklist: Array<{ __typename: 'BookingPageChecklist', title: string, text: string, icon: string } | null> | null } | null } | null> | null } };
+export type BookingPageConnectionQuery = { bookingPageConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'BookingPage', id: string, title: string, seoTitle: string | null, seoDescription: string | null, eyebrow: string | null, heading: string, intro: string | null, bookingJumpLabel: string, checklistJumpLabel: string, portalUrl: string, guideHeading: string | null, checklistHeading: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, portal: { __typename: 'BookingPagePortal', heading: string, notice: string | null, privacyLinkLabel: string, privacyLinkHref: string, specialty: string | null, doctorName: string, openLabel: string, provider: string, viewsLabel: string, calendarLabel: string, calendarTitle: string, imprintLabel: string, imprintUrl: string, privacyLabel: string, privacyUrl: string, unavailableText: string }, contact: { __typename: 'BookingPageContact', text: string | null, linkLabel: string, href: string }, guideSteps: Array<{ __typename: 'BookingPageGuideSteps', title: string, text: string, icon: string } | null> | null, checklist: Array<{ __typename: 'BookingPageChecklist', title: string, text: string, icon: string } | null> | null } | null } | null> | null } };
 
 export type FaqPageQueryVariables = Exact<{
   relativePath: string;
@@ -1844,7 +2007,7 @@ export type ContactPageQueryVariables = Exact<{
 }>;
 
 
-export type ContactPageQuery = { contactPage: { __typename: 'ContactPage', id: string, title: string, seoTitle: string | null, seoDescription: string | null, eyebrow: string | null, heading: string, addressLines: Array<string | null> | null, phoneLabel: string | null, phoneHref: string | null, email: string | null, mapTitle: string | null, mapQuery: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, access: { __typename: 'ContactPageAccess', title: string | null, text: string | null, items: Array<string | null> | null } | null } };
+export type ContactPageQuery = { contactPage: { __typename: 'ContactPage', id: string, title: string, seoTitle: string | null, seoDescription: string | null, eyebrow: string | null, heading: string, addressLines: Array<string | null> | null, intro: string | null, photo: string | null, photoAlt: string | null, phoneLabel: string | null, phoneHref: string | null, email: string | null, mapTitle: string | null, mapQuery: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, onlineServices: Array<{ __typename: 'ContactPageOnlineServices', title: string, text: string | null, href: string, icon: string | null } | null> | null, access: { __typename: 'ContactPageAccess', title: string | null, text: string | null, items: Array<string | null> | null } | null } };
 
 export type ContactPageConnectionQueryVariables = Exact<{
   before?: string | null | undefined;
@@ -1856,7 +2019,7 @@ export type ContactPageConnectionQueryVariables = Exact<{
 }>;
 
 
-export type ContactPageConnectionQuery = { contactPageConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'ContactPage', id: string, title: string, seoTitle: string | null, seoDescription: string | null, eyebrow: string | null, heading: string, addressLines: Array<string | null> | null, phoneLabel: string | null, phoneHref: string | null, email: string | null, mapTitle: string | null, mapQuery: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, access: { __typename: 'ContactPageAccess', title: string | null, text: string | null, items: Array<string | null> | null } | null } | null } | null> | null } };
+export type ContactPageConnectionQuery = { contactPageConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'ContactPage', id: string, title: string, seoTitle: string | null, seoDescription: string | null, eyebrow: string | null, heading: string, addressLines: Array<string | null> | null, intro: string | null, photo: string | null, photoAlt: string | null, phoneLabel: string | null, phoneHref: string | null, email: string | null, mapTitle: string | null, mapQuery: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, onlineServices: Array<{ __typename: 'ContactPageOnlineServices', title: string, text: string | null, href: string, icon: string | null } | null> | null, access: { __typename: 'ContactPageAccess', title: string | null, text: string | null, items: Array<string | null> | null } | null } | null } | null> | null } };
 
 export type LegalPagesQueryVariables = Exact<{
   relativePath: string;
@@ -2008,7 +2171,34 @@ export const BookingPagePartsFragmentDoc = gql`
   eyebrow
   heading
   intro
+  bookingJumpLabel
+  checklistJumpLabel
   portalUrl
+  portal {
+    __typename
+    heading
+    notice
+    privacyLinkLabel
+    privacyLinkHref
+    specialty
+    doctorName
+    openLabel
+    provider
+    viewsLabel
+    calendarLabel
+    calendarTitle
+    imprintLabel
+    imprintUrl
+    privacyLabel
+    privacyUrl
+    unavailableText
+  }
+  contact {
+    __typename
+    text
+    linkLabel
+    href
+  }
   guideHeading
   guideSteps {
     __typename
@@ -2106,9 +2296,19 @@ export const ContactPagePartsFragmentDoc = gql`
   eyebrow
   heading
   addressLines
+  intro
+  photo
+  photoAlt
   phoneLabel
   phoneHref
   email
+  onlineServices {
+    __typename
+    title
+    text
+    href
+    icon
+  }
   access {
     __typename
     title

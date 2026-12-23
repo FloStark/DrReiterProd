@@ -136,7 +136,34 @@ export const BookingPagePartsFragmentDoc = gql`
   eyebrow
   heading
   intro
+  bookingJumpLabel
+  checklistJumpLabel
   portalUrl
+  portal {
+    __typename
+    heading
+    notice
+    privacyLinkLabel
+    privacyLinkHref
+    specialty
+    doctorName
+    openLabel
+    provider
+    viewsLabel
+    calendarLabel
+    calendarTitle
+    imprintLabel
+    imprintUrl
+    privacyLabel
+    privacyUrl
+    unavailableText
+  }
+  contact {
+    __typename
+    text
+    linkLabel
+    href
+  }
   guideHeading
   guideSteps {
     __typename
@@ -234,9 +261,19 @@ export const ContactPagePartsFragmentDoc = gql`
   eyebrow
   heading
   addressLines
+  intro
+  photo
+  photoAlt
   phoneLabel
   phoneHref
   email
+  onlineServices {
+    __typename
+    title
+    text
+    href
+    icon
+  }
   access {
     __typename
     title

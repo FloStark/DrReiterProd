@@ -434,6 +434,31 @@ type DoctorPagesConnection implements Connection {
   edges: [DoctorPagesConnectionEdges]
 }
 
+type BookingPagePortal {
+  heading: String!
+  notice: String
+  privacyLinkLabel: String!
+  privacyLinkHref: String!
+  specialty: String
+  doctorName: String!
+  openLabel: String!
+  provider: String!
+  viewsLabel: String!
+  calendarLabel: String!
+  calendarTitle: String!
+  imprintLabel: String!
+  imprintUrl: String!
+  privacyLabel: String!
+  privacyUrl: String!
+  unavailableText: String!
+}
+
+type BookingPageContact {
+  text: String
+  linkLabel: String!
+  href: String!
+}
+
 type BookingPageGuideSteps {
   title: String!
   text: String!
@@ -453,7 +478,11 @@ type BookingPage implements Node & Document {
   eyebrow: String
   heading: String!
   intro: String
+  bookingJumpLabel: String!
+  checklistJumpLabel: String!
   portalUrl: String!
+  portal: BookingPagePortal!
+  contact: BookingPageContact!
   guideHeading: String
   guideSteps: [BookingPageGuideSteps]
   checklistHeading: String
@@ -461,6 +490,31 @@ type BookingPage implements Node & Document {
   id: ID!
   _sys: SystemInfo!
   _values: JSON!
+}
+
+input BookingPagePortalFilter {
+  heading: StringFilter
+  notice: StringFilter
+  privacyLinkLabel: StringFilter
+  privacyLinkHref: StringFilter
+  specialty: StringFilter
+  doctorName: StringFilter
+  openLabel: StringFilter
+  provider: StringFilter
+  viewsLabel: StringFilter
+  calendarLabel: StringFilter
+  calendarTitle: StringFilter
+  imprintLabel: StringFilter
+  imprintUrl: StringFilter
+  privacyLabel: StringFilter
+  privacyUrl: StringFilter
+  unavailableText: StringFilter
+}
+
+input BookingPageContactFilter {
+  text: StringFilter
+  linkLabel: StringFilter
+  href: StringFilter
 }
 
 input BookingPageGuideStepsFilter {
@@ -482,7 +536,11 @@ input BookingPageFilter {
   eyebrow: StringFilter
   heading: StringFilter
   intro: StringFilter
+  bookingJumpLabel: StringFilter
+  checklistJumpLabel: StringFilter
   portalUrl: StringFilter
+  portal: BookingPagePortalFilter
+  contact: BookingPageContactFilter
   guideHeading: StringFilter
   guideSteps: BookingPageGuideStepsFilter
   checklistHeading: StringFilter
@@ -678,6 +736,13 @@ type PrescriptionsPageConnection implements Connection {
   edges: [PrescriptionsPageConnectionEdges]
 }
 
+type ContactPageOnlineServices {
+  title: String!
+  text: String
+  href: String!
+  icon: String
+}
+
 type ContactPageAccess {
   title: String
   text: String
@@ -691,15 +756,26 @@ type ContactPage implements Node & Document {
   eyebrow: String
   heading: String!
   addressLines: [String]
+  intro: String
+  photo: String
+  photoAlt: String
   phoneLabel: String
   phoneHref: String
   email: String
+  onlineServices: [ContactPageOnlineServices]
   access: ContactPageAccess
   mapTitle: String
   mapQuery: String
   id: ID!
   _sys: SystemInfo!
   _values: JSON!
+}
+
+input ContactPageOnlineServicesFilter {
+  title: StringFilter
+  text: StringFilter
+  href: StringFilter
+  icon: StringFilter
 }
 
 input ContactPageAccessFilter {
@@ -715,9 +791,13 @@ input ContactPageFilter {
   eyebrow: StringFilter
   heading: StringFilter
   addressLines: StringFilter
+  intro: StringFilter
+  photo: ImageFilter
+  photoAlt: StringFilter
   phoneLabel: StringFilter
   phoneHref: StringFilter
   email: StringFilter
+  onlineServices: ContactPageOnlineServicesFilter
   access: ContactPageAccessFilter
   mapTitle: StringFilter
   mapQuery: StringFilter
@@ -938,6 +1018,31 @@ input DoctorPagesMutation {
   sections: [DoctorPagesSectionsMutation]
 }
 
+input BookingPagePortalMutation {
+  heading: String
+  notice: String
+  privacyLinkLabel: String
+  privacyLinkHref: String
+  specialty: String
+  doctorName: String
+  openLabel: String
+  provider: String
+  viewsLabel: String
+  calendarLabel: String
+  calendarTitle: String
+  imprintLabel: String
+  imprintUrl: String
+  privacyLabel: String
+  privacyUrl: String
+  unavailableText: String
+}
+
+input BookingPageContactMutation {
+  text: String
+  linkLabel: String
+  href: String
+}
+
 input BookingPageGuideStepsMutation {
   title: String
   text: String
@@ -957,7 +1062,11 @@ input BookingPageMutation {
   eyebrow: String
   heading: String
   intro: String
+  bookingJumpLabel: String
+  checklistJumpLabel: String
   portalUrl: String
+  portal: BookingPagePortalMutation
+  contact: BookingPageContactMutation
   guideHeading: String
   guideSteps: [BookingPageGuideStepsMutation]
   checklistHeading: String
@@ -1039,6 +1148,13 @@ input PrescriptionsPageMutation {
   consultationNote: String
 }
 
+input ContactPageOnlineServicesMutation {
+  title: String
+  text: String
+  href: String
+  icon: String
+}
+
 input ContactPageAccessMutation {
   title: String
   text: String
@@ -1052,9 +1168,13 @@ input ContactPageMutation {
   eyebrow: String
   heading: String
   addressLines: [String]
+  intro: String
+  photo: String
+  photoAlt: String
   phoneLabel: String
   phoneHref: String
   email: String
+  onlineServices: [ContactPageOnlineServicesMutation]
   access: ContactPageAccessMutation
   mapTitle: String
   mapQuery: String

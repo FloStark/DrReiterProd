@@ -4,10 +4,17 @@
   "seoDescription": "Kontakt zur Ordination Dr. Reiter in der Mariahilfer Str. 1, 8020 Graz. Telefon 0316 7173880 und office@ordination-reiter.com.",
   "eyebrow": "Kontakt",
   "heading": "Ordination Dr. Reiter",
+  "intro": "Für Terminanfragen und Fragen zu Ihrem Besuch erreichen Sie uns telefonisch oder per E-Mail.",
+  "photo": "/uploads/vorsorge/empfang.webp",
+  "photoAlt": "Empfang der Ordination",
   "addressLines": ["Mariahilfer Str. 1", "8020 Graz"],
   "phoneLabel": "0316 7173880",
   "phoneHref": "03167173880",
   "email": "office@ordination-reiter.com",
+  "onlineServices": [
+    { "icon": "calendar", "title": "Terminvereinbarung", "text": "Buchen Sie Ihren Termin bei Dr. Sigrid Reiter online.", "href": "/terminvereinbarung" },
+    { "icon": "medication", "title": "Rezeptbestellung", "text": "Fordern Sie Ihr Folgerezept bei Ihrer Ärztin oder Ihrem Arzt an.", "href": "/rezeptbestellung" }
+  ],
   "access": {
     "title": "Anfahrt & Parken",
     "text": "Die Ordination befindet sich in der Mariahilfer Str. 1 in 8020 Graz und ist zentral erreichbar.",

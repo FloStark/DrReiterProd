@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { tinaField, useTina } from 'tinacms/dist/react';
 import { PageFrame } from './Shell';
 import { AppointmentChecklist, BookingOptions } from './BookingOptions';
-import { StepGuide } from './StepGuide';
+import { Pictogram, StepGuide } from './StepGuide';
 import { PrescriptionForms, PrescriptionMobileLinks } from './PrescriptionForms';
 import { isSiteLinkVisible } from '../lib/site-links';
 
@@ -162,12 +162,15 @@ export function BookingClient(props) {
           <h1 className="mt-3 max-w-3xl text-4xl font-bold leading-tight tracking-tight md:text-6xl" data-tina-field={tinaField(page, 'heading')}>{page.heading}</h1>
           <p className="mt-5 max-w-2xl leading-7 text-black/65" data-tina-field={tinaField(page, 'intro')}>{page.intro}</p>
           <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 font-bold underline underline-offset-4">
-            {hasPortal && <a href="#terminplaner">Direkt zur Buchung <span aria-hidden="true">↓</span></a>}
-            {hasChecklist && <a href="#mitbringen">Was soll ich mitbringen? <span aria-hidden="true">↓</span></a>}
+            {hasPortal && <a href="#terminplaner" data-tina-field={tinaField(page, 'bookingJumpLabel')}>{page.bookingJumpLabel} <span aria-hidden="true">↓</span></a>}
+            {hasChecklist && <a href="#mitbringen" data-tina-field={tinaField(page, 'checklistJumpLabel')}>{page.checklistJumpLabel} <span aria-hidden="true">↓</span></a>}
           </div>
         </header>
-        {hasPortal ? <BookingOptions key={portalUrl} page={page} portalUrl={portalUrl} /> : <p>Der Online-Terminplaner ist derzeit nicht verfügbar.</p>}
-        <p className="leading-6 text-neutral-700">Sie möchten Ihren Termin persönlich vereinbaren? <Link href="/kontakt" className="font-bold text-black underline underline-offset-4">Kontakt zur Ordination</Link></p>
+        {hasPortal ? <BookingOptions key={portalUrl} page={page} portalUrl={portalUrl} /> : <p data-tina-field={tinaField(page.portal, 'unavailableText')}>{page.portal.unavailableText}</p>}
+        <p className="leading-6 text-neutral-700">
+          <span data-tina-field={tinaField(page.contact, 'text')}>{page.contact.text}</span>{' '}
+          {page.contact.href && <Link href={page.contact.href} className="font-bold text-black underline underline-offset-4" data-tina-field={tinaField(page.contact, 'linkLabel')}>{page.contact.linkLabel}</Link>}
+        </p>
         {hasChecklist && <AppointmentChecklist page={page} />}
       </div>
     </PageFrame>
@@ -219,32 +222,41 @@ export function ContactClient(props) {
   const page = data.contactPage;
   return (
     <PageFrame site={site}>
-      <section className="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-24">
-        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-black/50" data-tina-field={tinaField(page, 'eyebrow')}>{page.eyebrow}</p>
-        <h1 className="mt-4 font-serif text-5xl md:text-7xl" data-tina-field={tinaField(page, 'heading')}>{page.heading}</h1>
-        <div className="mt-10 grid gap-8 md:grid-cols-2">
-          <div className="bg-reiter p-8 text-white">
-            <p className="text-2xl font-serif" data-tina-field={tinaField(page, 'addressLines')}>{page.addressLines.map((line) => <span key={line}>{line}<br /></span>)}</p>
-            <p className="mt-6">Telefon: <a href={`tel:${page.phoneHref}`} data-tina-field={tinaField(page, 'phoneLabel')}>{page.phoneLabel}</a></p>
-            <p>E-Mail: <a href={`mailto:${page.email}`} data-tina-field={tinaField(page, 'email')}>{page.email}</a></p>
+      <div className="mx-auto max-w-6xl space-y-6 px-5 py-10 md:px-8 md:py-16">
+        <header className={`grid bg-reiter/50 ${page.photo ? 'md:grid-cols-[1.15fr_1fr]' : ''}`}>
+          <div className="min-w-0 p-6 md:p-10">
+            <p className="eyebrow text-neutral-700" data-tina-field={tinaField(page, 'eyebrow')}>{page.eyebrow}</p>
+            <h1 className="mt-3 text-4xl font-bold leading-none tracking-tight lg:text-6xl" data-tina-field={tinaField(page, 'heading')}>{page.heading}</h1>
+            <p className="mt-4 max-w-prose leading-7" data-tina-field={tinaField(page, 'intro')}>{page.intro}</p>
+            <address className="mt-6 space-y-2 border-t border-black/20 pt-4 not-italic">
+              <p className="mb-3 font-bold">{page.addressLines?.map((line, index) => <span className="block" key={index} data-tina-field={tinaField(page, 'addressLines', index)}>{line}</span>)}</p>
+              <p>Telefon: <a className="font-bold underline underline-offset-4" href={`tel:${page.phoneHref}`} data-tina-field={tinaField(page, 'phoneLabel')}>{page.phoneLabel}</a></p>
+              <p>E-Mail: <a className="break-words underline underline-offset-4" href={`mailto:${page.email}`} data-tina-field={tinaField(page, 'email')}>{page.email}</a></p>
+            </address>
           </div>
-          <div className="space-y-6">
-            <iframe className="h-80 w-full border-0" title={page.mapTitle} loading="lazy" src={`https://www.google.com/maps?q=${encodeURIComponent(page.mapQuery)}&output=embed`} />
-            <div className="border border-black/10 bg-white p-6 shadow-sm">
-              <h2 className="font-serif text-3xl" data-tina-field={tinaField(page.access, 'title')}>{page.access.title}</h2>
-              <p className="mt-4 leading-7 text-black/65" data-tina-field={tinaField(page.access, 'text')}>{page.access.text}</p>
-              <ul className="mt-5 grid gap-3">
-                {page.access.items.map((item, index) => (
-                  <li key={item} className="flex gap-3 bg-reiter/30 px-4 py-3" data-tina-field={tinaField(page.access, 'items', index)}>
-                    <span className="service-dot mt-2" aria-hidden="true" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+          {page.photo && <img className="h-48 w-full object-cover md:h-full" src={page.photo} alt={page.photoAlt || ''} width="800" height="533" data-tina-field={tinaField(page, 'photo')} />}
+        </header>
+        <div className="grid gap-4 md:grid-cols-2">
+          {page.onlineServices?.filter((service) => isSiteLinkVisible(site, service.href)).map((service) => (
+            <Link key={service.href} href={service.href} className="group relative block border border-black/20 border-l-4 border-l-reiter bg-white p-5 pr-12 hover:border-black md:p-7 md:pr-14">
+              {service.icon && <span className="mb-3 inline-flex bg-reiter/40 p-2" data-tina-field={tinaField(service, 'icon')}><Pictogram icon={service.icon} halfFilled /></span>}
+              <h2 className="text-2xl font-bold group-hover:underline" data-tina-field={tinaField(service, 'title')}>{service.title}</h2>
+              <p className="mt-1 leading-6 text-neutral-700" data-tina-field={tinaField(service, 'text')}>{service.text}</p>
+              <span aria-hidden="true" className="absolute right-5 top-5 text-2xl">→</span>
+            </Link>
+          ))}
         </div>
-      </section>
+        <section className="grid items-stretch border-t border-black/15 pt-6 md:grid-cols-2 md:gap-6">
+          <div className="py-4 md:p-6">
+            <h2 className="text-3xl font-bold" data-tina-field={tinaField(page.access, 'title')}>{page.access.title}</h2>
+            <p className="mt-4 leading-7" data-tina-field={tinaField(page.access, 'text')}>{page.access.text}</p>
+            <ul className="mt-4 list-disc space-y-2 pl-5 leading-6 text-neutral-700 marker:text-neutral-500">
+              {page.access.items?.map((item, index) => <li key={index} data-tina-field={tinaField(page.access, 'items', index)}>{item}</li>)}
+            </ul>
+          </div>
+          <iframe className="h-full min-h-72 w-full border-0" title={page.mapTitle} loading="lazy" src={`https://www.google.com/maps?q=${encodeURIComponent(page.mapQuery)}&output=embed`} />
+        </section>
+      </div>
     </PageFrame>
   );
 }

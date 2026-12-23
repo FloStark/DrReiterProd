@@ -72,6 +72,21 @@ body {
   text-transform: uppercase;
 }
 
+.ekg-trace {
+  transform: translateX(-560px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ekg-trace {
+    animation: ekg-flatline 3.5s linear;
+  }
+
+  @keyframes ekg-flatline {
+    from { transform: translateX(0); }
+    to { transform: translateX(-560px); }
+  }
+}
+
 .logo-title {
   align-items: center;
   display: inline-flex;

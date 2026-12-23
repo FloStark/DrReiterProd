@@ -85,6 +85,13 @@ export const bookingFields = `
   heading
   intro
   portalUrl
+  bookingJumpLabel
+  checklistJumpLabel
+  portal {
+    heading notice privacyLinkLabel privacyLinkHref specialty doctorName openLabel provider viewsLabel
+    calendarLabel calendarTitle imprintLabel imprintUrl privacyLabel privacyUrl unavailableText
+  }
+  contact { text linkLabel href }
   guideHeading
   guideSteps { icon title text }
   checklistHeading
@@ -116,10 +123,14 @@ export const contactFields = `
   seoDescription
   eyebrow
   heading
+  intro
+  photo
+  photoAlt
   addressLines
   phoneLabel
   phoneHref
   email
+  onlineServices { title text icon href }
   access { title text items }
   mapTitle
   mapQuery

@@ -6,6 +6,31 @@
   "heading": "Terminvereinbarung",
   "intro": "Vereinbaren Sie Ihren Termin bei Dr. Sigrid Reiter online. Hier finden Sie den Terminplaner und eine kurze Checkliste für Ihren Besuch.",
   "portalUrl": "https://otp.quentis.at/6b28e18b05c843e5e510675a/booking",
+  "bookingJumpLabel": "Direkt zur Buchung",
+  "checklistJumpLabel": "Was soll ich mitbringen?",
+  "portal": {
+    "heading": "Gleich hier einen Termin buchen",
+    "notice": "Der Terminplaner wird beim Aufruf dieser Seite geladen. Dabei wird Ihre IP-Adresse an Quentis übermittelt.",
+    "privacyLinkLabel": "Datenschutzerklärung der Ordination",
+    "privacyLinkHref": "/datenschutz",
+    "specialty": "Allgemeinmedizin",
+    "doctorName": "Dr. Sigrid Reiter",
+    "openLabel": "Terminplaner in neuem Tab öffnen",
+    "provider": "Quentis",
+    "viewsLabel": "Ansicht im Quentis-Terminplaner",
+    "calendarLabel": "Terminplaner",
+    "calendarTitle": "Online-Terminvereinbarung über Quentis",
+    "imprintLabel": "Impressum",
+    "imprintUrl": "https://otp.quentis.at/impressum",
+    "privacyLabel": "Datenschutz",
+    "privacyUrl": "https://otp.quentis.at/datenschutz",
+    "unavailableText": "Der Online-Terminplaner ist derzeit nicht verfügbar."
+  },
+  "contact": {
+    "text": "Sie möchten Ihren Termin persönlich vereinbaren?",
+    "linkLabel": "Kontakt zur Ordination",
+    "href": "/kontakt"
+  },
   "guideHeading": "So buchen Sie Ihren Termin",
   "guideSteps": [
     { "icon": "request", "title": "Kategorie wählen", "text": "Wählen Sie im Terminplaner die Kategorie für Ihren Besuch. Falls Ihr Anliegen nicht aufgeführt ist, kontaktieren Sie bitte die Ordination." },

@@ -30,6 +30,15 @@ var seoFields = [
   { type: "string", name: "seoTitle", label: "SEO Titel" },
   { type: "string", name: "seoDescription", label: "SEO Beschreibung", ui: { component: "textarea" } }
 ];
+function quentisUrl(name, label) {
+  return {
+    type: "string",
+    name,
+    label,
+    required: true,
+    ui: { validate: (value) => value?.trim().startsWith("https://otp.quentis.at/") ? void 0 : "Bitte den vollst\xE4ndigen Link von https://otp.quentis.at/ eintragen." }
+  };
+}
 var prescriptionPracticeFields = [
   { type: "string", name: "name", label: "Angezeigter Name", required: true },
   { type: "string", name: "specialty", label: "Fachbereich", required: true },
@@ -275,12 +284,44 @@ var config_default = defineConfig({
           { type: "string", name: "eyebrow", label: "Eyebrow" },
           { type: "string", name: "heading", label: "\xDCberschrift", required: true },
           { type: "string", name: "intro", label: "Intro", ui: { component: "textarea" } },
+          { type: "string", name: "bookingJumpLabel", label: "Sprunglink zum Terminplaner", required: true },
+          { type: "string", name: "checklistJumpLabel", label: "Sprunglink zur Mitbringliste", required: true },
+          quentisUrl("portalUrl", "Link zum Quentis-Terminplaner"),
           {
-            type: "string",
-            name: "portalUrl",
-            label: "Link zum Quentis-Terminplaner",
+            type: "object",
+            name: "portal",
+            label: "Terminplaner und rechtliche Hinweise",
             required: true,
-            ui: { validate: (value) => value?.trim().startsWith("https://otp.quentis.at/") ? void 0 : "Bitte den vollst\xE4ndigen Link von https://otp.quentis.at/ eintragen." }
+            description: "Hier bearbeiten Sie den Bereich um den Kalender. Termine und Inhalte im eingebetteten Kalender werden in Quentis gepflegt.",
+            fields: [
+              { type: "string", name: "heading", label: "\xDCberschrift", required: true },
+              { type: "string", name: "notice", label: "Datenschutzhinweis", ui: { component: "textarea" } },
+              { type: "string", name: "privacyLinkLabel", label: "Linktext zum Datenschutz der Ordination", required: true },
+              { type: "string", name: "privacyLinkHref", label: "Link zum Datenschutz der Ordination", required: true },
+              { type: "string", name: "specialty", label: "Fachbereich" },
+              { type: "string", name: "doctorName", label: "Name der \xC4rztin / des Arztes", required: true },
+              { type: "string", name: "openLabel", label: "Linktext zum \xD6ffnen in neuem Tab", required: true },
+              { type: "string", name: "provider", label: "Name des Anbieters", required: true },
+              { type: "string", name: "viewsLabel", label: "Ansichtsauswahl: Bezeichnung f\xFCr Screenreader", required: true },
+              { type: "string", name: "calendarLabel", label: "Schaltfl\xE4che: Terminplaner", required: true },
+              { type: "string", name: "calendarTitle", label: "Kalendertitel f\xFCr Screenreader", required: true },
+              { type: "string", name: "imprintLabel", label: "Schaltfl\xE4che: Impressum", required: true },
+              quentisUrl("imprintUrl", "Quentis-Impressum"),
+              { type: "string", name: "privacyLabel", label: "Schaltfl\xE4che: Datenschutz", required: true },
+              quentisUrl("privacyUrl", "Quentis-Datenschutz"),
+              { type: "string", name: "unavailableText", label: "Hinweis bei fehlendem Kalenderlink", required: true }
+            ]
+          },
+          {
+            type: "object",
+            name: "contact",
+            label: "Pers\xF6nliche Terminvereinbarung",
+            required: true,
+            fields: [
+              { type: "string", name: "text", label: "Hinweistext" },
+              { type: "string", name: "linkLabel", label: "Linktext", required: true },
+              { type: "string", name: "href", label: "Kontaktlink", required: true }
+            ]
           },
           { type: "string", name: "guideHeading", label: "\xDCberschrift der Anleitung" },
           illustratedList("guideSteps", "Buchungsschritte", [
@@ -383,9 +424,25 @@ var config_default = defineConfig({
           { type: "string", name: "eyebrow", label: "Eyebrow" },
           { type: "string", name: "heading", label: "\xDCberschrift", required: true },
           { type: "string", name: "addressLines", label: "Adresszeilen", list: true },
+          { type: "string", name: "intro", label: "Einleitung", ui: { component: "textarea" } },
+          { type: "image", name: "photo", label: "Praxisfoto" },
+          { type: "string", name: "photoAlt", label: "Alternativtext zum Praxisfoto" },
           { type: "string", name: "phoneLabel", label: "Telefonanzeige" },
           { type: "string", name: "phoneHref", label: "Telefonlink" },
           { type: "string", name: "email", label: "E-Mail" },
+          {
+            type: "object",
+            name: "onlineServices",
+            label: "Verlinkte Online-Angebote",
+            list: true,
+            ui: { itemProps: (item) => ({ label: item.title }) },
+            fields: [
+              { type: "string", name: "title", label: "Linktitel", required: true },
+              { type: "string", name: "text", label: "Beschreibung" },
+              { type: "string", name: "href", label: "Linkziel", required: true },
+              { type: "string", name: "icon", label: "Piktogramm", options: [{ value: "calendar", label: "Kalender" }, { value: "medication", label: "Tablette" }] }
+            ]
+          },
           {
             type: "object",
             name: "access",
