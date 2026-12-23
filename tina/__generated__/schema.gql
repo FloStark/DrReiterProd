@@ -111,21 +111,11 @@ type Collection {
 
 union DocumentNode = SiteSettings | HomePage | DoctorPages | BookingPage | FaqPage | PrescriptionsPage | ContactPage | LegalPages | Folder
 
-type SiteSettingsVacationPopupLinesSegments {
-  text: String!
-  bold: Boolean
-  red: Boolean
-}
-
-type SiteSettingsVacationPopupLines {
-  segments: [SiteSettingsVacationPopupLinesSegments]
-}
-
 type SiteSettingsVacationPopup {
   enabled: Boolean
   endDate: String
   title: String
-  lines: [SiteSettingsVacationPopupLines]
+  message: RichText
 }
 
 type SiteSettingsNavigation {
@@ -179,21 +169,17 @@ input DatetimeFilter {
   in: [String]
 }
 
-input SiteSettingsVacationPopupLinesSegmentsFilter {
-  text: StringFilter
-  bold: BooleanFilter
-  red: BooleanFilter
-}
-
-input SiteSettingsVacationPopupLinesFilter {
-  segments: SiteSettingsVacationPopupLinesSegmentsFilter
+input RichTextFilter {
+  startsWith: String
+  eq: String
+  exists: Boolean
 }
 
 input SiteSettingsVacationPopupFilter {
   enabled: BooleanFilter
   endDate: DatetimeFilter
   title: StringFilter
-  lines: SiteSettingsVacationPopupLinesFilter
+  message: RichTextFilter
 }
 
 input SiteSettingsNavigationFilter {
@@ -891,21 +877,11 @@ input DocumentMutation {
   legalPages: LegalPagesMutation
 }
 
-input SiteSettingsVacationPopupLinesSegmentsMutation {
-  text: String
-  bold: Boolean
-  red: Boolean
-}
-
-input SiteSettingsVacationPopupLinesMutation {
-  segments: [SiteSettingsVacationPopupLinesSegmentsMutation]
-}
-
 input SiteSettingsVacationPopupMutation {
   enabled: Boolean
   endDate: String
   title: String
-  lines: [SiteSettingsVacationPopupLinesMutation]
+  message: RichText
 }
 
 input SiteSettingsNavigationMutation {

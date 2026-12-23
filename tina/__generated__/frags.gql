@@ -14,15 +14,7 @@ fragment SiteSettingsParts on SiteSettings {
     enabled
     endDate
     title
-    lines {
-      __typename
-      segments {
-        __typename
-        text
-        bold
-        red
-      }
-    }
+    message
   }
   navigation {
     __typename

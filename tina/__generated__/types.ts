@@ -293,24 +293,12 @@ export type CollectionDocumentsArgs = {
 
 export type DocumentNode = SiteSettings | HomePage | DoctorPages | BookingPage | FaqPage | PrescriptionsPage | ContactPage | LegalPages | Folder;
 
-export type SiteSettingsVacationPopupLinesSegments = {
-  __typename?: 'SiteSettingsVacationPopupLinesSegments';
-  text: Scalars['String']['output'];
-  bold?: Maybe<Scalars['Boolean']['output']>;
-  red?: Maybe<Scalars['Boolean']['output']>;
-};
-
-export type SiteSettingsVacationPopupLines = {
-  __typename?: 'SiteSettingsVacationPopupLines';
-  segments?: Maybe<Array<Maybe<SiteSettingsVacationPopupLinesSegments>>>;
-};
-
 export type SiteSettingsVacationPopup = {
   __typename?: 'SiteSettingsVacationPopup';
   enabled?: Maybe<Scalars['Boolean']['output']>;
   endDate?: Maybe<Scalars['String']['output']>;
   title?: Maybe<Scalars['String']['output']>;
-  lines?: Maybe<Array<Maybe<SiteSettingsVacationPopupLines>>>;
+  message?: Maybe<Scalars['RichText']['output']>;
 };
 
 export type SiteSettingsNavigation = {
@@ -366,21 +354,17 @@ export type DatetimeFilter = {
   in?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
 };
 
-export type SiteSettingsVacationPopupLinesSegmentsFilter = {
-  text?: InputMaybe<StringFilter>;
-  bold?: InputMaybe<BooleanFilter>;
-  red?: InputMaybe<BooleanFilter>;
-};
-
-export type SiteSettingsVacationPopupLinesFilter = {
-  segments?: InputMaybe<SiteSettingsVacationPopupLinesSegmentsFilter>;
+export type RichTextFilter = {
+  startsWith?: InputMaybe<Scalars['String']['input']>;
+  eq?: InputMaybe<Scalars['String']['input']>;
+  exists?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
 export type SiteSettingsVacationPopupFilter = {
   enabled?: InputMaybe<BooleanFilter>;
   endDate?: InputMaybe<DatetimeFilter>;
   title?: InputMaybe<StringFilter>;
-  lines?: InputMaybe<SiteSettingsVacationPopupLinesFilter>;
+  message?: InputMaybe<RichTextFilter>;
 };
 
 export type SiteSettingsNavigationFilter = {
@@ -1251,21 +1235,11 @@ export type DocumentMutation = {
   legalPages?: InputMaybe<LegalPagesMutation>;
 };
 
-export type SiteSettingsVacationPopupLinesSegmentsMutation = {
-  text?: InputMaybe<Scalars['String']['input']>;
-  bold?: InputMaybe<Scalars['Boolean']['input']>;
-  red?: InputMaybe<Scalars['Boolean']['input']>;
-};
-
-export type SiteSettingsVacationPopupLinesMutation = {
-  segments?: InputMaybe<Array<InputMaybe<SiteSettingsVacationPopupLinesSegmentsMutation>>>;
-};
-
 export type SiteSettingsVacationPopupMutation = {
   enabled?: InputMaybe<Scalars['Boolean']['input']>;
   endDate?: InputMaybe<Scalars['String']['input']>;
   title?: InputMaybe<Scalars['String']['input']>;
-  lines?: InputMaybe<Array<InputMaybe<SiteSettingsVacationPopupLinesMutation>>>;
+  message?: InputMaybe<Scalars['RichText']['input']>;
 };
 
 export type SiteSettingsNavigationMutation = {
@@ -1575,21 +1549,17 @@ export type DatetimeFilter = {
   in?: Array<string | null | undefined> | null | undefined;
 };
 
-export type SiteSettingsVacationPopupLinesSegmentsFilter = {
-  text?: StringFilter | null | undefined;
-  bold?: BooleanFilter | null | undefined;
-  red?: BooleanFilter | null | undefined;
-};
-
-export type SiteSettingsVacationPopupLinesFilter = {
-  segments?: SiteSettingsVacationPopupLinesSegmentsFilter | null | undefined;
+export type RichTextFilter = {
+  startsWith?: string | null | undefined;
+  eq?: string | null | undefined;
+  exists?: boolean | null | undefined;
 };
 
 export type SiteSettingsVacationPopupFilter = {
   enabled?: BooleanFilter | null | undefined;
   endDate?: DatetimeFilter | null | undefined;
   title?: StringFilter | null | undefined;
-  lines?: SiteSettingsVacationPopupLinesFilter | null | undefined;
+  message?: RichTextFilter | null | undefined;
 };
 
 export type SiteSettingsNavigationFilter = {
@@ -1872,7 +1842,7 @@ export type LegalPagesFilter = {
   body?: StringFilter | null | undefined;
 };
 
-export type SiteSettingsPartsFragment = { __typename: 'SiteSettings', siteTitle: string, siteUrl: string, defaultDescription: string | null, keywords: Array<string | null> | null, socialImage: string | null, brandLabel: string, logo: string | null, favicon: string | null, showFaq: boolean | null, vacationPopup: { __typename: 'SiteSettingsVacationPopup', enabled: boolean | null, endDate: string | null, title: string | null, lines: Array<{ __typename: 'SiteSettingsVacationPopupLines', segments: Array<{ __typename: 'SiteSettingsVacationPopupLinesSegments', text: string, bold: boolean | null, red: boolean | null } | null> | null } | null> | null } | null, navigation: Array<{ __typename: 'SiteSettingsNavigation', label: string, href: string, department: string | null, icon: string | null } | null> | null };
+export type SiteSettingsPartsFragment = { __typename: 'SiteSettings', siteTitle: string, siteUrl: string, defaultDescription: string | null, keywords: Array<string | null> | null, socialImage: string | null, brandLabel: string, logo: string | null, favicon: string | null, showFaq: boolean | null, vacationPopup: { __typename: 'SiteSettingsVacationPopup', enabled: boolean | null, endDate: string | null, title: string | null, message: TinaMarkdownContent | null } | null, navigation: Array<{ __typename: 'SiteSettingsNavigation', label: string, href: string, department: string | null, icon: string | null } | null> | null };
 
 export type HomePagePartsFragment = { __typename: 'HomePage', title: string, seoTitle: string | null, seoDescription: string | null, doctors: Array<{ __typename: 'HomePageDoctors', department: string | null, name: string, initials: string, specialty: string, photo: string | null, photoPosition: string | null, href: string, servicesTitle: string | null, services: Array<string | null> | null, openingHours: string | null, phoneLabel: string | null, phoneHref: string | null } | null> | null, focusAreas: { __typename: 'HomePageFocusAreas', eyebrow: string | null, title: string, text: string | null, cards: Array<{ __typename: 'HomePageFocusAreasCards', department: string | null, title: string, text: string | null, href: string | null, linkLabel: string | null } | null> | null } | null, directions: { __typename: 'HomePageDirections', eyebrow: string | null, title: string, text: string | null, mapTitle: string | null, mapQuery: string | null } | null };
 
@@ -1893,7 +1863,7 @@ export type SiteSettingsQueryVariables = Exact<{
 }>;
 
 
-export type SiteSettingsQuery = { siteSettings: { __typename: 'SiteSettings', id: string, siteTitle: string, siteUrl: string, defaultDescription: string | null, keywords: Array<string | null> | null, socialImage: string | null, brandLabel: string, logo: string | null, favicon: string | null, showFaq: boolean | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, vacationPopup: { __typename: 'SiteSettingsVacationPopup', enabled: boolean | null, endDate: string | null, title: string | null, lines: Array<{ __typename: 'SiteSettingsVacationPopupLines', segments: Array<{ __typename: 'SiteSettingsVacationPopupLinesSegments', text: string, bold: boolean | null, red: boolean | null } | null> | null } | null> | null } | null, navigation: Array<{ __typename: 'SiteSettingsNavigation', label: string, href: string, department: string | null, icon: string | null } | null> | null } };
+export type SiteSettingsQuery = { siteSettings: { __typename: 'SiteSettings', id: string, siteTitle: string, siteUrl: string, defaultDescription: string | null, keywords: Array<string | null> | null, socialImage: string | null, brandLabel: string, logo: string | null, favicon: string | null, showFaq: boolean | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, vacationPopup: { __typename: 'SiteSettingsVacationPopup', enabled: boolean | null, endDate: string | null, title: string | null, message: TinaMarkdownContent | null } | null, navigation: Array<{ __typename: 'SiteSettingsNavigation', label: string, href: string, department: string | null, icon: string | null } | null> | null } };
 
 export type SiteSettingsConnectionQueryVariables = Exact<{
   before?: string | null | undefined;
@@ -1905,7 +1875,7 @@ export type SiteSettingsConnectionQueryVariables = Exact<{
 }>;
 
 
-export type SiteSettingsConnectionQuery = { siteSettingsConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'SiteSettings', id: string, siteTitle: string, siteUrl: string, defaultDescription: string | null, keywords: Array<string | null> | null, socialImage: string | null, brandLabel: string, logo: string | null, favicon: string | null, showFaq: boolean | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, vacationPopup: { __typename: 'SiteSettingsVacationPopup', enabled: boolean | null, endDate: string | null, title: string | null, lines: Array<{ __typename: 'SiteSettingsVacationPopupLines', segments: Array<{ __typename: 'SiteSettingsVacationPopupLinesSegments', text: string, bold: boolean | null, red: boolean | null } | null> | null } | null> | null } | null, navigation: Array<{ __typename: 'SiteSettingsNavigation', label: string, href: string, department: string | null, icon: string | null } | null> | null } | null } | null> | null } };
+export type SiteSettingsConnectionQuery = { siteSettingsConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'SiteSettings', id: string, siteTitle: string, siteUrl: string, defaultDescription: string | null, keywords: Array<string | null> | null, socialImage: string | null, brandLabel: string, logo: string | null, favicon: string | null, showFaq: boolean | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string }, vacationPopup: { __typename: 'SiteSettingsVacationPopup', enabled: boolean | null, endDate: string | null, title: string | null, message: TinaMarkdownContent | null } | null, navigation: Array<{ __typename: 'SiteSettingsNavigation', label: string, href: string, department: string | null, icon: string | null } | null> | null } | null } | null> | null } };
 
 export type HomePageQueryVariables = Exact<{
   relativePath: string;
@@ -2057,15 +2027,7 @@ export const SiteSettingsPartsFragmentDoc = gql`
     enabled
     endDate
     title
-    lines {
-      __typename
-      segments {
-        __typename
-        text
-        bold
-        red
-      }
-    }
+    message
   }
   navigation {
     __typename

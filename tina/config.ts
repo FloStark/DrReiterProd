@@ -142,23 +142,14 @@ const vacationPopupFields = [
   { type: 'datetime', name: 'endDate', label: 'Anzeigen bis inklusive' },
   { type: 'string', name: 'title', label: 'Titel' },
   {
-    type: 'object',
-    name: 'lines',
-    label: 'Textzeilen / Vertretungen',
-    list: true,
-    fields: [
-      {
-        type: 'object',
-        name: 'segments',
-        label: 'Textsegmente in dieser Zeile',
-        list: true,
-        fields: [
-          { type: 'string', name: 'text', label: 'Text', required: true },
-          { type: 'boolean', name: 'bold', label: 'Fett' },
-          { type: 'boolean', name: 'red', label: 'Rot' }
-        ]
-      }
-    ]
+    type: 'rich-text', name: 'message', label: 'Hinweistext',
+    description: 'Wörter markieren und fett oder rot setzen. Enter beginnt einen Absatz, Umschalt+Enter eine neue Zeile. Emojis direkt eingeben oder einfügen.',
+    parser: { type: 'slatejson' },
+    overrides: {
+      toolbar: ['bold', 'textColor'],
+      textColors: [{ label: 'Rot', value: '#b91c1c' }],
+      showFloatingToolbar: false
+    }
   }
 ] as const;
 

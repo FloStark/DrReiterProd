@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { tinaField } from 'tinacms/dist/react';
+import { TinaMarkdown } from 'tinacms/dist/rich-text';
 import { isSiteLinkVisible } from '../lib/site-links';
 import { Pictogram } from './StepGuide';
 
@@ -146,7 +147,7 @@ function VacationPopup({ popup }) {
 
   return (
     <div className="fixed inset-0 z-[70] grid place-items-center bg-black/35 px-5 backdrop-blur-sm" role="presentation">
-      <section className="w-full max-w-xl border border-black/10 bg-white p-6 shadow-2xl shadow-black/20 md:p-8" role="dialog" aria-modal="true" aria-labelledby="vacation-popup-title">
+      <section className="max-h-[90dvh] w-full max-w-xl overflow-y-auto border border-black/10 bg-white p-6 shadow-2xl shadow-black/20 md:p-8" role="dialog" aria-modal="true" aria-labelledby="vacation-popup-title">
         <div className="flex items-start justify-between gap-5">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.28em] text-black/45">Hinweis</p>
@@ -156,16 +157,8 @@ function VacationPopup({ popup }) {
             ×
           </button>
         </div>
-        <div className="mt-6 space-y-3 leading-7 text-black/75">
-          {popup.lines?.map((line, lineIndex) => (
-            <p key={`popup-line-${lineIndex}`} data-tina-field={tinaField(popup, 'lines', lineIndex)}>
-              {line.segments?.map((segment, segmentIndex) => (
-                <span key={`popup-segment-${lineIndex}-${segmentIndex}`} className={`${segment.bold ? 'font-bold' : ''} ${segment.red ? 'text-red-700' : ''}`} data-tina-field={tinaField(segment, 'text')}>
-                  {segment.text}
-                </span>
-              ))}
-            </p>
-          ))}
+        <div className="mt-6 space-y-3 whitespace-pre-wrap break-words leading-7 text-black/75 [&_p:empty]:min-h-7" data-tina-field={tinaField(popup, 'message')}>
+          <TinaMarkdown content={popup.message} />
         </div>
       </section>
     </div>

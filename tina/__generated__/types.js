@@ -22,15 +22,7 @@ export const SiteSettingsPartsFragmentDoc = gql`
     enabled
     endDate
     title
-    lines {
-      __typename
-      segments {
-        __typename
-        text
-        bold
-        red
-      }
-    }
+    message
   }
   navigation {
     __typename

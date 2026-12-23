@@ -12,7 +12,7 @@ export const siteFields = `
     enabled
     endDate
     title
-    lines { segments { text bold red } }
+    message
   }
   navigation { label href department icon }
 `;

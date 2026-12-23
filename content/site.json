@@ -19,36 +19,25 @@
     "enabled": true,
     "endDate": "2026-09-15T00:00:00.000Z",
     "title": "Urlaubsvertretung",
-    "lines": [
-      {
-        "segments": [
-          {
-            "text": "Wichtiger Hinweis: ",
-            "bold": true,
-            "red": true
-          },
-          {
-            "text": "Unsere Ordination ist vorübergehend geschlossen.",
-            "bold": false,
-            "red": false
-          }
-        ]
-      },
-      {
-        "segments": [
-          {
-            "text": "Vertretung: ",
-            "bold": true,
-            "red": false
-          },
-          {
-            "text": "Bitte wenden Sie sich in dringenden Fällen an die jeweils angegebene Vertretungsordination.",
-            "bold": false,
-            "red": false
-          }
-        ]
-      }
-    ]
+    "message": {
+      "type": "root",
+      "children": [
+        {
+          "type": "p",
+          "children": [
+            { "text": "Wichtiger Hinweis: ", "bold": true, "textColor": "#b91c1c" },
+            { "text": "Unsere Ordination ist vorübergehend geschlossen." }
+          ]
+        },
+        {
+          "type": "p",
+          "children": [
+            { "text": "Vertretung: ", "bold": true },
+            { "text": "Bitte wenden Sie sich in dringenden Fällen an die jeweils angegebene Vertretungsordination." }
+          ]
+        }
+      ]
+    }
   },
   "navigation": [
     {
