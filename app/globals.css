@@ -76,6 +76,22 @@ body {
   transform: translateX(-560px);
 }
 
+.vacation-message :is(h1, h2, h3, h4, h5, h6) { @apply font-bold leading-tight; }
+.vacation-message h1 { @apply text-3xl; }
+.vacation-message h2 { @apply text-2xl; }
+.vacation-message h3 { @apply text-xl; }
+.vacation-message h4 { @apply text-lg; }
+.vacation-message h6 { @apply text-sm; }
+.vacation-message ul { @apply list-disc pl-6; }
+.vacation-message ol { @apply list-decimal pl-6; }
+.vacation-message a { @apply underline underline-offset-2; }
+.vacation-message blockquote { @apply border-l-4 border-reiter pl-4; }
+.vacation-message table { @apply w-full table-fixed border-collapse; }
+.vacation-message :is(th, td) { @apply border border-reiter p-2 align-top; }
+.vacation-message :is(pre, code) { @apply bg-reiter/25; }
+.vacation-message pre { @apply overflow-x-auto p-3; }
+.vacation-message pre code { @apply bg-transparent; }
+
 @media (prefers-reduced-motion: no-preference) {
   .ekg-trace {
     animation: ekg-flatline 3.5s linear;

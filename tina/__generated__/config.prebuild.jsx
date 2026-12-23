@@ -142,12 +142,36 @@ var vacationPopupFields = [
     type: "rich-text",
     name: "message",
     label: "Hinweistext",
-    description: "W\xF6rter markieren und fett oder rot setzen. Enter beginnt einen Absatz, Umschalt+Enter eine neue Zeile. Emojis direkt eingeben oder einf\xFCgen.",
+    description: "Text markieren und in der Leiste formatieren. Weitere Werkzeuge finden Sie unter \u201E\u2026\u201C. Enter beginnt einen Absatz, Umschalt+Enter eine neue Zeile. Emojis k\xF6nnen Sie direkt einf\xFCgen.",
     parser: { type: "slatejson" },
     overrides: {
-      toolbar: ["bold", "textColor"],
-      textColors: [{ label: "Rot", value: "#b91c1c" }],
-      showFloatingToolbar: false
+      toolbar: [
+        "bold",
+        "italic",
+        "textColor",
+        "highlight",
+        "strikethrough",
+        "heading",
+        "ul",
+        "ol",
+        "link",
+        "quote",
+        "hr",
+        "table",
+        "image",
+        "code",
+        "codeBlock"
+      ],
+      textColors: [
+        { label: "Rot", value: "#b91c1c" },
+        { label: "Blau", value: "#1d4ed8" },
+        { label: "Gr\xFCn", value: "#166534" },
+        { label: "Petrol", value: "#0f6666" },
+        { label: "Violett", value: "#6b21a8" },
+        { label: "Orange", value: "#9a470c" },
+        { label: "Blaugrau", value: "#42566a" },
+        { label: "Schwarz", value: "#171717" }
+      ]
     }
   }
 ];

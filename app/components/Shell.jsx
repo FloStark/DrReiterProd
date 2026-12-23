@@ -157,7 +157,7 @@ function VacationPopup({ popup }) {
             ×
           </button>
         </div>
-        <div className="mt-6 space-y-3 whitespace-pre-wrap break-words leading-7 text-black/75 [&_p:empty]:min-h-7" data-tina-field={tinaField(popup, 'message')}>
+        <div className="vacation-message mt-6 space-y-3 whitespace-pre-wrap break-words leading-7 text-black/75 [&_p:empty]:min-h-7" data-tina-field={tinaField(popup, 'message')}>
           <TinaMarkdown content={popup.message} />
         </div>
       </section>
