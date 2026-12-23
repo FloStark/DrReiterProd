@@ -108,6 +108,17 @@ const legalFields = [
   { type: 'string', name: 'body', label: 'Textzeilen', list: true }
 ] as const;
 
+const marginArtField = {
+  type: 'object', name: 'marginArt', label: 'Randzeichnungen',
+  description: 'Dezente Motive für breite Bildschirme. Leere Bildfelder lassen den jeweiligen Rand frei.',
+  fields: [
+    { type: 'image', name: 'upperLeft', label: 'Links oben' },
+    { type: 'image', name: 'upperRight', label: 'Rechts oben' },
+    { type: 'image', name: 'lowerLeft', label: 'Links unten' },
+    { type: 'image', name: 'lowerRight', label: 'Rechts unten' }
+  ]
+} as const;
+
 const infoPageFields = [
   departmentField,
   { type: 'string', name: 'title', label: 'Seitentitel', required: true },
@@ -115,16 +126,7 @@ const infoPageFields = [
   { type: 'string', name: 'eyebrow', label: 'Dachzeile der Einleitung' },
   { type: 'string', name: 'heading', label: 'Überschrift der Einleitung', description: 'Ohne Überschrift beginnt die Seite direkt mit den Abschnitten.' },
   { type: 'string', name: 'intro', label: 'Einleitungstext', ui: { component: 'textarea' } },
-  {
-    type: 'object', name: 'marginArt', label: 'Randzeichnungen',
-    description: 'Dezente Motive für breite Bildschirme. Leere Bildfelder lassen den jeweiligen Rand frei.',
-    fields: [
-      { type: 'image', name: 'upperLeft', label: 'Links oben' },
-      { type: 'image', name: 'upperRight', label: 'Rechts oben' },
-      { type: 'image', name: 'lowerLeft', label: 'Links unten' },
-      { type: 'image', name: 'lowerRight', label: 'Rechts unten' }
-    ]
-  },
+  marginArtField,
   {
     type: 'object',
     name: 'sections',
@@ -281,6 +283,7 @@ export default defineConfig({
           { type: 'string', name: 'intro', label: 'Intro', ui: { component: 'textarea' } },
           { type: 'image', name: 'portrait', label: 'Portrait / Hero Bild' },
           photoPositionField,
+          marginArtField,
           { type: 'string', name: 'credentials', label: 'Kurzinfos', list: true },
           {
             type: 'object',

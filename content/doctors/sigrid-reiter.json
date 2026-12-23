@@ -8,6 +8,12 @@
   "intro": "Dr. Sigrid Reiter ist erste Ansprechpartnerin für akute Beschwerden, längerfristige hausärztliche Begleitung, Vorsorge und medizinische Orientierung im Alltag. Die Betreuung ist persönlich, nachvollziehbar und auf die jeweilige Lebenssituation abgestimmt.",
   "portrait": "/uploads/DSC03126-Bearbeitet-64.jpg",
   "photoPosition": "top",
+  "marginArt": {
+    "upperLeft": "/uploads/allgemeinmedizin/stethoskop.svg",
+    "upperRight": "/uploads/allgemeinmedizin/blutdruckmessgeraet.svg",
+    "lowerLeft": "/uploads/allgemeinmedizin/thermometer.svg",
+    "lowerRight": "/uploads/allgemeinmedizin/pflaster.svg"
+  },
   "credentials": [
     "Ärztin für Allgemeinmedizin",
     "Hausärztliche Versorgung",

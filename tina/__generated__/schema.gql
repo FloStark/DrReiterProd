@@ -349,6 +349,13 @@ type HomePageConnection implements Connection {
   edges: [HomePageConnectionEdges]
 }
 
+type DoctorPagesMarginArt {
+  upperLeft: String
+  upperRight: String
+  lowerLeft: String
+  lowerRight: String
+}
+
 type DoctorPagesSections {
   id: String!
   short: String!
@@ -374,11 +381,19 @@ type DoctorPages implements Node & Document {
   intro: String
   portrait: String
   photoPosition: String
+  marginArt: DoctorPagesMarginArt
   credentials: [String]
   sections: [DoctorPagesSections]
   id: ID!
   _sys: SystemInfo!
   _values: JSON!
+}
+
+input DoctorPagesMarginArtFilter {
+  upperLeft: ImageFilter
+  upperRight: ImageFilter
+  lowerLeft: ImageFilter
+  lowerRight: ImageFilter
 }
 
 input DoctorPagesSectionsFilter {
@@ -406,6 +421,7 @@ input DoctorPagesFilter {
   intro: StringFilter
   portrait: ImageFilter
   photoPosition: StringFilter
+  marginArt: DoctorPagesMarginArtFilter
   credentials: StringFilter
   sections: DoctorPagesSectionsFilter
 }
@@ -970,6 +986,13 @@ input HomePageMutation {
   directions: HomePageDirectionsMutation
 }
 
+input DoctorPagesMarginArtMutation {
+  upperLeft: String
+  upperRight: String
+  lowerLeft: String
+  lowerRight: String
+}
+
 input DoctorPagesSectionsMutation {
   id: String
   short: String
@@ -995,6 +1018,7 @@ input DoctorPagesMutation {
   intro: String
   portrait: String
   photoPosition: String
+  marginArt: DoctorPagesMarginArtMutation
   credentials: [String]
   sections: [DoctorPagesSectionsMutation]
 }

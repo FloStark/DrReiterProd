@@ -12,6 +12,17 @@ function usePageTina(props) {
   return useTina({ query: props.query, variables: props.variables, data: props.data }).data;
 }
 
+function MarginArt({ art }) {
+  if (!art) return null;
+  return (
+    <div className="page-margin-art" aria-hidden="true">
+      {['upperLeft', 'upperRight', 'lowerLeft', 'lowerRight'].map(position => art[position] && (
+        <img key={position} data-position={position} src={art[position]} alt="" loading="lazy" decoding="async" data-tina-field={tinaField(art, position)} />
+      ))}
+    </div>
+  );
+}
+
 export function HomeClient(props) {
   const data = usePageTina(props);
   const site = data.siteSettings;
@@ -61,9 +72,9 @@ export function HomeClient(props) {
               <h2 className="safe-text mt-4 text-4xl font-bold leading-none tracking-[-0.04em] md:text-6xl" data-tina-field={tinaField(focusAreas, 'title')}>{focusAreas.title}</h2>
               <p className="mt-5 text-lg leading-8 text-black/65" data-tina-field={tinaField(focusAreas, 'text')}>{focusAreas.text}</p>
             </div>
-            <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-10 flex flex-wrap justify-center gap-4">
               {focusAreas.cards?.map((card, index) => (
-                <article key={card.title} data-department={card.department} className="premium-card flex min-h-72 flex-col justify-between rounded-[2rem] border border-black/10 bg-department p-6 shadow-sm" data-tina-field={tinaField(focusAreas, 'cards', index)}>
+                <article key={`${card.title}-${index}`} data-department={card.department} className="premium-card flex min-h-72 w-full flex-col justify-between rounded-[2rem] border border-black/10 bg-department p-6 shadow-sm md:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-3rem)/4)]" data-tina-field={tinaField(focusAreas, 'cards', index)}>
                   <div>
                     <h3 className="safe-text text-2xl font-bold leading-tight" data-tina-field={tinaField(card, 'title')}>{card.title}</h3>
                     <p className="mt-4 leading-7 text-black/65" data-tina-field={tinaField(card, 'text')}>{card.text}</p>
@@ -95,7 +106,8 @@ export function DoctorClient(props) {
   const doctor = data.doctorPages;
 
   return (
-    <PageFrame site={site}>
+    <PageFrame site={site} mainClassName={doctor.marginArt ? 'doctor-profile relative mx-auto max-w-7xl' : undefined}>
+      <MarginArt art={doctor.marginArt} />
       <section data-department={doctor.department} className="doctor-heading mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-24">
         <div className="grid gap-8 rounded-[2.4rem] bg-department p-7 shadow-2xl shadow-black/5 md:grid-cols-[1fr_0.72fr] md:items-end md:rounded-[3.5rem] md:p-10 lg:p-12">
           <div>
@@ -275,13 +287,7 @@ export function InfoPageClient({ stepByStep = false, ...props }) {
   return (
     <PageFrame site={site}>
       <section data-department={page.department} className={`relative mx-auto px-5 py-16 md:px-8 md:py-24 ${stepByStep ? 'max-w-4xl' : 'max-w-7xl'}`}>
-        {page.marginArt && (
-          <div className="page-margin-art" aria-hidden="true">
-            {['upperLeft', 'upperRight', 'lowerLeft', 'lowerRight'].map(position => page.marginArt[position] && (
-              <img key={position} data-position={position} src={page.marginArt[position]} alt="" loading="lazy" decoding="async" data-tina-field={tinaField(page.marginArt, position)} />
-            ))}
-          </div>
-        )}
+        <MarginArt art={page.marginArt} />
         {page.heading ? (
           <header className="mb-12">
             {page.eyebrow && <p className="text-xs font-semibold uppercase tracking-[0.3em] text-black/50" data-tina-field={tinaField(page, 'eyebrow')}>{page.eyebrow}</p>}

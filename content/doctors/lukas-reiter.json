@@ -8,6 +8,12 @@
   "intro": "Dr. Lukas Reiter betreut Patientinnen und Patienten mit internistischen Fragestellungen, Herz-Kreislauf-Themen, Stoffwechselerkrankungen und komplexeren Befunden. Im Mittelpunkt stehen eine strukturierte Abklärung, verständliche Befundbesprechung und ein Therapieplan, der im Alltag umsetzbar bleibt.",
   "portrait": "/uploads/DSC03100-Bearbeitet-51.jpg",
   "photoPosition": "top",
+  "marginArt": {
+    "upperLeft": "/uploads/vorsorge/herz.svg",
+    "upperRight": "/uploads/vorsorge/lunge.svg",
+    "lowerLeft": "/uploads/vorsorge/nieren.svg",
+    "lowerRight": "/uploads/vorsorge/leber.svg"
+  },
   "credentials": [
     "Facharzt für Innere Medizin",
     "Internistische Diagnostik",

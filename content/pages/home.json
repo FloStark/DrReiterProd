@@ -67,12 +67,6 @@
         "text": "Vorsorgeuntersuchungen mit Labor, Risikoeinschätzung und persönlichen Empfehlungen für Alltag, Lebensstil und weitere Kontrollen.",
         "href": "/vorsorgeuntersuchung",
         "linkLabel": "Mehr zur Vorsorge"
-      },
-      {
-        "title": "Rezepte & Termine",
-        "text": "Dauermedikation kann bequem vorbestellt werden; Termine werden nach Anliegen und zuständigem ärztlichen Schwerpunkt koordiniert.",
-        "href": "/rezeptbestellung",
-        "linkLabel": "Rezept bestellen"
       }
     ]
   },

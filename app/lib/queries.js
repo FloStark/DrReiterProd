@@ -60,6 +60,7 @@ export const doctorFields = `
   intro
   portrait
   photoPosition
+  marginArt { upperLeft upperRight lowerLeft lowerRight }
   credentials
   sections {
     id

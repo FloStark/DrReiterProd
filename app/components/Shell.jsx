@@ -191,11 +191,11 @@ function VacationPopup({ popup }) {
   );
 }
 
-export function PageFrame({ site, children }) {
+export function PageFrame({ site, mainClassName, children }) {
   return (
     <>
       <Header site={site} />
-      <main>{children}</main>
+      <main className={mainClassName}>{children}</main>
       <Footer site={site} />
       <VacationPopup popup={site.vacationPopup} />
     </>

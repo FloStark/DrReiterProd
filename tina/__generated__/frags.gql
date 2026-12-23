@@ -92,6 +92,13 @@ fragment DoctorPagesParts on DoctorPages {
   intro
   portrait
   photoPosition
+  marginArt {
+    __typename
+    upperLeft
+    upperRight
+    lowerLeft
+    lowerRight
+  }
   credentials
   sections {
     __typename

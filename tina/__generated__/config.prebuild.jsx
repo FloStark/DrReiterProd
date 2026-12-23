@@ -101,6 +101,18 @@ var legalFields = [
   { type: "string", name: "heading", label: "\xDCberschrift", required: true },
   { type: "string", name: "body", label: "Textzeilen", list: true }
 ];
+var marginArtField = {
+  type: "object",
+  name: "marginArt",
+  label: "Randzeichnungen",
+  description: "Dezente Motive f\xFCr breite Bildschirme. Leere Bildfelder lassen den jeweiligen Rand frei.",
+  fields: [
+    { type: "image", name: "upperLeft", label: "Links oben" },
+    { type: "image", name: "upperRight", label: "Rechts oben" },
+    { type: "image", name: "lowerLeft", label: "Links unten" },
+    { type: "image", name: "lowerRight", label: "Rechts unten" }
+  ]
+};
 var infoPageFields = [
   departmentField,
   { type: "string", name: "title", label: "Seitentitel", required: true },
@@ -108,18 +120,7 @@ var infoPageFields = [
   { type: "string", name: "eyebrow", label: "Dachzeile der Einleitung" },
   { type: "string", name: "heading", label: "\xDCberschrift der Einleitung", description: "Ohne \xDCberschrift beginnt die Seite direkt mit den Abschnitten." },
   { type: "string", name: "intro", label: "Einleitungstext", ui: { component: "textarea" } },
-  {
-    type: "object",
-    name: "marginArt",
-    label: "Randzeichnungen",
-    description: "Dezente Motive f\xFCr breite Bildschirme. Leere Bildfelder lassen den jeweiligen Rand frei.",
-    fields: [
-      { type: "image", name: "upperLeft", label: "Links oben" },
-      { type: "image", name: "upperRight", label: "Rechts oben" },
-      { type: "image", name: "lowerLeft", label: "Links unten" },
-      { type: "image", name: "lowerRight", label: "Rechts unten" }
-    ]
-  },
+  marginArtField,
   {
     type: "object",
     name: "sections",
@@ -276,6 +277,7 @@ var config_default = defineConfig({
           { type: "string", name: "intro", label: "Intro", ui: { component: "textarea" } },
           { type: "image", name: "portrait", label: "Portrait / Hero Bild" },
           photoPositionField,
+          marginArtField,
           { type: "string", name: "credentials", label: "Kurzinfos", list: true },
           {
             type: "object",

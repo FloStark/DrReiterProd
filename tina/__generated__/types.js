@@ -102,6 +102,13 @@ export const DoctorPagesPartsFragmentDoc = gql`
   intro
   portrait
   photoPosition
+  marginArt {
+    __typename
+    upperLeft
+    upperRight
+    lowerLeft
+    lowerRight
+  }
   credentials
   sections {
     __typename

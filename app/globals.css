@@ -160,6 +160,10 @@ body {
 }
 
 @media screen and (min-width: 70rem) {
+  .doctor-profile {
+    width: 84%;
+  }
+
   .page-margin-art {
     /* The middle track matches the content; only the outer tracks carry drawings. */
     --gutter: clamp(0rem, calc((100vw - 100%) / 2 - 1rem), 24rem);
@@ -187,6 +191,9 @@ body {
   .page-margin-art [data-position='upperRight'] { grid-area: 2 / 3 / 5 / 4; }
   .page-margin-art [data-position='lowerLeft']  { grid-area: 7 / 1 / 10 / 2; }
   .page-margin-art [data-position='lowerRight'] { grid-area: 9 / 3 / 12 / 4; }
+
+  .doctor-profile [data-position='upperLeft']  { grid-row: 1 / 3; }
+  .doctor-profile [data-position='upperRight'] { grid-row: 1 / 4; }
 }
 
 @media (max-width: 420px) {
