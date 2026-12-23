@@ -1,8 +1,18 @@
 import Link from 'next/link';
+import { useState } from 'react';
 import { tinaField } from 'tinacms/dist/react';
 import { Pictogram, StepGuide } from './StepGuide';
 
+const legalPages = {
+  Impressum: 'https://otp.quentis.at/impressum',
+  Datenschutz: 'https://otp.quentis.at/datenschutz'
+};
+const frameClass = 'block h-[clamp(32rem,75svh,54rem)] w-full border-0 border-t border-neutral-200';
+
 export function BookingOptions({ page, portalUrl }) {
+  const [view, setView] = useState('Terminplaner');
+  const legalUrl = legalPages[view];
+
   return (
     <>
       <section id="terminplaner" aria-labelledby="booking-portal-title" className="space-y-5">
@@ -18,7 +28,19 @@ export function BookingOptions({ page, portalUrl }) {
               Terminplaner in neuem Tab öffnen <span aria-hidden="true">↗</span>
             </a>
           </div>
-          <iframe title="Online-Terminvereinbarung über Quentis" src={portalUrl} referrerPolicy="no-referrer" className="block h-[clamp(32rem,75svh,54rem)] w-full border-0 border-t border-neutral-200" />
+          <div role="group" aria-label="Ansicht im Quentis-Terminplaner" className="flex flex-wrap items-center gap-1 border-t border-neutral-200 px-4 py-2 text-sm sm:px-6">
+            <span className="mr-2 font-bold">Quentis</span>
+            {['Terminplaner', ...Object.keys(legalPages)].map(label => (
+              <button key={label} type="button" aria-pressed={view === label} onClick={() => setView(label)} className="min-h-11 px-3 hover:bg-neutral-100 aria-pressed:bg-reiter aria-pressed:font-bold">
+                {label}
+              </button>
+            ))}
+          </div>
+          {/* Keep the booking form mounted so reading a legal notice preserves the current step. */}
+          <div hidden={Boolean(legalUrl)}>
+            <iframe title="Online-Terminvereinbarung über Quentis" src={portalUrl} referrerPolicy="no-referrer" className={frameClass} />
+          </div>
+          {legalUrl && <iframe title={`${view} der Quentis GmbH`} src={legalUrl} referrerPolicy="no-referrer" className={frameClass} />}
         </div>
       </section>
       {page.guideSteps?.length > 0 && <StepGuide page={page} />}
