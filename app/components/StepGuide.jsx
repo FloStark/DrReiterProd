@@ -10,14 +10,18 @@ const pictograms = {
   conversation: 'M3 3h13v10H8l-5 4z M19 8h2v13l-5-4h-5v-1 M6 7h7 M6 10h4',
   card: 'M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z M6 9h4v5H6z M13 10h5 M13 14h3',
   reports: 'M4 6v15h12 M7 3h9l4 4v11H7z M15 3v5h5 M9 13h2l1-3 2 5 1-2h3',
-  medication: 'M6 10l5-5a5 5 0 0 1 7 7l-5 5a5 5 0 0 1-7-7z M9 7l7 7',
   referral: 'M13 3H5v18h13v-6 M8 8h4 M8 12h3 M14 10l7-7 M16 3h5v5'
 };
 
-export function Pictogram({ icon }) {
+export function Pictogram({ icon, halfFilled = false }) {
   return (
     <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-      <path d={pictograms[icon]} />
+      {icon === 'medication' ? (
+        <g transform="rotate(-45 12 12)">
+          <rect x="2" y="7" width="20" height="10" rx="5" />
+          {halfFilled ? <path d="M12 7H7a5 5 0 0 0 0 10h5Z" fill="currentColor" stroke="none" /> : <path d="M12 7v10" />}
+        </g>
+      ) : <path d={pictograms[icon]} />}
     </svg>
   );
 }

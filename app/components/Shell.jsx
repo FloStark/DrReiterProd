@@ -7,6 +7,8 @@ import { tinaField } from 'tinacms/dist/react';
 import { isSiteLinkVisible } from '../lib/site-links';
 import { Pictogram } from './StepGuide';
 
+const servicePaths = new Set(['/rezeptbestellung', '/terminvereinbarung']);
+
 export function Header({ site }) {
   const [open, setOpen] = useState(false);
   const [hiddenOnScroll, setHiddenOnScroll] = useState(false);
@@ -15,10 +17,22 @@ export function Header({ site }) {
   const pathname = usePathname().replace(/\/$/, '') || '/';
   const brandLabel = site.brandLabel || site.siteTitle;
   const [brandPrefix, ...brandName] = brandLabel.trim().split(/\s+/);
-  const navigation = site.navigation?.filter((item) => isSiteLinkVisible(site, item.href));
+  const navigation = (site.navigation || []).filter((item) => isSiteLinkVisible(site, item.href));
+  const serviceLinks = navigation.filter((item) => servicePaths.has(item.href.split(/[?#]/, 1)[0].replace(/\/+$/, '')));
 
   function closeMenu() {
     setOpen(false);
+  }
+
+  function renderLink(item, inPill = false) {
+    const style = inPill
+      ? 'justify-center px-4 font-bold first:rounded-l-full last:rounded-r-full hover:bg-black/10 focus-visible:z-10'
+      : 'header-nav-row px-3';
+    return (
+      <Link key={item.href} href={item.href} data-department={item.department} className={`flex min-h-11 items-center gap-2 py-2 text-neutral-800 decoration-2 underline-offset-[6px] aria-[current=page]:underline ${style}`} aria-current={pathname === item.href ? 'page' : undefined} onClick={closeMenu} data-tina-field={tinaField(item, 'label')}>
+        {item.icon && <Pictogram icon={item.icon} halfFilled={inPill} />}{item.label}
+      </Link>
+    );
   }
 
   useEffect(() => {
@@ -76,13 +90,17 @@ export function Header({ site }) {
         </button>
         <nav id="main-menu" className={`${open ? 'block' : 'hidden'} absolute inset-x-0 top-full max-h-[75dvh] overflow-y-auto border-y border-neutral-200 bg-white px-5 py-3 shadow-lg shadow-black/5 lg:static lg:block lg:max-h-none lg:border-0 lg:p-0 lg:shadow-none`} aria-label="Hauptnavigation">
           <ul className="grid divide-y divide-neutral-100 lg:flex lg:flex-wrap lg:items-center lg:gap-1 lg:divide-y-0">
-            {navigation?.map((item) => (
-              <li key={item.href} data-department={item.department}>
-                <Link href={item.href} className="header-nav-row flex min-h-11 items-center gap-2 px-3 py-2 text-neutral-800 decoration-2 underline-offset-[6px] aria-[current=page]:underline" aria-current={pathname === item.href ? 'page' : undefined} onClick={closeMenu} data-tina-field={tinaField(item, 'label')}>
-                  {item.icon && <Pictogram icon={item.icon} />}{item.label}
-                </Link>
-              </li>
-            ))}
+            {navigation.map((item) => {
+              if (!serviceLinks.includes(item)) return <li key={item.href}>{renderLink(item)}</li>;
+              if (item !== serviceLinks[0]) return null;
+              return (
+                <li key="online-services" className="py-2 lg:ml-2 lg:py-0">
+                  <div role="group" aria-label="Online-Services" className="inline-grid max-w-full auto-cols-fr grid-flow-col divide-x divide-black/40 rounded-full bg-reiter align-middle">
+                    {serviceLinks.map((link) => renderLink(link, true))}
+                  </div>
+                </li>
+              );
+            })}
           </ul>
         </nav>
       </div>
