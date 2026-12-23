@@ -5,25 +5,20 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { tinaField } from 'tinacms/dist/react';
 import { isSiteLinkVisible } from '../lib/site-links';
+import { Pictogram } from './StepGuide';
 
 export function Header({ site }) {
   const [open, setOpen] = useState(false);
-  const [submenu, setSubmenu] = useState(null);
   const [hiddenOnScroll, setHiddenOnScroll] = useState(false);
   const header = useRef(null);
   const menuButton = useRef(null);
   const pathname = usePathname().replace(/\/$/, '') || '/';
   const brandLabel = site.brandLabel || site.siteTitle;
   const [brandPrefix, ...brandName] = brandLabel.trim().split(/\s+/);
-  const navigation = site.navigation?.filter((item) => isSiteLinkVisible(site, item.href)).map((item) => ({
-    ...item,
-    children: item.children?.filter((child) => isSiteLinkVisible(site, child.href))
-  }));
-  const appointmentLink = navigation?.find((item) => item.href === '/terminvereinbarung' && !item.children?.length);
+  const navigation = site.navigation?.filter((item) => isSiteLinkVisible(site, item.href));
 
-  function closeMenus() {
+  function closeMenu() {
     setOpen(false);
-    setSubmenu(null);
   }
 
   useEffect(() => {
@@ -38,25 +33,20 @@ export function Header({ site }) {
       const bar = header.current;
       const shouldHide = scrollingDown && y > bar.offsetHeight && !open && !bar.querySelector(':focus-visible');
       setHiddenOnScroll(shouldHide);
-      if (shouldHide) setSubmenu(null);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, [open]);
 
   useEffect(() => {
-    if (!open && submenu === null) return;
+    if (!open) return;
     const closeOutside = (event) => {
-      if (!header.current?.contains(event.target)) closeMenus();
+      if (!header.current?.contains(event.target)) closeMenu();
     };
     const dismissOnEscape = (event) => {
       if (event.key !== 'Escape') return;
-      if (submenu !== null) {
-        setSubmenu(null);
-      } else {
-        setOpen(false);
-        menuButton.current?.focus();
-      }
+      closeMenu();
+      menuButton.current?.focus();
     };
     document.addEventListener('pointerdown', closeOutside);
     document.addEventListener('keydown', dismissOnEscape);
@@ -64,14 +54,14 @@ export function Header({ site }) {
       document.removeEventListener('pointerdown', closeOutside);
       document.removeEventListener('keydown', dismissOnEscape);
     };
-  }, [open, submenu]);
+  }, [open]);
 
   return (
     <header ref={header} className={`site-header sticky top-0 z-40 border-b border-neutral-200 bg-white motion-safe:transition-transform motion-safe:duration-200 ${hiddenOnScroll ? '-translate-y-full' : ''}`} onFocusCapture={() => setHiddenOnScroll(false)} onBlur={(event) => {
-      if (!event.currentTarget.contains(event.relatedTarget)) closeMenus();
+      if (!event.currentTarget.contains(event.relatedTarget)) closeMenu();
     }}>
       <div className="mx-auto flex min-h-[4.25rem] max-w-screen-2xl items-center gap-3 px-5 py-3 md:min-h-20 md:px-8 xl:gap-5">
-        <Link href="/" onClick={closeMenus} className="logo-title mr-auto min-w-0 text-sm font-normal uppercase tracking-[0.08em] sm:text-base" data-tina-field={tinaField(site, 'brandLabel')}>
+        <Link href="/" onClick={closeMenu} className="logo-title mr-auto min-w-0 text-sm font-normal uppercase tracking-[0.08em] sm:text-base" data-tina-field={tinaField(site, 'brandLabel')}>
           {site.logo ? (
             <img className="max-h-9 w-auto" src={site.logo} alt={brandLabel} data-tina-field={tinaField(site, 'logo')} />
           ) : (
@@ -80,48 +70,21 @@ export function Header({ site }) {
             </span>
           )}
         </Link>
-        <button ref={menuButton} className="order-last inline-flex min-h-11 shrink-0 items-center gap-2 rounded-md px-2 text-sm font-bold hover:bg-neutral-100 xl:hidden" type="button" aria-expanded={open} aria-controls="main-menu" onClick={() => { setOpen(!open); setSubmenu(null); }}>
+        <button ref={menuButton} className="order-last inline-flex min-h-11 shrink-0 items-center gap-2 px-2 text-sm font-bold hover:bg-neutral-100 lg:hidden" type="button" aria-expanded={open} aria-controls="main-menu" onClick={() => setOpen(!open)}>
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5"><path d={open ? 'M4 4l12 12M16 4L4 16' : 'M2 6h16M2 13h16'} /></svg>
           {open ? 'Schließen' : 'Menü'}
         </button>
-        <nav id="main-menu" className={`${open ? 'block' : 'hidden'} absolute inset-x-0 top-full max-h-[75dvh] overflow-y-auto border-y border-neutral-200 bg-white px-5 py-3 shadow-lg shadow-black/5 xl:static xl:block xl:max-h-none xl:overflow-visible xl:border-0 xl:p-0 xl:shadow-none`} aria-label="Hauptnavigation">
-          <ul className="grid divide-y divide-neutral-100 xl:flex xl:flex-wrap xl:items-center xl:gap-1 xl:divide-y-0">
-            {navigation?.map((item, index) => (
-              <li key={item.href} className={`relative ${item === appointmentLink ? 'sm:hidden' : ''}`} data-department={item.department} onPointerEnter={(event) => {
-                if (event.pointerType === 'mouse' && item.children?.length && window.matchMedia('(min-width: 1280px)').matches) setSubmenu(item.href);
-              }} onPointerLeave={(event) => {
-                if (event.pointerType === 'mouse' && submenu === item.href && !event.currentTarget.contains(document.activeElement)) setSubmenu(null);
-              }} onBlur={(event) => {
-                if (submenu === item.href && !event.currentTarget.contains(event.relatedTarget)) setSubmenu(null);
-              }} onKeyDown={(event) => {
-                if (event.key === 'Escape' && submenu === item.href) {
-                  event.stopPropagation();
-                  setSubmenu(null);
-                  event.currentTarget.querySelector('button')?.focus();
-                }
-              }}>
-                <div className="header-nav-row flex items-center rounded-md">
-                  <Link href={item.href} className="flex-1 px-2.5 py-3 text-neutral-800 decoration-2 underline-offset-[6px] aria-[current=page]:underline xl:py-2.5 xl:text-[0.95rem]" aria-current={pathname === item.href ? 'page' : undefined} onClick={closeMenus} data-tina-field={tinaField(item, 'label')}>{item.label}</Link>
-                  {item.children?.length > 0 && (
-                    <button type="button" className="grid min-w-11 self-stretch place-items-center rounded-md xl:min-w-7" aria-label={`${item.label}: Unterpunkte`} aria-expanded={submenu === item.href} aria-controls={`subnav-${index}`} onClick={() => setSubmenu(submenu === item.href ? null : item.href)}>
-                      <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" className={`transition-transform ${submenu === item.href ? 'rotate-180' : ''}`}><path d="m2 4 4 4 4-4" /></svg>
-                    </button>
-                  )}
-                </div>
-                {item.children?.length > 0 && (
-                  <ul hidden={submenu !== item.href} id={`subnav-${index}`} className="mb-3 ml-3 border-l border-neutral-200 bg-white pl-2 xl:absolute xl:top-full xl:z-10 xl:m-0 xl:w-max xl:min-w-52 xl:max-w-xs xl:rounded-lg xl:border xl:p-1.5 xl:shadow-lg xl:shadow-black/10">
-                    {item.children.map((child) => (
-                      <li key={child.href}><Link className="header-sub-link block rounded px-3 py-2.5 text-[0.95rem] text-neutral-800" href={child.href} onClick={closeMenus} data-tina-field={tinaField(child, 'label')}>{child.label}</Link></li>
-                    ))}
-                  </ul>
-                )}
+        <nav id="main-menu" className={`${open ? 'block' : 'hidden'} absolute inset-x-0 top-full max-h-[75dvh] overflow-y-auto border-y border-neutral-200 bg-white px-5 py-3 shadow-lg shadow-black/5 lg:static lg:block lg:max-h-none lg:border-0 lg:p-0 lg:shadow-none`} aria-label="Hauptnavigation">
+          <ul className="grid divide-y divide-neutral-100 lg:flex lg:flex-wrap lg:items-center lg:gap-1 lg:divide-y-0">
+            {navigation?.map((item) => (
+              <li key={item.href} data-department={item.department}>
+                <Link href={item.href} className="header-nav-row flex min-h-11 items-center gap-2 px-3 py-2 text-neutral-800 decoration-2 underline-offset-[6px] aria-[current=page]:underline" aria-current={pathname === item.href ? 'page' : undefined} onClick={closeMenu} data-tina-field={tinaField(item, 'label')}>
+                  {item.icon && <Pictogram icon={item.icon} />}{item.label}
+                </Link>
               </li>
             ))}
           </ul>
         </nav>
-        <Link href="/terminvereinbarung" onClick={closeMenus} aria-current={pathname === '/terminvereinbarung' ? 'page' : undefined} data-tina-field={appointmentLink && tinaField(appointmentLink, 'label')} className="hidden shrink-0 items-center gap-3 rounded-md bg-neutral-900 px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-neutral-700 sm:inline-flex">
-          {appointmentLink?.label || 'Termin buchen'} <span aria-hidden="true">→</span>
-        </Link>
       </div>
     </header>
   );
@@ -165,7 +128,7 @@ function VacationPopup({ popup }) {
 
   return (
     <div className="fixed inset-0 z-[70] grid place-items-center bg-black/35 px-5 backdrop-blur-sm" role="presentation">
-      <section className="w-full max-w-xl rounded-[2rem] border border-black/10 bg-white p-6 shadow-2xl shadow-black/20 md:p-8" role="dialog" aria-modal="true" aria-labelledby="vacation-popup-title">
+      <section className="w-full max-w-xl border border-black/10 bg-white p-6 shadow-2xl shadow-black/20 md:p-8" role="dialog" aria-modal="true" aria-labelledby="vacation-popup-title">
         <div className="flex items-start justify-between gap-5">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.28em] text-black/45">Hinweis</p>

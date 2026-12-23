@@ -16,14 +16,15 @@ var departmentField = {
     { label: "Innere Medizin \u2013 Beige", value: "internal" }
   ]
 };
-var navigationLinkFields = [
-  { type: "string", name: "label", label: "Label", required: true },
-  { type: "string", name: "href", label: "Link", required: true }
-];
 var navigationFields = [
-  ...navigationLinkFields,
+  { type: "string", name: "label", label: "Label", required: true },
+  { type: "string", name: "href", label: "Link", required: true },
   departmentField,
-  { type: "object", name: "children", label: "Unterpunkte", list: true, fields: navigationLinkFields }
+  { type: "string", name: "icon", label: "Piktogramm", options: [
+    { value: "", label: "Kein Piktogramm" },
+    { value: "medication", label: "Tablette" },
+    { value: "calendar", label: "Kalender" }
+  ] }
 ];
 var seoFields = [
   { type: "string", name: "seoTitle", label: "SEO Titel" },
@@ -56,12 +57,6 @@ var imagePositionOptions = [
   { label: "Links", value: "left" },
   { label: "Rechts", value: "right" }
 ];
-var imagePositionField = {
-  type: "string",
-  name: "imagePosition",
-  label: "Bildposition / Zuschnitt",
-  options: imagePositionOptions
-};
 var photoPositionField = {
   type: "string",
   name: "photoPosition",
@@ -113,46 +108,6 @@ var marginArtField = {
     { type: "image", name: "lowerRight", label: "Rechts unten" }
   ]
 };
-var infoPageFields = [
-  departmentField,
-  { type: "string", name: "title", label: "Seitentitel", required: true },
-  ...seoFields,
-  { type: "string", name: "eyebrow", label: "Dachzeile der Einleitung" },
-  { type: "string", name: "heading", label: "\xDCberschrift der Einleitung", description: "Ohne \xDCberschrift beginnt die Seite direkt mit den Abschnitten." },
-  { type: "string", name: "intro", label: "Einleitungstext", ui: { component: "textarea" } },
-  marginArtField,
-  {
-    type: "object",
-    name: "sections",
-    label: "Abschnitte",
-    list: true,
-    ui: { itemProps: (item) => ({ label: item.title }) },
-    fields: [
-      departmentField,
-      { type: "string", name: "title", label: "Titel", required: true },
-      { type: "string", name: "text", label: "Text", ui: { component: "textarea" } },
-      { type: "image", name: "image", label: "Foto" },
-      { type: "string", name: "imageAlt", label: "Alternativtext des Fotos" },
-      imagePositionField,
-      {
-        type: "string",
-        name: "icon",
-        label: "Piktogramm",
-        options: [
-          { value: "", label: "Kein Piktogramm" },
-          { value: "calendar", label: "Kalender" },
-          { value: "confirm", label: "Checkliste" },
-          { value: "conversation", label: "Gespr\xE4ch" },
-          { value: "review", label: "Stethoskop" },
-          { value: "reports", label: "Befunde" }
-        ]
-      },
-      { type: "string", name: "items", label: "Punkte", list: true },
-      { type: "string", name: "href", label: "Link" },
-      { type: "string", name: "linkLabel", label: "Link-Text" }
-    ]
-  }
-];
 var faqPageFields = [
   { type: "string", name: "title", label: "Meta-Titel", required: true },
   ...seoFields,
@@ -264,7 +219,7 @@ var config_default = defineConfig({
       },
       {
         name: "doctorPages",
-        label: "Seiten: Leistungen \xC4rzte",
+        label: "Arztprofile und Leistungen",
         path: "content/doctors",
         format: "json",
         ui: { router: ({ document }) => `/${document._sys.filename}` },
@@ -275,25 +230,31 @@ var config_default = defineConfig({
           ...seoFields,
           { type: "string", name: "subtitle", label: "Untertitel", required: true },
           { type: "string", name: "intro", label: "Intro", ui: { component: "textarea" } },
-          { type: "image", name: "portrait", label: "Portrait / Hero Bild" },
-          photoPositionField,
+          { type: "image", name: "portrait", label: "Illustration im Profilkopf" },
           marginArtField,
-          { type: "string", name: "credentials", label: "Kurzinfos", list: true },
           {
             type: "object",
             name: "sections",
-            label: "Abschnitte",
+            label: "Leistungsbereiche",
             list: true,
+            ui: { itemProps: (item) => ({ label: item.title }) },
             fields: [
               { type: "string", name: "id", label: "HTML-ID", required: true },
-              { type: "string", name: "short", label: "Side-Nav Kurzlabel", required: true },
+              { type: "string", name: "short", label: "Dachzeile", required: true },
               { type: "string", name: "title", label: "Abschnittstitel", required: true },
               { type: "string", name: "theme", label: "Abschnittshintergrund", options: [{ label: "Hell", value: "light" }, { label: "Fachbereichsfarbe", value: "accent" }] },
               { type: "string", name: "text", label: "Beschreibung", ui: { component: "textarea" } },
               { type: "string", name: "details", label: "Detailtext", ui: { component: "textarea" } },
-              { type: "image", name: "image", label: "Abschnittsbild" },
-              imagePositionField,
+              { type: "image", name: "image", label: "Illustration der Leistung" },
               { type: "string", name: "services", label: "Leistungen", list: true },
+              { type: "string", name: "guideHeading", label: "\xDCberschrift zum Ablauf" },
+              illustratedList("guideSteps", "Ablauf in Schritten", [
+                { value: "calendar", label: "Kalender" },
+                { value: "confirm", label: "Checkliste" },
+                { value: "conversation", label: "Gespr\xE4ch" },
+                { value: "review", label: "Stethoskop" },
+                { value: "reports", label: "Befunde" }
+              ]),
               { type: "string", name: "linkHref", label: "Link" },
               { type: "string", name: "linkLabel", label: "Link-Text" },
               { type: "boolean", name: "actions", label: "Termin/Rezept Buttons anzeigen" }
@@ -335,15 +296,6 @@ var config_default = defineConfig({
             { value: "referral", label: "\xDCberweisung" }
           ])
         ]
-      },
-      {
-        name: "infoPages",
-        label: "Seiten: Leistungen & Themen",
-        path: "content/pages",
-        format: "json",
-        match: { include: "{leistungen,vorsorgeuntersuchung,gutachten}" },
-        ui: { router: ({ document }) => `/${document._sys.filename}` },
-        fields: infoPageFields
       },
       {
         name: "faqPage",

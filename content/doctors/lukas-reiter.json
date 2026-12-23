@@ -5,97 +5,47 @@
   "seoTitle": "Dr. Lukas Reiter | Facharzt für Innere Medizin in Graz",
   "seoDescription": "Leistungen von Dr. Lukas Reiter in Graz: Innere Medizin, Diagnostik, Befundbesprechung, Therapieplanung und medizinische Gutachten.",
   "subtitle": "Facharzt für Innere Medizin",
-  "intro": "Dr. Lukas Reiter betreut Patientinnen und Patienten mit internistischen Fragestellungen, Herz-Kreislauf-Themen, Stoffwechselerkrankungen und komplexeren Befunden. Im Mittelpunkt stehen eine strukturierte Abklärung, verständliche Befundbesprechung und ein Therapieplan, der im Alltag umsetzbar bleibt.",
-  "portrait": "/uploads/DSC03100-Bearbeitet-51.jpg",
-  "photoPosition": "top",
+  "intro": "Dr. Lukas Reiter untersucht Beschwerden der inneren Organe und begleitet Sie bei Herz-Kreislauf- und Stoffwechselerkrankungen. Für medizinische Gutachten vereinbaren Sie bitte einen eigenen Termin.",
+  "portrait": "/uploads/vorsorge/herz.svg",
   "marginArt": {
     "upperLeft": "/uploads/vorsorge/herz.svg",
     "upperRight": "/uploads/vorsorge/lunge.svg",
     "lowerLeft": "/uploads/vorsorge/nieren.svg",
     "lowerRight": "/uploads/vorsorge/leber.svg"
   },
-  "credentials": [
-    "Facharzt für Innere Medizin",
-    "Internistische Diagnostik",
-    "Befund- und Therapieplanung",
-    "Gutachten nach Vereinbarung"
-  ],
   "sections": [
     {
       "id": "innere-medizin",
-      "short": "IM",
+      "short": "Untersuchung und Behandlung",
       "title": "Innere Medizin",
       "theme": "light",
-      "text": "Internistische Medizin bedeutet, Beschwerden nicht isoliert zu betrachten, sondern Zusammenhänge zwischen Herz-Kreislauf-System, Stoffwechsel, Laborwerten, Vorerkrankungen und Medikamenten mitzudenken.",
-      "details": "In der Ordination werden Symptome, Vorbefunde und Risikofaktoren geordnet erhoben. Danach folgen zielgerichtete Untersuchungen und eine Besprechung, welche nächsten Schritte medizinisch sinnvoll sind. Das schafft Orientierung, besonders wenn mehrere Befunde oder Beschwerden gleichzeitig vorliegen.",
-      "image": "/uploads/DSC03052-Bearbeitet-33.jpg",
-      "imagePosition": "center",
+      "text": "Ob auffälliger Blutdruck, Herzstolpern oder erhöhte Laborwerte: Dr. Reiter bespricht mit Ihnen, welche Untersuchung Ihre Beschwerden klären kann und was die Ergebnisse für Ihre Behandlung bedeuten.",
+      "image": "/uploads/vorsorge/ekg.svg",
       "services": [
-        "Abklärung von Herz-Kreislauf-Beschwerden",
-        "Einordnung von Laborwerten und Vorbefunden",
-        "EKG und Blutdruckkontrolle",
-        "Therapieplanung, Verlaufskontrollen und Medikationscheck"
-      ],
-      "linkHref": "/leistungen",
-      "linkLabel": "Alle Leistungen ansehen",
-      "actions": true
-    },
-    {
-      "id": "herz-kreislauf",
-      "short": "Herz",
-      "title": "Herz-Kreislauf und Risikoprofil",
-      "theme": "accent",
-      "text": "Blutdruck, EKG, Belastbarkeit, Cholesterinwerte und persönliche Risikofaktoren werden gemeinsam betrachtet, damit mögliche Risiken früh erkannt und kontrolliert werden können.",
-      "details": "Besonders bei Bluthochdruck, Herzrasen, Schwindel, auffälligen Befunden oder familiärer Vorbelastung ist eine klare internistische Einordnung hilfreich. Ziel ist eine realistische Einschätzung und eine Therapie, die regelmäßig überprüft werden kann.",
-      "image": "/uploads/DSC03031-25.jpg",
-      "imagePosition": "center",
-      "services": [
-        "Ruhe-EKG und Blutdruckmessung",
-        "Risikoeinschätzung bei Herz-Kreislauf-Erkrankungen",
-        "Kontrolle bestehender Therapien",
-        "Koordination weiterführender Diagnostik"
-      ],
-      "linkHref": "/terminvereinbarung",
-      "linkLabel": "Termin zur Abklärung vereinbaren",
-      "actions": false
-    },
-    {
-      "id": "befundbesprechung",
-      "short": "Befund",
-      "title": "Befundbesprechung und Therapieplanung",
-      "theme": "light",
-      "text": "Laborbefunde, Krankenhausberichte oder Facharztbefunde sind oft umfangreich. Eine ruhige Besprechung hilft, die Bedeutung der Ergebnisse und die nächsten Schritte zu verstehen.",
-      "details": "Gemeinsam wird geklärt, welche Werte kontrolliert werden sollten, welche Maßnahmen Priorität haben und ob eine Anpassung der Medikation oder weitere Abklärung notwendig ist. Bitte bringen Sie relevante Vorbefunde und eine aktuelle Medikamentenliste mit.",
-      "image": "/uploads/DSC03059-Bearbeitet-36.jpg",
-      "imagePosition": "center",
-      "services": [
-        "Besprechung externer Befunde",
-        "Medikationscheck und Therapieziele",
-        "Planung von Kontrollen",
-        "Verständliche Zusammenfassung der nächsten Schritte"
+        "Herz-Kreislauf-Abklärung mit Ruhe-EKG und Blutdruckmessung",
+        "Beurteilung von Stoffwechsel- und Laborwerten",
+        "Besprechung von Vorbefunden und Arztbriefen",
+        "Medikamente überprüfen, Behandlung und Kontrollen planen"
       ],
       "linkHref": "/kontakt",
-      "linkLabel": "Kontakt aufnehmen",
-      "actions": false
+      "linkLabel": "Internistischen Termin anfragen"
     },
     {
       "id": "gutachten",
-      "short": "Gutachten",
+      "short": "Ärztliche Stellungnahme",
       "title": "Gutachten",
       "theme": "accent",
-      "text": "Medizinische Gutachten und Stellungnahmen erfolgen nach individueller Terminvereinbarung und mit strukturierter Vorbereitung der notwendigen Unterlagen.",
-      "details": "Für gutachterliche Fragestellungen ist eine präzise Dokumentation besonders wichtig. Je nach Anliegen werden Anamnese, Untersuchung, vorhandene Befunde und formale Anforderungen gemeinsam geklärt, bevor eine Einschätzung erstellt wird.",
-      "image": "/uploads/DSC03048-31.jpg",
-      "imagePosition": "center",
+      "text": "Sie benötigen ein medizinisches Gutachten oder eine ärztliche Stellungnahme? Bitte nennen Sie bei der Terminvereinbarung die Fragestellung und für wen das Gutachten bestimmt ist. So können wir vorab klären, welche Unterlagen erforderlich sind.",
+      "details": "Bringen Sie das Schreiben der anfordernden Stelle und passende Vorbefunde mit, etwa Arztbriefe, Laborwerte oder Bildgebung.",
+      "image": "/uploads/vorsorge/befund.svg",
       "services": [
         "Strukturierte Befunderhebung",
         "Medizinische Einschätzung",
         "Dokumentation für formale Anforderungen",
         "Termin und Unterlagen nach Rücksprache"
       ],
-      "linkHref": "/gutachten",
-      "linkLabel": "Mehr zu Gutachten",
-      "actions": false
+      "linkHref": "/kontakt",
+      "linkLabel": "Gutachtentermin anfragen"
     }
   ]
 }

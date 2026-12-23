@@ -5,59 +5,47 @@
   "seoTitle": "Dr. Sigrid Reiter | Allgemeinmedizin & Vorsorge in Graz",
   "seoDescription": "Leistungen von Dr. Sigrid Reiter in Graz: Allgemeinmedizin, Familienmedizin, Vorsorgeuntersuchung, Akutordination und Impfberatung.",
   "subtitle": "Ärztin für Allgemeinmedizin",
-  "intro": "Dr. Sigrid Reiter ist erste Ansprechpartnerin für akute Beschwerden, längerfristige hausärztliche Begleitung, Vorsorge und medizinische Orientierung im Alltag. Die Betreuung ist persönlich, nachvollziehbar und auf die jeweilige Lebenssituation abgestimmt.",
-  "portrait": "/uploads/DSC03126-Bearbeitet-64.jpg",
-  "photoPosition": "top",
+  "intro": "Bei akuten Beschwerden und chronischen Erkrankungen ist Dr. Sigrid Reiter Ihre hausärztliche Ansprechpartnerin in Graz. Hier finden Sie die Leistungen der Allgemeinmedizin und den Ablauf Ihrer Vorsorgeuntersuchung.",
+  "portrait": "/uploads/allgemeinmedizin/stethoskop.svg",
   "marginArt": {
     "upperLeft": "/uploads/allgemeinmedizin/stethoskop.svg",
     "upperRight": "/uploads/allgemeinmedizin/blutdruckmessgeraet.svg",
     "lowerLeft": "/uploads/allgemeinmedizin/thermometer.svg",
     "lowerRight": "/uploads/allgemeinmedizin/pflaster.svg"
   },
-  "credentials": [
-    "Ärztin für Allgemeinmedizin",
-    "Hausärztliche Versorgung",
-    "Vorsorgeuntersuchung",
-    "Familienmedizinische Betreuung"
-  ],
   "sections": [
     {
       "id": "allgemeinmedizin",
-      "short": "AM",
+      "short": "Hausärztliche Betreuung",
       "title": "Allgemeinmedizin",
       "theme": "light",
-      "text": "Die Allgemeinmedizin ist oft der erste medizinische Kontaktpunkt: bei akuten Beschwerden, Fragen zu Medikamenten, chronischen Erkrankungen oder wenn unklar ist, welcher nächste Schritt sinnvoll ist.",
-      "details": "In der Ordination werden Beschwerden eingeordnet, notwendige Untersuchungen geplant und weitere Behandlungen koordiniert. Ziel ist eine verlässliche hausärztliche Begleitung mit klarer Kommunikation und kurzen Wegen innerhalb der Ordination.",
-      "image": "/uploads/DSC03165-Bearbeitet-83.jpg",
-      "imagePosition": "center",
+      "text": "Dr. Reiter untersucht akute Beschwerden, bespricht Ihre Medikamente und begleitet Sie bei chronischen Erkrankungen. Wenn eine fachärztliche Abklärung nötig ist, plant sie mit Ihnen die nächsten Schritte.",
+      "image": "/uploads/allgemeinmedizin/blutdruckmessgeraet.svg",
       "services": [
         "Akutordination",
         "Kontrolltermine",
         "Medikationscheck und Überweisungen",
-        "Hausärztliche Begleitung für jedes Alter"
+        "Familienmedizin und Impfberatung"
       ],
-      "linkHref": "/terminvereinbarung",
-      "linkLabel": "Termin vereinbaren",
       "actions": true
     },
     {
       "id": "vorsorgeuntersuchungen",
-      "short": "Vorsorge",
+      "short": "Gesundheitscheck ab 18",
       "title": "Vorsorgeuntersuchung",
-      "theme": "light",
-      "text": "Vorsorgeuntersuchungen helfen, gesundheitliche Risiken frühzeitig zu erkennen und Veränderungen rechtzeitig zu begleiten.",
-      "details": "Die Untersuchung umfasst Anamnese, körperlichen Status, Laborplanung und eine Besprechung der Ergebnisse. Daraus entstehen individuelle Empfehlungen zu Kontrollen, Impfungen, Ernährung, Bewegung oder weiterführender Abklärung.",
-      "image": "/uploads/DSC03076-40.jpg",
-      "imagePosition": "center",
-      "services": [
-        "Anamnese und Status",
-        "Laborplanung",
-        "Befundbesprechung",
-        "Individuelle Empfehlungen"
+      "theme": "accent",
+      "text": "Ab 18 Jahren können Menschen mit Wohnsitz in Österreich einmal jährlich eine kostenlose Vorsorgeuntersuchung in Anspruch nehmen. Auch wenn Sie sich gesund fühlen, lassen sich so etwa erhöhter Blutdruck oder ein erhöhtes Diabetesrisiko erkennen.",
+      "image": "/uploads/vorsorge/ekg.svg",
+      "guideHeading": "So läuft Ihre Vorsorgeuntersuchung ab",
+      "guideSteps": [
+        { "icon": "calendar", "title": "Termin vereinbaren", "text": "Geben Sie bei der Buchung bitte an, dass Sie zur Vorsorge kommen. Die Ordination stimmt mit Ihnen die Termine für Untersuchung und Befundbesprechung ab." },
+        { "icon": "confirm", "title": "Unterlagen vorbereiten", "text": "Bringen Sie Ihre e-card, vorhandene Arztbriefe und eine aktuelle Medikamentenliste mit. Fragen Sie bei der Anmeldung, ob Sie für die Blutabnahme nüchtern kommen oder eine Harnprobe mitbringen sollen." },
+        { "icon": "conversation", "title": "Ihre Krankengeschichte besprechen", "text": "Welche Erkrankungen sind bei Ihnen oder in Ihrer Familie bekannt? Welche Fragen haben Sie? Diese Angaben helfen Dr. Reiter, die Untersuchungen auf Sie abzustimmen." },
+        { "icon": "review", "title": "Erster Termin: Messungen und Labor", "text": "Zum Gesundheitscheck gehören Blutdruck, Puls, Körpergröße, Gewicht und Bauchumfang. Im Labor werden unter anderem Blutzucker und Blutfette bestimmt. Ob weitere Untersuchungen wie ein Stuhltest zur Darmkrebsvorsorge sinnvoll sind, hängt von Ihrem Alter und Ihren Risikofaktoren ab." },
+        { "icon": "reports", "title": "Zweiter Termin: Untersuchung und Abschlussgespräch", "text": "Dr. Reiter untersucht Sie körperlich und erklärt Ihre Befunde. Gemeinsam besprechen Sie, was Sie im Alltag für Ihre Gesundheit tun können und ob weitere Kontrollen oder eine Überweisung sinnvoll sind." }
       ],
-      "linkHref": "/vorsorgeuntersuchung",
-      "linkLabel": "Mehr zur Vorsorgeuntersuchung",
-      "actions": false
+      "linkHref": "/terminvereinbarung",
+      "linkLabel": "Termin zur Vorsorge vereinbaren"
     }
   ]
 }

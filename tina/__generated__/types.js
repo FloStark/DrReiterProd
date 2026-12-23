@@ -37,11 +37,7 @@ export const SiteSettingsPartsFragmentDoc = gql`
     label
     href
     department
-    children {
-      __typename
-      label
-      href
-    }
+    icon
   }
 }
     `;
@@ -101,7 +97,6 @@ export const DoctorPagesPartsFragmentDoc = gql`
   subtitle
   intro
   portrait
-  photoPosition
   marginArt {
     __typename
     upperLeft
@@ -109,7 +104,6 @@ export const DoctorPagesPartsFragmentDoc = gql`
     lowerLeft
     lowerRight
   }
-  credentials
   sections {
     __typename
     id
@@ -119,8 +113,14 @@ export const DoctorPagesPartsFragmentDoc = gql`
     text
     details
     image
-    imagePosition
     services
+    guideHeading
+    guideSteps {
+      __typename
+      title
+      text
+      icon
+    }
     linkHref
     linkLabel
     actions
@@ -150,38 +150,6 @@ export const BookingPagePartsFragmentDoc = gql`
     title
     text
     icon
-  }
-}
-    `;
-export const InfoPagesPartsFragmentDoc = gql`
-    fragment InfoPagesParts on InfoPages {
-  __typename
-  department
-  title
-  seoTitle
-  seoDescription
-  eyebrow
-  heading
-  intro
-  marginArt {
-    __typename
-    upperLeft
-    upperRight
-    lowerLeft
-    lowerRight
-  }
-  sections {
-    __typename
-    department
-    title
-    text
-    image
-    imageAlt
-    imagePosition
-    icon
-    items
-    href
-    linkLabel
   }
 }
     `;
@@ -517,63 +485,6 @@ export const BookingPageConnectionDocument = gql`
   }
 }
     ${BookingPagePartsFragmentDoc}`;
-export const InfoPagesDocument = gql`
-    query infoPages($relativePath: String!) {
-  infoPages(relativePath: $relativePath) {
-    ... on Document {
-      _sys {
-        filename
-        basename
-        hasReferences
-        breadcrumbs
-        path
-        relativePath
-        extension
-      }
-      id
-    }
-    ...InfoPagesParts
-  }
-}
-    ${InfoPagesPartsFragmentDoc}`;
-export const InfoPagesConnectionDocument = gql`
-    query infoPagesConnection($before: String, $after: String, $first: Float, $last: Float, $sort: String, $filter: InfoPagesFilter) {
-  infoPagesConnection(
-    before: $before
-    after: $after
-    first: $first
-    last: $last
-    sort: $sort
-    filter: $filter
-  ) {
-    pageInfo {
-      hasPreviousPage
-      hasNextPage
-      startCursor
-      endCursor
-    }
-    totalCount
-    edges {
-      cursor
-      node {
-        ... on Document {
-          _sys {
-            filename
-            basename
-            hasReferences
-            breadcrumbs
-            path
-            relativePath
-            extension
-          }
-          id
-        }
-        ...InfoPagesParts
-      }
-    }
-  }
-}
-    ${InfoPagesPartsFragmentDoc}`;
 export const FaqPageDocument = gql`
     query faqPage($relativePath: String!) {
   faqPage(relativePath: $relativePath) {
@@ -827,12 +738,6 @@ export function getSdk(requester) {
     },
     bookingPageConnection(variables, options) {
       return requester(BookingPageConnectionDocument, variables, options);
-    },
-    infoPages(variables, options) {
-      return requester(InfoPagesDocument, variables, options);
-    },
-    infoPagesConnection(variables, options) {
-      return requester(InfoPagesConnectionDocument, variables, options);
     },
     faqPage(variables, options) {
       return requester(FaqPageDocument, variables, options);

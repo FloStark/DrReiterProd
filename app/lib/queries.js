@@ -14,7 +14,7 @@ export const siteFields = `
     title
     lines { segments { text bold red } }
   }
-  navigation { label href department children { label href } }
+  navigation { label href department icon }
 `;
 
 export const homeFields = `
@@ -59,9 +59,7 @@ export const doctorFields = `
   subtitle
   intro
   portrait
-  photoPosition
   marginArt { upperLeft upperRight lowerLeft lowerRight }
-  credentials
   sections {
     id
     short
@@ -70,8 +68,9 @@ export const doctorFields = `
     text
     details
     image
-    imagePosition
     services
+    guideHeading
+    guideSteps { icon title text }
     linkHref
     linkLabel
     actions
@@ -126,18 +125,6 @@ export const contactFields = `
   mapQuery
 `;
 
-export const infoFields = `
-  department
-  title
-  seoTitle
-  seoDescription
-  eyebrow
-  heading
-  intro
-  marginArt { upperLeft upperRight lowerLeft lowerRight }
-  sections { title text image imageAlt imagePosition icon items href linkLabel department }
-`;
-
 export const faqFields = `
   title
   seoTitle
@@ -179,11 +166,6 @@ export const prescriptionsQuery = `query prescriptionsPage($sitePath: String!, $
 export const contactQuery = `query contactPage($sitePath: String!, $pagePath: String!) {
   siteSettings(relativePath: $sitePath) { ${siteFields} }
   contactPage(relativePath: $pagePath) { ${contactFields} }
-}`;
-
-export const infoQuery = `query infoPages($sitePath: String!, $pagePath: String!) {
-  siteSettings(relativePath: $sitePath) { ${siteFields} }
-  infoPages(relativePath: $pagePath) { ${infoFields} }
 }`;
 
 export const faqQuery = `query faqPage($sitePath: String!, $pagePath: String!) {

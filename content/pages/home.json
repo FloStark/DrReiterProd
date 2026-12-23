@@ -14,9 +14,7 @@
       "servicesTitle": "Leistungen",
       "services": [
         "Innere Medizin",
-        "Gutachten",
-        "Herz-Kreislauf-Abklärung",
-        "EKG, Labor und Blutdruckkontrolle"
+        "Gutachten"
       ],
       "openingHours": "Mo, Mi 08:00-13:00 · Do 14:00-18:00",
       "phoneLabel": "0316 7173880",
@@ -65,7 +63,7 @@
         "title": "Vorsorge & Prävention",
         "department": "general",
         "text": "Vorsorgeuntersuchungen mit Labor, Risikoeinschätzung und persönlichen Empfehlungen für Alltag, Lebensstil und weitere Kontrollen.",
-        "href": "/vorsorgeuntersuchung",
+        "href": "/sigrid-reiter#vorsorgeuntersuchungen",
         "linkLabel": "Mehr zur Vorsorge"
       }
     ]

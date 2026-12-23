@@ -14,13 +14,13 @@ function FormLink({ practice, order }) {
 
 export function PrescriptionMobileLinks({ panel, order, practices }) {
   return (
-    <aside aria-labelledby="mobile-forms" className="hidden rounded-2xl border border-reiter bg-reiter/15 p-5 md:block md:p-7 lg:sticky lg:top-24">
+    <aside aria-labelledby="mobile-forms" className="hidden border border-reiter bg-reiter/15 p-5 md:block md:p-7 lg:sticky lg:top-24">
       <h2 id="mobile-forms" className="text-2xl font-bold" data-tina-field={tinaField(panel, 'heading')}>{panel.heading}</h2>
       <p className="mt-2 leading-6 text-neutral-700" data-tina-field={tinaField(panel, 'text')}>{panel.text}</p>
       <ul className="mt-3 divide-y divide-reiter">
         {practices.map((practice) => (
           <li key={practice.id} className="flex flex-wrap items-center gap-x-5 gap-y-2 py-4 last:pb-0">
-            <img src={`/images/rezeptbestellung/${practice.id}.svg`} width="132" height="132" alt={practice.qrAlt} className="shrink-0 rounded-lg" data-tina-field={tinaField(practice, 'qrAlt')} />
+            <img src={`/images/rezeptbestellung/${practice.id}.svg`} width="132" height="132" alt={practice.qrAlt} className="shrink-0" data-tina-field={tinaField(practice, 'qrAlt')} />
             <div>
               <p className="text-sm text-neutral-600" data-tina-field={tinaField(practice, 'specialty')}>{practice.specialty}</p>
               <h3 className="text-lg font-bold" data-tina-field={tinaField(practice, 'name')}>{practice.name}</h3>
@@ -56,7 +56,7 @@ function PrescriptionForm({ practice, order }) {
   }
 
   return (
-    <section data-department={practice.department} className="overflow-hidden rounded-xl border border-black/10 bg-white">
+    <section data-department={practice.department} className="overflow-hidden border border-black/10 bg-white">
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-l-4 border-department-item px-4 py-4 sm:px-6">
         <div>
           <p className="text-sm text-neutral-600" data-tina-field={tinaField(practice, 'specialty')}>{practice.specialty}</p>

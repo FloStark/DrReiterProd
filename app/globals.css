@@ -103,10 +103,6 @@ body {
   .header-nav-row:hover {
     background-color: var(--department);
   }
-
-  .header-sub-link:hover {
-    background-color: var(--department-item);
-  }
 }
 
 .profile-photo {
@@ -160,8 +156,7 @@ body {
 }
 
 @media screen and (min-width: 70rem) {
-  .doctor-profile,
-  .services-overview {
+  .doctor-profile {
     width: 84%;
   }
 
@@ -241,7 +236,6 @@ body {
 .choice-card {
   align-items: center;
   border: 1px solid rgb(0 0 0 / 0.12);
-  border-radius: 1.5rem;
   cursor: pointer;
   display: flex;
   gap: 0.75rem;
@@ -389,7 +383,6 @@ body {
 .booking-field-card {
   background: var(--department);
   border: 1px solid rgb(0 0 0 / 0.08);
-  border-radius: 1.5rem;
   padding: 1rem;
 }
 
@@ -402,7 +395,6 @@ body {
   align-items: center;
   background: var(--department);
   border: 1px solid rgb(0 0 0 / 0.1);
-  border-radius: 2rem;
   cursor: pointer;
   display: grid;
   gap: 1.25rem;

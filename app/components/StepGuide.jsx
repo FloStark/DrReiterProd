@@ -22,10 +22,12 @@ export function Pictogram({ icon }) {
   );
 }
 
-export function StepGuide({ page }) {
+export function StepGuide({ page, nested = false }) {
+  const Heading = nested ? 'h3' : 'h2';
+  const StepTitle = nested ? 'h4' : 'h3';
   return (
     <section>
-      <h2 className="text-3xl font-bold tracking-tight" data-tina-field={tinaField(page, 'guideHeading')}>{page.guideHeading}</h2>
+      <Heading className="text-3xl font-bold tracking-tight" data-tina-field={tinaField(page, 'guideHeading')}>{page.guideHeading}</Heading>
       <ol className="mt-6 space-y-6" role="list">
         {page.guideSteps.map((step, index) => (
           <li key={`${step.icon}-${index}`} className="relative flex gap-5 before:absolute before:-bottom-6 before:left-[1.375rem] before:top-11 before:border-l before:border-reiter last:before:hidden" data-tina-field={tinaField(page, 'guideSteps', index)}>
@@ -34,8 +36,8 @@ export function StepGuide({ page }) {
               <span className="absolute -bottom-1 -right-1 grid h-5 w-5 place-items-center rounded-full bg-neutral-800 text-xs font-bold text-white">{index + 1}</span>
             </span>
             <div>
-              <h3 className="text-lg font-bold leading-snug"><span className="sr-only">{index + 1}. </span><span data-tina-field={tinaField(step, 'title')}>{step.title}</span></h3>
-              <p className="mt-1 leading-6 text-neutral-700" data-tina-field={tinaField(step, 'text')}>{step.text}</p>
+              <StepTitle className="text-lg font-bold leading-snug"><span className="sr-only">{index + 1}. </span><span data-tina-field={tinaField(step, 'title')}>{step.title}</span></StepTitle>
+              <p className="mt-1 max-w-prose leading-6 text-neutral-700" data-tina-field={tinaField(step, 'text')}>{step.text}</p>
             </div>
           </li>
         ))}

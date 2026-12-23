@@ -1,2 +1,7 @@
 DirectoryIndex index.html
 ErrorDocument 404 /404.html
+
+RewriteEngine On
+RewriteRule ^leistungen/?$ /#arztprofile [R=301,NE,QSD,L]
+RewriteRule ^vorsorgeuntersuchung/?$ /sigrid-reiter/#vorsorgeuntersuchungen [R=301,NE,QSD,L]
+RewriteRule ^gutachten/?$ /lukas-reiter/#gutachten [R=301,NE,QSD,L]

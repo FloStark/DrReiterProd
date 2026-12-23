@@ -65,8 +65,6 @@ type Query {
   doctorPagesConnection(before: String, after: String, first: Float, last: Float, sort: String, filter: DoctorPagesFilter): DoctorPagesConnection!
   bookingPage(relativePath: String): BookingPage!
   bookingPageConnection(before: String, after: String, first: Float, last: Float, sort: String, filter: BookingPageFilter): BookingPageConnection!
-  infoPages(relativePath: String): InfoPages!
-  infoPagesConnection(before: String, after: String, first: Float, last: Float, sort: String, filter: InfoPagesFilter): InfoPagesConnection!
   faqPage(relativePath: String): FaqPage!
   faqPageConnection(before: String, after: String, first: Float, last: Float, sort: String, filter: FaqPageFilter): FaqPageConnection!
   prescriptionsPage(relativePath: String): PrescriptionsPage!
@@ -82,7 +80,6 @@ input DocumentFilter {
   homePage: HomePageFilter
   doctorPages: DoctorPagesFilter
   bookingPage: BookingPageFilter
-  infoPages: InfoPagesFilter
   faqPage: FaqPageFilter
   prescriptionsPage: PrescriptionsPageFilter
   contactPage: ContactPageFilter
@@ -112,7 +109,7 @@ type Collection {
   documents(before: String, after: String, first: Float, last: Float, sort: String, filter: DocumentFilter, folder: String): DocumentConnection!
 }
 
-union DocumentNode = SiteSettings | HomePage | DoctorPages | BookingPage | InfoPages | FaqPage | PrescriptionsPage | ContactPage | LegalPages | Folder
+union DocumentNode = SiteSettings | HomePage | DoctorPages | BookingPage | FaqPage | PrescriptionsPage | ContactPage | LegalPages | Folder
 
 type SiteSettingsVacationPopupLinesSegments {
   text: String!
@@ -131,16 +128,11 @@ type SiteSettingsVacationPopup {
   lines: [SiteSettingsVacationPopupLines]
 }
 
-type SiteSettingsNavigationChildren {
-  label: String!
-  href: String!
-}
-
 type SiteSettingsNavigation {
   label: String!
   href: String!
   department: String
-  children: [SiteSettingsNavigationChildren]
+  icon: String
 }
 
 type SiteSettings implements Node & Document {
@@ -204,16 +196,11 @@ input SiteSettingsVacationPopupFilter {
   lines: SiteSettingsVacationPopupLinesFilter
 }
 
-input SiteSettingsNavigationChildrenFilter {
-  label: StringFilter
-  href: StringFilter
-}
-
 input SiteSettingsNavigationFilter {
   label: StringFilter
   href: StringFilter
   department: StringFilter
-  children: SiteSettingsNavigationChildrenFilter
+  icon: StringFilter
 }
 
 input SiteSettingsFilter {
@@ -356,6 +343,12 @@ type DoctorPagesMarginArt {
   lowerRight: String
 }
 
+type DoctorPagesSectionsGuideSteps {
+  title: String!
+  text: String!
+  icon: String!
+}
+
 type DoctorPagesSections {
   id: String!
   short: String!
@@ -364,8 +357,9 @@ type DoctorPagesSections {
   text: String
   details: String
   image: String
-  imagePosition: String
   services: [String]
+  guideHeading: String
+  guideSteps: [DoctorPagesSectionsGuideSteps]
   linkHref: String
   linkLabel: String
   actions: Boolean
@@ -380,9 +374,7 @@ type DoctorPages implements Node & Document {
   subtitle: String!
   intro: String
   portrait: String
-  photoPosition: String
   marginArt: DoctorPagesMarginArt
-  credentials: [String]
   sections: [DoctorPagesSections]
   id: ID!
   _sys: SystemInfo!
@@ -396,6 +388,12 @@ input DoctorPagesMarginArtFilter {
   lowerRight: ImageFilter
 }
 
+input DoctorPagesSectionsGuideStepsFilter {
+  title: StringFilter
+  text: StringFilter
+  icon: StringFilter
+}
+
 input DoctorPagesSectionsFilter {
   id: StringFilter
   short: StringFilter
@@ -404,8 +402,9 @@ input DoctorPagesSectionsFilter {
   text: StringFilter
   details: StringFilter
   image: ImageFilter
-  imagePosition: StringFilter
   services: StringFilter
+  guideHeading: StringFilter
+  guideSteps: DoctorPagesSectionsGuideStepsFilter
   linkHref: StringFilter
   linkLabel: StringFilter
   actions: BooleanFilter
@@ -420,9 +419,7 @@ input DoctorPagesFilter {
   subtitle: StringFilter
   intro: StringFilter
   portrait: ImageFilter
-  photoPosition: StringFilter
   marginArt: DoctorPagesMarginArtFilter
-  credentials: StringFilter
   sections: DoctorPagesSectionsFilter
 }
 
@@ -501,84 +498,6 @@ type BookingPageConnection implements Connection {
   pageInfo: PageInfo!
   totalCount: Float!
   edges: [BookingPageConnectionEdges]
-}
-
-type InfoPagesMarginArt {
-  upperLeft: String
-  upperRight: String
-  lowerLeft: String
-  lowerRight: String
-}
-
-type InfoPagesSections {
-  department: String
-  title: String!
-  text: String
-  image: String
-  imageAlt: String
-  imagePosition: String
-  icon: String
-  items: [String]
-  href: String
-  linkLabel: String
-}
-
-type InfoPages implements Node & Document {
-  department: String
-  title: String!
-  seoTitle: String
-  seoDescription: String
-  eyebrow: String
-  heading: String
-  intro: String
-  marginArt: InfoPagesMarginArt
-  sections: [InfoPagesSections]
-  id: ID!
-  _sys: SystemInfo!
-  _values: JSON!
-}
-
-input InfoPagesMarginArtFilter {
-  upperLeft: ImageFilter
-  upperRight: ImageFilter
-  lowerLeft: ImageFilter
-  lowerRight: ImageFilter
-}
-
-input InfoPagesSectionsFilter {
-  department: StringFilter
-  title: StringFilter
-  text: StringFilter
-  image: ImageFilter
-  imageAlt: StringFilter
-  imagePosition: StringFilter
-  icon: StringFilter
-  items: StringFilter
-  href: StringFilter
-  linkLabel: StringFilter
-}
-
-input InfoPagesFilter {
-  department: StringFilter
-  title: StringFilter
-  seoTitle: StringFilter
-  seoDescription: StringFilter
-  eyebrow: StringFilter
-  heading: StringFilter
-  intro: StringFilter
-  marginArt: InfoPagesMarginArtFilter
-  sections: InfoPagesSectionsFilter
-}
-
-type InfoPagesConnectionEdges {
-  cursor: String!
-  node: InfoPages
-}
-
-type InfoPagesConnection implements Connection {
-  pageInfo: PageInfo!
-  totalCount: Float!
-  edges: [InfoPagesConnectionEdges]
 }
 
 type FaqPageFaqs {
@@ -859,8 +778,6 @@ type Mutation {
   createDoctorPages(relativePath: String!, params: DoctorPagesMutation!): DoctorPages!
   updateBookingPage(relativePath: String!, params: BookingPageMutation!): BookingPage!
   createBookingPage(relativePath: String!, params: BookingPageMutation!): BookingPage!
-  updateInfoPages(relativePath: String!, params: InfoPagesMutation!): InfoPages!
-  createInfoPages(relativePath: String!, params: InfoPagesMutation!): InfoPages!
   updateFaqPage(relativePath: String!, params: FaqPageMutation!): FaqPage!
   createFaqPage(relativePath: String!, params: FaqPageMutation!): FaqPage!
   updatePrescriptionsPage(relativePath: String!, params: PrescriptionsPageMutation!): PrescriptionsPage!
@@ -876,7 +793,6 @@ input DocumentUpdateMutation {
   homePage: HomePageMutation
   doctorPages: DoctorPagesMutation
   bookingPage: BookingPageMutation
-  infoPages: InfoPagesMutation
   faqPage: FaqPageMutation
   prescriptionsPage: PrescriptionsPageMutation
   contactPage: ContactPageMutation
@@ -889,7 +805,6 @@ input DocumentMutation {
   homePage: HomePageMutation
   doctorPages: DoctorPagesMutation
   bookingPage: BookingPageMutation
-  infoPages: InfoPagesMutation
   faqPage: FaqPageMutation
   prescriptionsPage: PrescriptionsPageMutation
   contactPage: ContactPageMutation
@@ -913,16 +828,11 @@ input SiteSettingsVacationPopupMutation {
   lines: [SiteSettingsVacationPopupLinesMutation]
 }
 
-input SiteSettingsNavigationChildrenMutation {
-  label: String
-  href: String
-}
-
 input SiteSettingsNavigationMutation {
   label: String
   href: String
   department: String
-  children: [SiteSettingsNavigationChildrenMutation]
+  icon: String
 }
 
 input SiteSettingsMutation {
@@ -993,6 +903,12 @@ input DoctorPagesMarginArtMutation {
   lowerRight: String
 }
 
+input DoctorPagesSectionsGuideStepsMutation {
+  title: String
+  text: String
+  icon: String
+}
+
 input DoctorPagesSectionsMutation {
   id: String
   short: String
@@ -1001,8 +917,9 @@ input DoctorPagesSectionsMutation {
   text: String
   details: String
   image: String
-  imagePosition: String
   services: [String]
+  guideHeading: String
+  guideSteps: [DoctorPagesSectionsGuideStepsMutation]
   linkHref: String
   linkLabel: String
   actions: Boolean
@@ -1017,9 +934,7 @@ input DoctorPagesMutation {
   subtitle: String
   intro: String
   portrait: String
-  photoPosition: String
   marginArt: DoctorPagesMarginArtMutation
-  credentials: [String]
   sections: [DoctorPagesSectionsMutation]
 }
 
@@ -1047,38 +962,6 @@ input BookingPageMutation {
   guideSteps: [BookingPageGuideStepsMutation]
   checklistHeading: String
   checklist: [BookingPageChecklistMutation]
-}
-
-input InfoPagesMarginArtMutation {
-  upperLeft: String
-  upperRight: String
-  lowerLeft: String
-  lowerRight: String
-}
-
-input InfoPagesSectionsMutation {
-  department: String
-  title: String
-  text: String
-  image: String
-  imageAlt: String
-  imagePosition: String
-  icon: String
-  items: [String]
-  href: String
-  linkLabel: String
-}
-
-input InfoPagesMutation {
-  department: String
-  title: String
-  seoTitle: String
-  seoDescription: String
-  eyebrow: String
-  heading: String
-  intro: String
-  marginArt: InfoPagesMarginArtMutation
-  sections: [InfoPagesSectionsMutation]
 }
 
 input FaqPageFaqsMutation {

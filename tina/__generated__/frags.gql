@@ -29,11 +29,7 @@ fragment SiteSettingsParts on SiteSettings {
     label
     href
     department
-    children {
-      __typename
-      label
-      href
-    }
+    icon
   }
 }
 
@@ -91,7 +87,6 @@ fragment DoctorPagesParts on DoctorPages {
   subtitle
   intro
   portrait
-  photoPosition
   marginArt {
     __typename
     upperLeft
@@ -99,7 +94,6 @@ fragment DoctorPagesParts on DoctorPages {
     lowerLeft
     lowerRight
   }
-  credentials
   sections {
     __typename
     id
@@ -109,8 +103,14 @@ fragment DoctorPagesParts on DoctorPages {
     text
     details
     image
-    imagePosition
     services
+    guideHeading
+    guideSteps {
+      __typename
+      title
+      text
+      icon
+    }
     linkHref
     linkLabel
     actions
@@ -139,37 +139,6 @@ fragment BookingPageParts on BookingPage {
     title
     text
     icon
-  }
-}
-
-fragment InfoPagesParts on InfoPages {
-  __typename
-  department
-  title
-  seoTitle
-  seoDescription
-  eyebrow
-  heading
-  intro
-  marginArt {
-    __typename
-    upperLeft
-    upperRight
-    lowerLeft
-    lowerRight
-  }
-  sections {
-    __typename
-    department
-    title
-    text
-    image
-    imageAlt
-    imagePosition
-    icon
-    items
-    href
-    linkLabel
   }
 }
 

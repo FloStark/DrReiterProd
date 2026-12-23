@@ -5,11 +5,11 @@
   "eyebrow": "Allgemeinmedizin",
   "heading": "Terminvereinbarung",
   "intro": "Vereinbaren Sie Ihren Termin bei Dr. Sigrid Reiter online. Hier finden Sie den Terminplaner und eine kurze Checkliste für Ihren Besuch.",
-  "portalUrl": "https://otp.quentis.at/6b28e18b05c843e5e510675a",
+  "portalUrl": "https://otp.quentis.at/6b28e18b05c843e5e510675a/booking",
   "guideHeading": "So buchen Sie Ihren Termin",
   "guideSteps": [
-    { "icon": "request", "title": "Terminplaner öffnen", "text": "Laden Sie den Terminplaner hier auf der Seite oder öffnen Sie ihn in einem neuen Tab. Wählen Sie dort „Termin buchen“." },
-    { "icon": "calendar", "title": "Termin auswählen", "text": "Wählen Sie die passende Kategorie und einen freien Termin im Kalender." },
+    { "icon": "request", "title": "Kategorie wählen", "text": "Wählen Sie im Terminplaner die Kategorie für Ihren Besuch. Falls Ihr Anliegen nicht aufgeführt ist, kontaktieren Sie bitte die Ordination." },
+    { "icon": "calendar", "title": "Termin auswählen", "text": "Wählen Sie einen freien Termin im Kalender. Über die Pfeile können Sie zu einer anderen Woche wechseln." },
     { "icon": "confirm", "title": "Buchung bestätigen", "text": "Tragen Sie die erbetenen Angaben ein. Prüfen Sie Datum und Uhrzeit und bestätigen Sie Ihre Buchung im Terminplaner." }
   ],
   "checklistHeading": "Was Sie zum Termin mitbringen sollten",
