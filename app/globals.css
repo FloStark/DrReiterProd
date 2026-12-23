@@ -160,7 +160,8 @@ body {
 }
 
 @media screen and (min-width: 70rem) {
-  .doctor-profile {
+  .doctor-profile,
+  .services-overview {
     width: 84%;
   }
 

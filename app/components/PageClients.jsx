@@ -277,6 +277,48 @@ export function ContactClient(props) {
   );
 }
 
+export function ServicesClient(props) {
+  const { siteSettings: site, infoPages: page } = usePageTina(props);
+  return (
+    <PageFrame site={site}>
+      <section data-department={page.department} className="services-overview relative mx-auto max-w-5xl px-5 pb-16 pt-12 sm:px-8 md:pb-24 md:pt-20">
+        <MarginArt art={page.marginArt} />
+        <header className="mb-8 border-b border-[#24384d]/25 pb-8 text-[#24384d] md:mb-12 md:grid md:grid-cols-2 md:items-end md:gap-x-10 md:pb-10">
+          <div>
+            {page.eyebrow && <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] before:h-px before:w-8 before:bg-current" data-tina-field={tinaField(page, 'eyebrow')}>{page.eyebrow}</p>}
+            <h1 className="mt-4 text-balance text-5xl font-bold leading-none tracking-[-0.045em] sm:text-6xl lg:text-7xl" data-tina-field={tinaField(page, page.heading ? 'heading' : 'title')}>{page.heading || page.title}</h1>
+          </div>
+          {page.intro && <p className="mt-5 max-w-prose text-lg leading-7 text-neutral-700 md:mt-0" data-tina-field={tinaField(page, 'intro')}>{page.intro}</p>}
+        </header>
+        <div className="grid gap-7 md:grid-cols-2 lg:gap-8">
+          {page.sections?.map((section, index) => (
+            <article key={`${section.title}-${index}`} data-department={section.department} className="flex min-w-0 flex-col overflow-hidden rounded-[1.75rem] border border-black/10 bg-white shadow-sm" data-tina-field={tinaField(page, 'sections', index)}>
+              {section.image && <img src={section.image} alt={section.imageAlt || ''} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" className="aspect-[8/5] w-full object-cover" style={{ objectPosition: section.imagePosition || 'center' }} data-tina-field={tinaField(section, 'image')} />}
+              <div className="flex flex-1 flex-col border-t-4 border-department-item bg-gradient-to-b from-department-light to-white px-5 pb-6 sm:px-7 sm:pb-8">
+                {section.icon && <span className={`relative mb-1 grid h-10 w-10 place-items-center rounded-full border border-black/10 bg-white text-[#24384d] ${section.image ? '-mt-5' : 'mt-5'}`} data-tina-field={tinaField(section, 'icon')}><Pictogram icon={section.icon} /></span>}
+                <h2 className="mt-4 hyphens-auto break-words text-3xl font-bold leading-tight tracking-tight text-[#24384d] lg:text-4xl" data-tina-field={tinaField(section, 'title')}>{section.title}</h2>
+                {section.text && <p className="mt-3 leading-7 text-neutral-700" data-tina-field={tinaField(section, 'text')}>{section.text}</p>}
+                {section.items?.length > 0 && (
+                  <ul className="my-5 grid grid-cols-[repeat(auto-fit,minmax(min(100%,10rem),1fr))] gap-x-3 gap-y-2 border-t border-black/10 pt-4 text-sm leading-5 text-neutral-700">
+                    {section.items.map((item, i) => <li key={`${item}-${i}`} className="flex items-baseline gap-2 before:h-1.5 before:w-1.5 before:shrink-0 before:rounded-full before:bg-department-item" data-tina-field={tinaField(section, 'items', i)}>{item}</li>)}
+                  </ul>
+                )}
+                {isSiteLinkVisible(site, section.href) && (
+                  <div className="mt-auto pt-3">
+                    <Link href={section.href} className="inline-flex items-center gap-4 rounded-full bg-[#24384d] px-5 py-3 font-bold text-white transition-colors hover:bg-black" data-tina-field={tinaField(section, 'linkLabel')}>
+                      {section.linkLabel || 'Mehr erfahren'}<span className="sr-only">: {section.title}</span><span aria-hidden="true">→</span>
+                    </Link>
+                  </div>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    </PageFrame>
+  );
+}
+
 export function InfoPageClient({ stepByStep = false, ...props }) {
   const data = usePageTina(props);
   const site = data.siteSettings;
