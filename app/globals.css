@@ -151,20 +151,52 @@ body {
   transform: translateY(-2px);
 }
 
+.doctor-profile {
+  container-type: inline-size;
+  --profile-width: min(100%, 72rem);
+  --profile-inset: 1.25rem;
+  --line-art-height: clamp(7.5rem, 15cqw, 12rem);
+}
+
+.doctor-profile > :is(header, section) {
+  width: calc(var(--profile-width) - 2 * var(--profile-inset));
+  margin-inline: auto;
+}
+
+/* The panoramic SVGs paint their curves beyond the central motif's viewBox. */
+.profile-art-row:has(> img[src*='/linienzeichnungen/']) {
+  flex-direction: column-reverse;
+  align-items: stretch;
+}
+
+.profile-art-row > img[src*='/linienzeichnungen/'] {
+  width: 100cqw;
+  max-width: none;
+  height: var(--line-art-height);
+  align-self: center;
+  object-fit: fill;
+}
+
+@media (min-width: 48rem) {
+  .doctor-profile { --profile-inset: 2rem; }
+}
+
 .page-margin-art {
   display: none;
 }
 
 @media screen and (min-width: 70rem) {
   .doctor-profile {
-    width: 84%;
+    --profile-width: min(84%, 72rem);
   }
 
   .page-margin-art {
     /* The middle track matches the content; only the outer tracks carry drawings. */
-    --gutter: clamp(0rem, calc((100vw - 100%) / 2 - 1rem), 24rem);
+    --gutter: clamp(0rem, calc((100cqw - 100%) / 2 - 1rem), 24rem);
     position: absolute;
     inset: 0;
+    width: var(--profile-width);
+    margin-inline: auto;
     display: grid;
     grid-template-columns: var(--gutter) 100% var(--gutter);
     grid-template-rows: repeat(12, minmax(0, 1fr));
@@ -181,6 +213,11 @@ body {
     min-height: 0;
     object-fit: contain;
     opacity: 0.55;
+  }
+
+  .doctor-profile:has(> header > img[src*='/linienzeichnungen/']) .page-margin-art {
+    /* Leave the opening sweep clear before placing the quieter margin drawings. */
+    top: var(--line-art-height);
   }
 
   .page-margin-art [data-position='upperLeft']  { grid-area: 1 / 1 / 4 / 2; }

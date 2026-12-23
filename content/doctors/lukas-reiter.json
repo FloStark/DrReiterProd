@@ -6,7 +6,7 @@
   "seoDescription": "Leistungen von Dr. Lukas Reiter in Graz: Innere Medizin, Diagnostik, Befundbesprechung, Therapieplanung und medizinische Gutachten.",
   "subtitle": "Facharzt für Innere Medizin",
   "intro": "Dr. Lukas Reiter untersucht Beschwerden der inneren Organe und begleitet Sie bei Herz-Kreislauf- und Stoffwechselerkrankungen. Für medizinische Gutachten vereinbaren Sie bitte einen eigenen Termin.",
-  "portrait": "/uploads/vorsorge/herz.svg",
+  "portrait": "/uploads/linienzeichnungen/leber.svg",
   "marginArt": {
     "upperLeft": "/uploads/vorsorge/herz.svg",
     "upperRight": "/uploads/vorsorge/lunge.svg",
@@ -20,7 +20,7 @@
       "title": "Innere Medizin",
       "theme": "light",
       "text": "Ob auffälliger Blutdruck, Herzstolpern oder erhöhte Laborwerte: Dr. Reiter bespricht mit Ihnen, welche Untersuchung Ihre Beschwerden klären kann und was die Ergebnisse für Ihre Behandlung bedeuten.",
-      "image": "/uploads/vorsorge/ekg.svg",
+      "image": "/uploads/linienzeichnungen/magen-darm.svg",
       "services": [
         "Herz-Kreislauf-Abklärung mit Ruhe-EKG und Blutdruckmessung",
         "Beurteilung von Stoffwechsel- und Laborwerten",

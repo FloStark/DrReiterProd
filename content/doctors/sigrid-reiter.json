@@ -6,7 +6,7 @@
   "seoDescription": "Leistungen von Dr. Sigrid Reiter in Graz: Allgemeinmedizin, Familienmedizin, Vorsorgeuntersuchung, Akutordination und Impfberatung.",
   "subtitle": "Ärztin für Allgemeinmedizin",
   "intro": "Bei akuten Beschwerden und chronischen Erkrankungen ist Dr. Sigrid Reiter Ihre hausärztliche Ansprechpartnerin in Graz. Hier finden Sie die Leistungen der Allgemeinmedizin und den Ablauf Ihrer Vorsorgeuntersuchung.",
-  "portrait": "/uploads/allgemeinmedizin/stethoskop.svg",
+  "portrait": "/uploads/linienzeichnungen/haende-mit-herz.svg",
   "marginArt": {
     "upperLeft": "/uploads/allgemeinmedizin/stethoskop.svg",
     "upperRight": "/uploads/allgemeinmedizin/blutdruckmessgeraet.svg",
@@ -20,7 +20,7 @@
       "title": "Allgemeinmedizin",
       "theme": "light",
       "text": "Dr. Reiter untersucht akute Beschwerden, bespricht Ihre Medikamente und begleitet Sie bei chronischen Erkrankungen. Wenn eine fachärztliche Abklärung nötig ist, plant sie mit Ihnen die nächsten Schritte.",
-      "image": "/uploads/allgemeinmedizin/blutdruckmessgeraet.svg",
+      "image": "/uploads/allgemeinmedizin/stethoskop.svg",
       "services": [
         "Akutordination",
         "Kontrolltermine",

@@ -106,9 +106,9 @@ export function DoctorClient(props) {
   const doctor = data.doctorPages;
 
   return (
-    <PageFrame site={site} mainClassName="doctor-profile relative mx-auto max-w-6xl space-y-6 px-5 py-10 md:space-y-10 md:px-8 md:py-16">
+    <PageFrame site={site} mainClassName="doctor-profile relative space-y-6 py-10 md:space-y-10 md:py-16">
       <MarginArt art={doctor.marginArt} />
-      <header data-department={doctor.department} className="flex flex-col-reverse gap-5 border-t-4 border-department-item bg-department p-6 sm:flex-row sm:items-center sm:justify-between md:p-10">
+      <header data-department={doctor.department} className="profile-art-row flex flex-col-reverse gap-5 border-t-4 border-department-item bg-department p-6 sm:flex-row sm:items-center sm:justify-between md:p-10">
         <div className="min-w-0">
           <p className="eyebrow text-neutral-700" data-tina-field={tinaField(doctor, 'subtitle')}>{doctor.subtitle}</p>
           <h1 className="mt-3 text-balance text-4xl font-bold leading-none tracking-tight sm:text-5xl lg:text-7xl" data-tina-field={tinaField(doctor, 'title')}>{doctor.title}</h1>
@@ -117,18 +117,18 @@ export function DoctorClient(props) {
             {doctor.sections?.map(section => <li key={section.id}><a href={`#${section.id}`} className="underline underline-offset-4">{section.title} <span aria-hidden="true">↓</span></a></li>)}
           </ul>
         </div>
-        {doctor.portrait && <img src={doctor.portrait} alt="" className="h-20 w-20 shrink-0 object-contain sm:h-36 sm:w-36 lg:h-48 lg:w-48" data-tina-field={tinaField(doctor, 'portrait')} />}
+        {doctor.portrait && <img src={doctor.portrait} alt="" className="h-32 w-60 max-w-full shrink-0 self-center object-contain sm:h-36 sm:w-1/3 lg:h-48" data-tina-field={tinaField(doctor, 'portrait')} />}
       </header>
       {doctor.sections?.map((section, index) => (
         <section key={section.id} id={section.id} data-department={doctor.department} data-tina-field={tinaField(doctor, 'sections', index)} className={`relative space-y-6 border border-black/10 p-5 sm:p-8 md:p-10 ${section.theme === 'accent' ? 'bg-department' : 'bg-department-light'}`}>
-          <div className="flex flex-col-reverse gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="profile-art-row flex flex-col-reverse gap-4 sm:flex-row sm:items-center sm:justify-between">
             {/* Preserve bookmarks to the two former internal medicine sections. */}
             {section.id === 'innere-medizin' && <span aria-hidden="true" className="absolute top-0" id="herz-kreislauf"><span id="befundbesprechung" /></span>}
             <div className="min-w-0">
               <p className="eyebrow" data-tina-field={tinaField(section, 'short')}>{section.short}</p>
               <h2 className="mt-2 hyphens-auto break-words text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl" data-tina-field={tinaField(section, 'title')}>{section.title}</h2>
             </div>
-            {section.image && <img className="h-16 w-20 shrink-0 object-contain sm:h-24 sm:w-32" src={section.image} alt="" loading="lazy" data-tina-field={tinaField(section, 'image')} />}
+            {section.image && <img className="h-24 w-44 max-w-full shrink-0 self-center object-contain sm:w-1/4 lg:h-32" src={section.image} alt="" loading="lazy" data-tina-field={tinaField(section, 'image')} />}
           </div>
           <p className="max-w-prose text-lg leading-7" data-tina-field={tinaField(section, 'text')}>{section.text}</p>
           {section.details && <p className="max-w-prose leading-7 text-neutral-700" data-tina-field={tinaField(section, 'details')}>{section.details}</p>}
