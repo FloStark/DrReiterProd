@@ -69,7 +69,7 @@ export const doctorFields = `
     image
     services { title text }
     guideHeading
-    guideSteps { title text items linkHref linkLabel }
+    guideSteps { title text items accordionItems { title text icon } linkHref linkLabel }
     linkHref
     linkLabel
     actions

@@ -283,6 +283,15 @@ var config_default = defineConfig({
                 fields: [
                   ...titleAndTextFields,
                   { type: "string", name: "items", label: "Aufz\xE4hlungspunkte", list: true },
+                  illustratedList("accordionItems", "Aufklappbare Punkte mit Piktogramm", [
+                    { value: "blood", label: "Blutstropfen" },
+                    { value: "sample", label: "Probenbecher" },
+                    { value: "test", label: "Testkassette" },
+                    { value: "scale", label: "Waage" },
+                    { value: "review", label: "Stethoskop" },
+                    { value: "reports", label: "Befund" },
+                    { value: "calendar", label: "Kalender" }
+                  ]),
                   { type: "string", name: "linkHref", label: "Link zum Formular oder zur Information" },
                   { type: "string", name: "linkLabel", label: "Link-Text" }
                 ]

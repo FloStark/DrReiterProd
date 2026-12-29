@@ -335,10 +335,17 @@ type DoctorPagesSectionsServices {
   text: String!
 }
 
+type DoctorPagesSectionsGuideStepsAccordionItems {
+  title: String!
+  text: String!
+  icon: String!
+}
+
 type DoctorPagesSectionsGuideSteps {
   title: String!
   text: String!
   items: [String]
+  accordionItems: [DoctorPagesSectionsGuideStepsAccordionItems]
   linkHref: String
   linkLabel: String
 }
@@ -385,10 +392,17 @@ input DoctorPagesSectionsServicesFilter {
   text: StringFilter
 }
 
+input DoctorPagesSectionsGuideStepsAccordionItemsFilter {
+  title: StringFilter
+  text: StringFilter
+  icon: StringFilter
+}
+
 input DoctorPagesSectionsGuideStepsFilter {
   title: StringFilter
   text: StringFilter
   items: StringFilter
+  accordionItems: DoctorPagesSectionsGuideStepsAccordionItemsFilter
   linkHref: StringFilter
   linkLabel: StringFilter
 }
@@ -976,10 +990,17 @@ input DoctorPagesSectionsServicesMutation {
   text: String
 }
 
+input DoctorPagesSectionsGuideStepsAccordionItemsMutation {
+  title: String
+  text: String
+  icon: String
+}
+
 input DoctorPagesSectionsGuideStepsMutation {
   title: String
   text: String
   items: [String]
+  accordionItems: [DoctorPagesSectionsGuideStepsAccordionItemsMutation]
   linkHref: String
   linkLabel: String
 }

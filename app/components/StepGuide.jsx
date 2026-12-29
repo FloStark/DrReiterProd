@@ -1,6 +1,10 @@
 import { tinaField } from 'tinacms/dist/react';
 
 const pictograms = {
+  blood: 'M12 2C10 6 5 10.5 5 15a7 7 0 0 0 14 0c0-4.5-5-9-7-13z M8 15a4 4 0 0 0 4 4',
+  sample: 'M4 4h16v3H4z M6 7l1.5 14h9L18 7 M7 14h10 M14 10h3',
+  test: 'M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z M5 10h7v4H5z M9 10v4 M19 12a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z',
+  scale: 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z M6 9a8 8 0 0 1 12 0l-3 4H9z M12 12l2-4',
   scan: 'M3 3h6v6H3z M15 3h6v6h-6z M3 15h6v6H3z M15 14v3h3v4h3v-4 M12 11v2h2 M20 12h1 M12 20v1',
   request: 'M4 3h10a2 2 0 0 1 2 2v5 M16 18v2a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z M7 6h4 M8 19h2 M10 14h12 M18 10l4 4-4 4',
   prescription: 'M5 2h9l5 5v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z M14 2v5h5 M11.5 10v6 M8.5 13h6 M8 19h7',
@@ -49,6 +53,22 @@ export function StepGuide({ page, nested = false }) {
               {step.items?.length > 0 && (
                 <ul className="mt-3 list-disc space-y-2 pl-5 leading-6 text-neutral-700">
                   {step.items.map((item, i) => <li key={i} data-tina-field={tinaField(step, 'items', i)}>{item}</li>)}
+                </ul>
+              )}
+              {step.accordionItems?.length > 0 && (
+                <ul className="mt-3 divide-y divide-department-item border-y border-department-item">
+                  {step.accordionItems.map((item, i) => (
+                    <li key={i} data-tina-field={tinaField(step, 'accordionItems', i)}>
+                      <details className="group">
+                        <summary className="flex min-h-11 cursor-pointer items-center gap-3 py-2 font-bold hover:underline">
+                          <span className="shrink-0" data-tina-field={tinaField(item, 'icon')}><Pictogram icon={item.icon} /></span>
+                          <span className="flex-1" data-tina-field={tinaField(item, 'title')}>{item.title}</span>
+                          <span aria-hidden="true" className="group-open:hidden">+</span><span aria-hidden="true" className="hidden group-open:inline">−</span>
+                        </summary>
+                        <p className="whitespace-pre-line pb-3 leading-6 text-neutral-700" data-tina-field={tinaField(item, 'text')}>{item.text}</p>
+                      </details>
+                    </li>
+                  ))}
                 </ul>
               )}
               {step.linkHref && step.linkLabel && (

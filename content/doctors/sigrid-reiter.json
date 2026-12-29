@@ -45,20 +45,48 @@
         {
           "title": "Erster Termin: Blutabnahme, Harn und Messungen",
           "text": "Bei diesem Termin erfassen wir die Werte, die Dr. Reiter später mit Ihnen bespricht.",
-          "items": [
-            "Blutabnahme: Wir bestimmen unter anderem Blutzucker und Blutfette. Für eine Nüchternblutabnahme liegt die letzte Mahlzeit meist acht bis zwölf Stunden zurück. Wasser dürfen Sie trinken. Bitte klären Sie bei der Anmeldung, was für Sie gilt, besonders wenn Sie regelmäßig Medikamente nehmen.",
-            "Harnuntersuchung: Für die Probe eignet sich der mittlere Teil des Harnstrahls. Fragen Sie bei der Anmeldung, ob Sie Morgenharn von zu Hause mitbringen oder die Probe in der Ordination abgeben sollen.",
-            "Darmkrebsvorsorge: Ab 45 Jahren kommt ein Test auf nicht sichtbares Blut im Stuhl infrage. Wir besprechen mit Ihnen, wie Sie die Probe gewinnen und abgeben.",
-            "Messungen: Wir messen Blutdruck, Puls, Körpergröße, Gewicht und Bauchumfang."
+          "accordionItems": [
+            {
+              "icon": "blood",
+              "title": "Blutabnahme",
+              "text": "Wir bestimmen unter anderem Blutzucker und Blutfette. Für eine Nüchternblutabnahme liegt die letzte Mahlzeit meist acht bis zwölf Stunden zurück. Wasser dürfen Sie trinken. Bitte klären Sie bei der Anmeldung, was für Sie gilt, besonders wenn Sie regelmäßig Medikamente nehmen."
+            },
+            {
+              "icon": "sample",
+              "title": "Harnuntersuchung",
+              "text": "Für die Probe eignet sich der mittlere Teil des Harnstrahls. Fragen Sie bei der Anmeldung, ob Sie Morgenharn von zu Hause mitbringen oder die Probe in der Ordination abgeben sollen."
+            },
+            {
+              "icon": "test",
+              "title": "Darmkrebsvorsorge",
+              "text": "Ab 45 Jahren kommt ein Test auf nicht sichtbares Blut im Stuhl infrage. Wir besprechen mit Ihnen, wie Sie die Probe gewinnen und abgeben."
+            },
+            {
+              "icon": "scale",
+              "title": "Messungen",
+              "text": "Wir messen Blutdruck, Puls, Körpergröße, Gewicht und Bauchumfang."
+            }
           ]
         },
         {
           "title": "Zweiter Termin: Untersuchung und Abschlussgespräch",
           "text": "Dr. Reiter geht den Anamnesebogen mit Ihnen durch. Hier ist Zeit für Ihre Fragen und dafür, was die Befunde für Sie persönlich bedeuten.",
-          "items": [
-            "Körperliche Untersuchung: Dr. Reiter hört unter anderem Herz und Lunge ab. Ob ein Ruhe-EKG sinnvoll ist, hängt von Ihrer Vorgeschichte und den Befunden ab.",
-            "Befundbesprechung: Sie erfahren, wie Ihre Laborwerte und Messungen einzuordnen sind und welche persönlichen Risikofaktoren sich daraus ergeben.",
-            "Nächste Schritte: Gemeinsam besprechen Sie, was Sie selbst für Ihre Gesundheit tun können und ob Kontrollen oder fachärztliche Untersuchungen nötig sind."
+          "accordionItems": [
+            {
+              "icon": "review",
+              "title": "Körperliche Untersuchung",
+              "text": "Dr. Reiter hört unter anderem Herz und Lunge ab. Ob ein Ruhe-EKG sinnvoll ist, hängt von Ihrer Vorgeschichte und den Befunden ab."
+            },
+            {
+              "icon": "reports",
+              "title": "Befundbesprechung",
+              "text": "Sie erfahren, wie Ihre Laborwerte und Messungen einzuordnen sind und welche persönlichen Risikofaktoren sich daraus ergeben."
+            },
+            {
+              "icon": "calendar",
+              "title": "Nächste Schritte",
+              "text": "Gemeinsam besprechen Sie, was Sie selbst für Ihre Gesundheit tun können und ob Kontrollen oder fachärztliche Untersuchungen nötig sind."
+            }
           ]
         }
       ],

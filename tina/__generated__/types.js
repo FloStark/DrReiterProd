@@ -115,6 +115,12 @@ export const DoctorPagesPartsFragmentDoc = gql`
       title
       text
       items
+      accordionItems {
+        __typename
+        title
+        text
+        icon
+      }
       linkHref
       linkLabel
     }
