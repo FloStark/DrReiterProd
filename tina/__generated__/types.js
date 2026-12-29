@@ -62,6 +62,7 @@ export const HomePagePartsFragmentDoc = gql`
     cards {
       __typename
       department
+      image
       title
       text
       href
@@ -88,14 +89,6 @@ export const DoctorPagesPartsFragmentDoc = gql`
   seoDescription
   subtitle
   intro
-  portrait
-  marginArt {
-    __typename
-    upperLeft
-    upperRight
-    lowerLeft
-    lowerRight
-  }
   sections {
     __typename
     id
@@ -104,14 +97,26 @@ export const DoctorPagesPartsFragmentDoc = gql`
     theme
     text
     details
+    documents {
+      __typename
+      items
+      file
+      buttonLabel
+    }
     image
-    services
+    services {
+      __typename
+      title
+      text
+    }
     guideHeading
     guideSteps {
       __typename
       title
       text
-      icon
+      items
+      linkHref
+      linkLabel
     }
     linkHref
     linkLabel
@@ -814,7 +819,7 @@ const generateRequester = (client) => {
 export const ExperimentalGetTinaClient = () => getSdk(
   generateRequester(
     createClient({
-      url: "http://localhost:4001/graphql",
+      url: "https://content.tinajs.io/4.1/content/a7f121a6-ef75-447d-bd19-ea1b25d3d4e2/github/main",
       queries
     })
   )

@@ -1,9 +1,9 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { tinaField } from 'tinacms/dist/react';
-import { Pictogram, StepGuide } from './StepGuide';
+import { Pictogram } from './StepGuide';
 
-const frameClass = 'block h-[clamp(32rem,75svh,54rem)] w-full border-0 border-t border-neutral-200';
+const frameClass = 'block h-[clamp(32rem,75svh,54rem)] w-full border-0';
 
 export function BookingOptions({ page, portalUrl }) {
   const { portal } = page;
@@ -16,15 +16,15 @@ export function BookingOptions({ page, portalUrl }) {
   const active = views.find((item) => item.id === view) || views[0];
 
   return (
-    <>
-      <section id="terminplaner" aria-labelledby="booking-portal-title" className="space-y-5">
-        <h2 id="booking-portal-title" className="text-3xl font-bold tracking-tight" data-tina-field={tinaField(portal, 'heading')}>{portal.heading}</h2>
-        <p className="max-w-2xl leading-7 text-neutral-700">
-          <span data-tina-field={tinaField(portal, 'notice')}>{portal.notice}</span>{' '}
-          {portal.privacyLinkHref && <Link href={portal.privacyLinkHref} className="underline underline-offset-4" data-tina-field={tinaField(portal, 'privacyLinkLabel')}>{portal.privacyLinkLabel}</Link>}
-        </p>
-        <div className="overflow-hidden border border-black/10 bg-white">
-          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-l-4 border-reiter px-4 py-4 sm:px-6">
+    <section id="terminplaner" aria-labelledby="booking-portal-title" className="space-y-5">
+      <h2 id="booking-portal-title" className="text-3xl font-bold tracking-tight" data-tina-field={tinaField(portal, 'heading')}>{portal.heading}</h2>
+      <p className="max-w-2xl leading-7 text-neutral-700">
+        <span data-tina-field={tinaField(portal, 'notice')}>{portal.notice}</span>{' '}
+        {portal.privacyLinkHref && <Link href={portal.privacyLinkHref} className="underline underline-offset-4" data-tina-field={tinaField(portal, 'privacyLinkLabel')}>{portal.privacyLinkLabel}</Link>}
+      </p>
+      <div>
+        <div className="bg-reiter">
+          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-4 sm:px-6">
             <div>
               <p className="text-sm text-neutral-600" data-tina-field={tinaField(portal, 'specialty')}>{portal.specialty}</p>
               <h3 className="text-xl font-bold" data-tina-field={tinaField(portal, 'doctorName')}>{portal.doctorName}</h3>
@@ -33,23 +33,22 @@ export function BookingOptions({ page, portalUrl }) {
               {portal.openLabel} <span aria-hidden="true">↗</span>
             </a>
           </div>
-          <div role="group" aria-label={portal.viewsLabel} className="flex flex-wrap items-center gap-1 border-t border-neutral-200 px-4 py-2 text-sm sm:px-6">
+          <div role="group" aria-label={portal.viewsLabel} className="flex flex-wrap items-center gap-1 px-4 pb-2 text-sm sm:px-6">
             <span className="mr-2 font-bold" data-tina-field={tinaField(portal, 'provider')}>{portal.provider}</span>
             {views.map(({ id, labelField }) => (
-              <button key={id} type="button" aria-pressed={active.id === id} onClick={() => setView(id)} className="min-h-11 px-3 hover:bg-neutral-100 aria-pressed:bg-reiter aria-pressed:font-bold" data-tina-field={tinaField(portal, labelField)}>
+              <button key={id} type="button" aria-pressed={active.id === id} onClick={() => setView(id)} className="min-h-11 px-3 hover:bg-white/60 aria-pressed:bg-white aria-pressed:font-bold" data-tina-field={tinaField(portal, labelField)}>
                 {portal[labelField]}
               </button>
             ))}
           </div>
-          {/* Keep the booking form mounted so reading a legal notice preserves the current step. */}
-          <div hidden={active.id !== 'calendar'}>
-            <iframe title={portal.calendarTitle} src={portalUrl} referrerPolicy="no-referrer" className={frameClass} />
-          </div>
-          {active.id !== 'calendar' && <iframe title={`${portal.provider}: ${portal[active.labelField]}`} src={active.url} referrerPolicy="no-referrer" className={frameClass} />}
         </div>
-      </section>
-      {page.guideSteps?.length > 0 && <StepGuide page={page} />}
-    </>
+        {/* Keep the booking form mounted so reading a legal notice preserves the current step. */}
+        <div hidden={active.id !== 'calendar'}>
+          <iframe title={portal.calendarTitle} src={portalUrl} referrerPolicy="no-referrer" className={frameClass} />
+        </div>
+        {active.id !== 'calendar' && <iframe title={`${portal.provider}: ${portal[active.labelField]}`} src={active.url} referrerPolicy="no-referrer" className={frameClass} />}
+      </div>
+    </section>
   );
 }
 

@@ -44,13 +44,17 @@ const prescriptionPracticeFields = [
   { type: 'string', name: 'formTitle', label: 'Formulartitel für Screenreader', required: true }
 ] as const;
 
+const titleAndTextFields = [
+  { type: 'string', name: 'title', label: 'Titel', required: true },
+  { type: 'string', name: 'text', label: 'Beschreibung', required: true, ui: { component: 'textarea' } }
+] as const;
+
 function illustratedList(name: string, label: string, options: { value: string; label: string }[]) {
   return {
     type: 'object', name, label, list: true,
     ui: { itemProps: (item) => ({ label: item.title }) },
     fields: [
-      { type: 'string', name: 'title', label: 'Titel', required: true },
-      { type: 'string', name: 'text', label: 'Beschreibung', required: true, ui: { component: 'textarea' } },
+      ...titleAndTextFields,
       { type: 'string', name: 'icon', label: 'Piktogramm', required: true, options }
     ]
   } as const;
@@ -81,6 +85,7 @@ const mapFields = [
 
 const linkCardFields = [
   departmentField,
+  { type: 'image', name: 'image', label: 'Piktogramm der Kachel' },
   { type: 'string', name: 'title', label: 'Titel', required: true },
   { type: 'string', name: 'text', label: 'Text', ui: { component: 'textarea' } },
   { type: 'string', name: 'href', label: 'Link' },
@@ -92,7 +97,7 @@ const homeDoctorFields = [
   { type: 'string', name: 'name', label: 'Name', required: true },
   { type: 'string', name: 'initials', label: 'Initialen', required: true },
   { type: 'string', name: 'specialty', label: 'Facharztbezeichnung', required: true },
-  { type: 'image', name: 'photo', label: 'Profilfoto' },
+  { type: 'image', name: 'photo', label: 'Profilfoto (Startseite und Arztprofil)' },
   photoPositionField,
   { type: 'string', name: 'href', label: 'Leistungsseite', required: true },
   { type: 'string', name: 'servicesTitle', label: 'Leistungslisten-Titel' },
@@ -107,17 +112,6 @@ const legalFields = [
   { type: 'string', name: 'heading', label: 'Überschrift', required: true },
   { type: 'string', name: 'body', label: 'Textzeilen', list: true }
 ] as const;
-
-const marginArtField = {
-  type: 'object', name: 'marginArt', label: 'Randzeichnungen',
-  description: 'Dezente Motive für breite Bildschirme. Leere Bildfelder lassen den jeweiligen Rand frei.',
-  fields: [
-    { type: 'image', name: 'upperLeft', label: 'Links oben' },
-    { type: 'image', name: 'upperRight', label: 'Rechts oben' },
-    { type: 'image', name: 'lowerLeft', label: 'Links unten' },
-    { type: 'image', name: 'lowerRight', label: 'Rechts unten' }
-  ]
-} as const;
 
 const faqPageFields = [
   { type: 'string', name: 'title', label: 'Meta-Titel', required: true },
@@ -245,8 +239,6 @@ export default defineConfig({
           ...seoFields,
           { type: 'string', name: 'subtitle', label: 'Untertitel', required: true },
           { type: 'string', name: 'intro', label: 'Intro', ui: { component: 'textarea' } },
-          { type: 'image', name: 'portrait', label: 'Illustration im Profilkopf' },
-          marginArtField,
           {
             type: 'object',
             name: 'sections',
@@ -259,17 +251,28 @@ export default defineConfig({
               { type: 'string', name: 'title', label: 'Abschnittstitel', required: true },
               { type: 'string', name: 'theme', label: 'Abschnittshintergrund', options: [{ label: 'Hell', value: 'light' }, { label: 'Fachbereichsfarbe', value: 'accent' }] },
               { type: 'string', name: 'text', label: 'Beschreibung', ui: { component: 'textarea' } },
-              { type: 'string', name: 'details', label: 'Detailtext', ui: { component: 'textarea' } },
-              { type: 'image', name: 'image', label: 'Illustration der Leistung' },
-              { type: 'string', name: 'services', label: 'Leistungen', list: true },
+              { type: 'string', name: 'details', label: 'Ergänzender Text', description: 'Auch für längere Texte. Absätze und Zeilenumbrüche bleiben auf der Seite erhalten.', ui: { component: 'textarea' } },
+              {
+                type: 'object', name: 'documents', label: 'Unterlagen und Download',
+                fields: [
+                  { type: 'string', name: 'items', label: 'Mitzubringende Unterlagen', description: 'Ein Dokument pro Zeile. Sie können auch eine ganze Liste einfügen.', ui: { component: 'textarea' } },
+                  { type: 'image', name: 'file', label: 'PDF zum Download', accept: 'pdf', description: 'Optional: PDF hochladen oder aus den Medien auswählen. Ohne Datei erscheint kein Download-Button.' },
+                  { type: 'string', name: 'buttonLabel', label: 'Beschriftung des Download-Buttons', description: 'Ohne eigene Beschriftung erscheint „Dokument herunterladen (PDF)“.' }
+                ]
+              },
+              { type: 'image', name: 'image', label: 'Piktogramm der Kachel' },
+              { type: 'object', name: 'services', label: 'Aufklappbare Leistungen', list: true, ui: { itemProps: item => ({ label: item.title }) }, fields: titleAndTextFields },
               { type: 'string', name: 'guideHeading', label: 'Überschrift zum Ablauf' },
-              illustratedList('guideSteps', 'Ablauf in Schritten', [
-                { value: 'calendar', label: 'Kalender' },
-                { value: 'confirm', label: 'Checkliste' },
-                { value: 'conversation', label: 'Gespräch' },
-                { value: 'review', label: 'Stethoskop' },
-                { value: 'reports', label: 'Befunde' }
-              ]),
+              {
+                type: 'object', name: 'guideSteps', label: 'Ablauf in Schritten', list: true,
+                ui: { itemProps: item => ({ label: item.title }) },
+                fields: [
+                  ...titleAndTextFields,
+                  { type: 'string', name: 'items', label: 'Aufzählungspunkte', list: true },
+                  { type: 'string', name: 'linkHref', label: 'Link zum Formular oder zur Information' },
+                  { type: 'string', name: 'linkLabel', label: 'Link-Text' }
+                ]
+              },
               { type: 'string', name: 'linkHref', label: 'Link' },
               { type: 'string', name: 'linkLabel', label: 'Link-Text' },
               { type: 'boolean', name: 'actions', label: 'Termin/Rezept Buttons anzeigen' }

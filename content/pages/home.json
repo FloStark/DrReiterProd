@@ -47,6 +47,7 @@
     "cards": [
       {
         "title": "Internistische Abklärung",
+        "image": "/uploads/vorsorge/herz.svg",
         "department": "internal",
         "text": "Strukturierte Diagnostik bei Herz-Kreislauf-Beschwerden, Stoffwechselthemen, unklarer Müdigkeit oder auffälligen Vorbefunden.",
         "href": "/lukas-reiter#innere-medizin",
@@ -54,6 +55,7 @@
       },
       {
         "title": "Hausärztliche Betreuung",
+        "image": "/uploads/allgemeinmedizin/stethoskop.svg",
         "department": "general",
         "text": "Erste Anlaufstelle für akute Beschwerden, Kontrollen, chronische Erkrankungen, Überweisungen und medizinische Orientierung.",
         "href": "/sigrid-reiter#allgemeinmedizin",
@@ -61,6 +63,7 @@
       },
       {
         "title": "Vorsorge & Prävention",
+        "image": "/uploads/allgemeinmedizin/blutdruckmessgeraet.svg",
         "department": "general",
         "text": "Vorsorgeuntersuchungen mit Labor, Risikoeinschätzung und persönlichen Empfehlungen für Alltag, Lebensstil und weitere Kontrollen.",
         "href": "/sigrid-reiter#vorsorgeuntersuchungen",

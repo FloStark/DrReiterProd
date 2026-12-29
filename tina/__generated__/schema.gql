@@ -231,6 +231,7 @@ type HomePageDoctors {
 
 type HomePageFocusAreasCards {
   department: String
+  image: String
   title: String!
   text: String
   href: String
@@ -281,6 +282,7 @@ input HomePageDoctorsFilter {
 
 input HomePageFocusAreasCardsFilter {
   department: StringFilter
+  image: ImageFilter
   title: StringFilter
   text: StringFilter
   href: StringFilter
@@ -322,17 +324,23 @@ type HomePageConnection implements Connection {
   edges: [HomePageConnectionEdges]
 }
 
-type DoctorPagesMarginArt {
-  upperLeft: String
-  upperRight: String
-  lowerLeft: String
-  lowerRight: String
+type DoctorPagesSectionsDocuments {
+  items: String
+  file: String
+  buttonLabel: String
+}
+
+type DoctorPagesSectionsServices {
+  title: String!
+  text: String!
 }
 
 type DoctorPagesSectionsGuideSteps {
   title: String!
   text: String!
-  icon: String!
+  items: [String]
+  linkHref: String
+  linkLabel: String
 }
 
 type DoctorPagesSections {
@@ -342,8 +350,9 @@ type DoctorPagesSections {
   theme: String
   text: String
   details: String
+  documents: DoctorPagesSectionsDocuments
   image: String
-  services: [String]
+  services: [DoctorPagesSectionsServices]
   guideHeading: String
   guideSteps: [DoctorPagesSectionsGuideSteps]
   linkHref: String
@@ -359,25 +368,29 @@ type DoctorPages implements Node & Document {
   seoDescription: String
   subtitle: String!
   intro: String
-  portrait: String
-  marginArt: DoctorPagesMarginArt
   sections: [DoctorPagesSections]
   id: ID!
   _sys: SystemInfo!
   _values: JSON!
 }
 
-input DoctorPagesMarginArtFilter {
-  upperLeft: ImageFilter
-  upperRight: ImageFilter
-  lowerLeft: ImageFilter
-  lowerRight: ImageFilter
+input DoctorPagesSectionsDocumentsFilter {
+  items: StringFilter
+  file: ImageFilter
+  buttonLabel: StringFilter
+}
+
+input DoctorPagesSectionsServicesFilter {
+  title: StringFilter
+  text: StringFilter
 }
 
 input DoctorPagesSectionsGuideStepsFilter {
   title: StringFilter
   text: StringFilter
-  icon: StringFilter
+  items: StringFilter
+  linkHref: StringFilter
+  linkLabel: StringFilter
 }
 
 input DoctorPagesSectionsFilter {
@@ -387,8 +400,9 @@ input DoctorPagesSectionsFilter {
   theme: StringFilter
   text: StringFilter
   details: StringFilter
+  documents: DoctorPagesSectionsDocumentsFilter
   image: ImageFilter
-  services: StringFilter
+  services: DoctorPagesSectionsServicesFilter
   guideHeading: StringFilter
   guideSteps: DoctorPagesSectionsGuideStepsFilter
   linkHref: StringFilter
@@ -404,8 +418,6 @@ input DoctorPagesFilter {
   seoDescription: StringFilter
   subtitle: StringFilter
   intro: StringFilter
-  portrait: ImageFilter
-  marginArt: DoctorPagesMarginArtFilter
   sections: DoctorPagesSectionsFilter
 }
 
@@ -922,6 +934,7 @@ input HomePageDoctorsMutation {
 
 input HomePageFocusAreasCardsMutation {
   department: String
+  image: String
   title: String
   text: String
   href: String
@@ -952,17 +965,23 @@ input HomePageMutation {
   directions: HomePageDirectionsMutation
 }
 
-input DoctorPagesMarginArtMutation {
-  upperLeft: String
-  upperRight: String
-  lowerLeft: String
-  lowerRight: String
+input DoctorPagesSectionsDocumentsMutation {
+  items: String
+  file: String
+  buttonLabel: String
+}
+
+input DoctorPagesSectionsServicesMutation {
+  title: String
+  text: String
 }
 
 input DoctorPagesSectionsGuideStepsMutation {
   title: String
   text: String
-  icon: String
+  items: [String]
+  linkHref: String
+  linkLabel: String
 }
 
 input DoctorPagesSectionsMutation {
@@ -972,8 +991,9 @@ input DoctorPagesSectionsMutation {
   theme: String
   text: String
   details: String
+  documents: DoctorPagesSectionsDocumentsMutation
   image: String
-  services: [String]
+  services: [DoctorPagesSectionsServicesMutation]
   guideHeading: String
   guideSteps: [DoctorPagesSectionsGuideStepsMutation]
   linkHref: String
@@ -989,8 +1009,6 @@ input DoctorPagesMutation {
   seoDescription: String
   subtitle: String
   intro: String
-  portrait: String
-  marginArt: DoctorPagesMarginArtMutation
   sections: [DoctorPagesSectionsMutation]
 }
 

@@ -6,13 +6,6 @@
   "seoDescription": "Leistungen von Dr. Lukas Reiter in Graz: Innere Medizin, Diagnostik, Befundbesprechung, Therapieplanung und medizinische Gutachten.",
   "subtitle": "Facharzt für Innere Medizin",
   "intro": "Dr. Lukas Reiter untersucht Beschwerden der inneren Organe und begleitet Sie bei Herz-Kreislauf- und Stoffwechselerkrankungen. Für medizinische Gutachten vereinbaren Sie bitte einen eigenen Termin.",
-  "portrait": "/uploads/linienzeichnungen/leber.svg",
-  "marginArt": {
-    "upperLeft": "/uploads/vorsorge/herz.svg",
-    "upperRight": "/uploads/vorsorge/lunge.svg",
-    "lowerLeft": "/uploads/vorsorge/nieren.svg",
-    "lowerRight": "/uploads/vorsorge/leber.svg"
-  },
   "sections": [
     {
       "id": "innere-medizin",
@@ -20,12 +13,21 @@
       "title": "Innere Medizin",
       "theme": "light",
       "text": "Ob auffälliger Blutdruck, Herzstolpern oder erhöhte Laborwerte: Dr. Reiter bespricht mit Ihnen, welche Untersuchung Ihre Beschwerden klären kann und was die Ergebnisse für Ihre Behandlung bedeuten.",
-      "image": "/uploads/linienzeichnungen/magen-darm.svg",
+      "image": "/uploads/vorsorge/herz.svg",
       "services": [
-        "Herz-Kreislauf-Abklärung mit Ruhe-EKG und Blutdruckmessung",
-        "Beurteilung von Stoffwechsel- und Laborwerten",
-        "Besprechung von Vorbefunden und Arztbriefen",
-        "Medikamente überprüfen, Behandlung und Kontrollen planen"
+        { "title": "Ruhe-EKG", "text": "Elektroden auf der Haut zeichnen die elektrische Aktivität des Herzens auf. Die Kurve zeigt unter anderem, ob das Herz regelmäßig schlägt." },
+        { "title": "24-Stunden-EKG", "text": "Ein tragbares Gerät zeichnet Ihren Herzrhythmus im Alltag und während des Schlafs auf. So lassen sich auch Beschwerden einordnen, die bei einem kurzen EKG nicht auftreten." },
+        { "title": "24-Stunden-Blutdruckmessung", "text": "Eine Oberarmmanschette misst den Blutdruck tagsüber und nachts in regelmäßigen Abständen. Das Tagesprofil ergänzt die einzelne Messung in der Ordination." },
+        { "title": "Spirometrie (Lungenfunktion)", "text": "Sie atmen über ein Mundstück ein und aus. Gemessen wird, wie viel Luft Sie ausatmen können und wie schnell die Luft ausströmt." },
+        { "title": "Schilddrüsenultraschall", "text": "Der Ultraschall zeigt Größe und Struktur der Schilddrüse. Knoten lassen sich vermessen und bei späteren Kontrollen vergleichen." },
+        { "title": "Carotisultraschall (Halsschlagadern)", "text": "Am Hals werden die Gefäßwände und der Blutfluss untersucht. Dabei können Ablagerungen oder Engstellen sichtbar werden." },
+        { "title": "Echokardiographie (Herzultraschall)", "text": "Auf dem Ultraschallbild ist das Herz in Bewegung zu sehen. So lassen sich seine Pumpfunktion und die Funktion der Herzklappen beurteilen." },
+        { "title": "Abdomensonographie (Bauchultraschall)", "text": "Beim Ultraschall des Bauches betrachtet der Arzt unter anderem Leber, Gallenblase und Nieren. Welche Organe im Mittelpunkt stehen, richtet sich nach Ihren Beschwerden." },
+        { "title": "Ultraschall der Arm- und Beingefäße", "text": "Mit Ultraschall lassen sich Arterien und Venen an den Armen oder Beinen untersuchen, etwa wenn eine Durchblutungsstörung oder eine Thrombose vermutet wird." },
+        { "title": "Ergometrie (Belastungs-EKG)", "text": "Während Sie auf einem Fahrradergometer treten, wird die Belastung schrittweise erhöht. EKG, Puls und Blutdruck zeigen, wie Ihr Herz auf körperliche Anstrengung reagiert." },
+        { "title": "Laboruntersuchungen", "text": "Blutwerte geben zum Beispiel Aufschluss über den Zucker- und Fettstoffwechsel. Dr. Reiter bespricht mit Ihnen, was Ihre Werte im Zusammenhang mit Ihren Beschwerden bedeuten." },
+        { "title": "Harnuntersuchung", "text": "Eine Urinprobe lässt sich unter anderem auf Blut, Eiweiß und Entzündungszeichen untersuchen. Auffälligkeiten können Hinweise auf Erkrankungen der Nieren oder Harnwege geben." },
+        { "title": "Befundbesprechung und Behandlungsplanung", "text": "Bringen Sie Vorbefunde, Arztbriefe und Ihre Medikamentenliste mit. Gemeinsam klären Sie, ob die Behandlung angepasst werden soll und wann eine Kontrolle sinnvoll ist." }
       ],
       "linkHref": "/kontakt",
       "linkLabel": "Internistischen Termin anfragen"
@@ -36,13 +38,15 @@
       "title": "Gutachten",
       "theme": "accent",
       "text": "Sie benötigen ein medizinisches Gutachten oder eine ärztliche Stellungnahme? Bitte nennen Sie bei der Terminvereinbarung die Fragestellung und für wen das Gutachten bestimmt ist. So können wir vorab klären, welche Unterlagen erforderlich sind.",
-      "details": "Bringen Sie das Schreiben der anfordernden Stelle und passende Vorbefunde mit, etwa Arztbriefe, Laborwerte oder Bildgebung.",
+      "documents": {
+        "items": "Schreiben der anfordernden Stelle\nArztbriefe zur Fragestellung, sofern vorhanden\nRelevante Laborbefunde, sofern vorhanden\nBefunde bildgebender Untersuchungen, sofern vorhanden"
+      },
       "image": "/uploads/vorsorge/befund.svg",
       "services": [
-        "Strukturierte Befunderhebung",
-        "Medizinische Einschätzung",
-        "Dokumentation für formale Anforderungen",
-        "Termin und Unterlagen nach Rücksprache"
+        { "title": "Befunderhebung", "text": "Am Anfang stehen die konkrete Fragestellung, Ihre Krankengeschichte und die dafür relevanten Befunde." },
+        { "title": "Medizinische Einschätzung", "text": "Dr. Reiter ordnet die Untersuchungsergebnisse im Hinblick auf die Frage der anfordernden Stelle ein." },
+        { "title": "Schriftliche Stellungnahme", "text": "Die maßgeblichen Befunde und die ärztliche Einschätzung werden schriftlich festgehalten." },
+        { "title": "Termin und Unterlagen", "text": "Nennen Sie bei der Anfrage den Zweck des Gutachtens. Die Ordination klärt mit Ihnen, welche Unterlagen zum Termin benötigt werden." }
       ],
       "linkHref": "/kontakt",
       "linkLabel": "Gutachtentermin anfragen"

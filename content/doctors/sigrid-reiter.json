@@ -6,13 +6,6 @@
   "seoDescription": "Leistungen von Dr. Sigrid Reiter in Graz: Allgemeinmedizin, Familienmedizin, Vorsorgeuntersuchung, Akutordination und Impfberatung.",
   "subtitle": "Ärztin für Allgemeinmedizin",
   "intro": "Bei akuten Beschwerden und chronischen Erkrankungen ist Dr. Sigrid Reiter Ihre hausärztliche Ansprechpartnerin in Graz. Hier finden Sie die Leistungen der Allgemeinmedizin und den Ablauf Ihrer Vorsorgeuntersuchung.",
-  "portrait": "/uploads/linienzeichnungen/haende-mit-herz.svg",
-  "marginArt": {
-    "upperLeft": "/uploads/allgemeinmedizin/stethoskop.svg",
-    "upperRight": "/uploads/allgemeinmedizin/blutdruckmessgeraet.svg",
-    "lowerLeft": "/uploads/allgemeinmedizin/thermometer.svg",
-    "lowerRight": "/uploads/allgemeinmedizin/pflaster.svg"
-  },
   "sections": [
     {
       "id": "allgemeinmedizin",
@@ -22,10 +15,10 @@
       "text": "Dr. Reiter untersucht akute Beschwerden, bespricht Ihre Medikamente und begleitet Sie bei chronischen Erkrankungen. Wenn eine fachärztliche Abklärung nötig ist, plant sie mit Ihnen die nächsten Schritte.",
       "image": "/uploads/allgemeinmedizin/stethoskop.svg",
       "services": [
-        "Akutordination",
-        "Kontrolltermine",
-        "Medikationscheck und Überweisungen",
-        "Familienmedizin und Impfberatung"
+        { "title": "Akutordination", "text": "Bei neu aufgetretenen Beschwerden bespricht Dr. Reiter mit Ihnen, was sich verändert hat, untersucht Sie und erklärt die nächsten Schritte." },
+        { "title": "Kontrolltermine", "text": "Bei länger bestehenden Erkrankungen können Sie den Verlauf, aktuelle Messwerte und Fragen zu Ihrer Behandlung besprechen." },
+        { "title": "Medikationscheck und Überweisungen", "text": "Bringen Sie Ihre aktuelle Medikamentenliste mit. Gemeinsam prüfen Sie Ihre Verordnungen und klären, ob eine fachärztliche Untersuchung sinnvoll ist." },
+        { "title": "Familienmedizin und Impfberatung", "text": "Hier ist Platz für Gesundheitsfragen aus Ihrem Familienalltag. Für eine Impfberatung bringen Sie bitte Ihren Impfpass mit." }
       ],
       "actions": true
     },
@@ -34,15 +27,40 @@
       "short": "Gesundheitscheck ab 18",
       "title": "Vorsorgeuntersuchung",
       "theme": "accent",
-      "text": "Ab 18 Jahren können Menschen mit Wohnsitz in Österreich einmal jährlich eine kostenlose Vorsorgeuntersuchung in Anspruch nehmen. Auch wenn Sie sich gesund fühlen, lassen sich so etwa erhöhter Blutdruck oder ein erhöhtes Diabetesrisiko erkennen.",
-      "image": "/uploads/vorsorge/ekg.svg",
+      "text": "Die Vorsorgeuntersuchung, auch Gesundenuntersuchung genannt, ist für Menschen ab 18 Jahren mit Wohnsitz in Österreich einmal im Jahr kostenlos. Sie richtet sich auch an Menschen ohne Beschwerden: Erhöhter Blutdruck oder erhöhte Blutzuckerwerte machen sich oft lange nicht bemerkbar.",
+      "details": "Der Gesundheitscheck besteht aus zwei Terminen in der Ordination. Beim ersten Termin erheben wir die Messwerte und nehmen Blut ab. Beim zweiten Termin untersucht Sie Dr. Reiter und bespricht die Ergebnisse mit Ihnen. Sind weitere Untersuchungen außerhalb der Ordination sinnvoll, erfahren Sie, an wen Sie sich wenden können.",
+      "image": "/uploads/allgemeinmedizin/blutdruckmessgeraet.svg",
       "guideHeading": "So läuft Ihre Vorsorgeuntersuchung ab",
       "guideSteps": [
-        { "icon": "calendar", "title": "Termin vereinbaren", "text": "Geben Sie bei der Buchung bitte an, dass Sie zur Vorsorge kommen. Die Ordination stimmt mit Ihnen die Termine für Untersuchung und Befundbesprechung ab." },
-        { "icon": "confirm", "title": "Unterlagen vorbereiten", "text": "Bringen Sie Ihre e-card, vorhandene Arztbriefe und eine aktuelle Medikamentenliste mit. Fragen Sie bei der Anmeldung, ob Sie für die Blutabnahme nüchtern kommen oder eine Harnprobe mitbringen sollen." },
-        { "icon": "conversation", "title": "Ihre Krankengeschichte besprechen", "text": "Welche Erkrankungen sind bei Ihnen oder in Ihrer Familie bekannt? Welche Fragen haben Sie? Diese Angaben helfen Dr. Reiter, die Untersuchungen auf Sie abzustimmen." },
-        { "icon": "review", "title": "Erster Termin: Messungen und Labor", "text": "Zum Gesundheitscheck gehören Blutdruck, Puls, Körpergröße, Gewicht und Bauchumfang. Im Labor werden unter anderem Blutzucker und Blutfette bestimmt. Ob weitere Untersuchungen wie ein Stuhltest zur Darmkrebsvorsorge sinnvoll sind, hängt von Ihrem Alter und Ihren Risikofaktoren ab." },
-        { "icon": "reports", "title": "Zweiter Termin: Untersuchung und Abschlussgespräch", "text": "Dr. Reiter untersucht Sie körperlich und erklärt Ihre Befunde. Gemeinsam besprechen Sie, was Sie im Alltag für Ihre Gesundheit tun können und ob weitere Kontrollen oder eine Überweisung sinnvoll sind." }
+        {
+          "title": "Vorbereitung: Termine und Anamnesebogen",
+          "text": "Bitte vereinbaren Sie beide Termine vorab. Im Anamnesebogen können Sie in Ruhe notieren, welche Erkrankungen in Ihrer Familie vorkommen, welche Medikamente Sie nehmen und was Sie mit Dr. Reiter besprechen möchten.",
+          "items": [
+            "Sie können den Bogen ausdrucken, zu Hause ausfüllen und zum ersten Termin mitbringen. Wenn Sie keinen Drucker haben, fragen Sie bei der Terminvereinbarung nach dem Formular.",
+            "Bringen Sie bitte auch Ihre e-card, vorhandene Befunde und Ihre aktuelle Medikamentenliste mit."
+          ],
+          "linkLabel": "Anamnesebogen der Sozialversicherung öffnen (PDF)",
+          "linkHref": "https://www.sozialversicherung.at/cdscontent/load?contentid=10008.809666"
+        },
+        {
+          "title": "Erster Termin: Blutabnahme, Harn und Messungen",
+          "text": "Bei diesem Termin erfassen wir die Werte, die Dr. Reiter später mit Ihnen bespricht.",
+          "items": [
+            "Blutabnahme: Wir bestimmen unter anderem Blutzucker und Blutfette. Für eine Nüchternblutabnahme liegt die letzte Mahlzeit meist acht bis zwölf Stunden zurück. Wasser dürfen Sie trinken. Bitte klären Sie bei der Anmeldung, was für Sie gilt, besonders wenn Sie regelmäßig Medikamente nehmen.",
+            "Harnuntersuchung: Für die Probe eignet sich der mittlere Teil des Harnstrahls. Fragen Sie bei der Anmeldung, ob Sie Morgenharn von zu Hause mitbringen oder die Probe in der Ordination abgeben sollen.",
+            "Darmkrebsvorsorge: Ab 45 Jahren kommt ein Test auf nicht sichtbares Blut im Stuhl infrage. Wir besprechen mit Ihnen, wie Sie die Probe gewinnen und abgeben.",
+            "Messungen: Wir messen Blutdruck, Puls, Körpergröße, Gewicht und Bauchumfang."
+          ]
+        },
+        {
+          "title": "Zweiter Termin: Untersuchung und Abschlussgespräch",
+          "text": "Dr. Reiter geht den Anamnesebogen mit Ihnen durch. Hier ist Zeit für Ihre Fragen und dafür, was die Befunde für Sie persönlich bedeuten.",
+          "items": [
+            "Körperliche Untersuchung: Dr. Reiter hört unter anderem Herz und Lunge ab. Ob ein Ruhe-EKG sinnvoll ist, hängt von Ihrer Vorgeschichte und den Befunden ab.",
+            "Befundbesprechung: Sie erfahren, wie Ihre Laborwerte und Messungen einzuordnen sind und welche persönlichen Risikofaktoren sich daraus ergeben.",
+            "Nächste Schritte: Gemeinsam besprechen Sie, was Sie selbst für Ihre Gesundheit tun können und ob Kontrollen oder fachärztliche Untersuchungen nötig sind."
+          ]
+        }
       ],
       "linkHref": "/terminvereinbarung",
       "linkLabel": "Termin zur Vorsorge vereinbaren"

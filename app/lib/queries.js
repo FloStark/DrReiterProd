@@ -39,7 +39,7 @@ export const homeFields = `
     eyebrow
     title
     text
-    cards { title text href linkLabel department }
+    cards { title text image href linkLabel department }
   }
   directions {
     eyebrow
@@ -58,8 +58,6 @@ export const doctorFields = `
   seoDescription
   subtitle
   intro
-  portrait
-  marginArt { upperLeft upperRight lowerLeft lowerRight }
   sections {
     id
     short
@@ -67,10 +65,11 @@ export const doctorFields = `
     theme
     text
     details
+    documents { items file buttonLabel }
     image
-    services
+    services { title text }
     guideHeading
-    guideSteps { icon title text }
+    guideSteps { title text items linkHref linkLabel }
     linkHref
     linkLabel
     actions
@@ -162,6 +161,7 @@ export const homeQuery = `query homePage($sitePath: String!, $pagePath: String!)
 export const doctorQuery = `query doctorPages($sitePath: String!, $pagePath: String!) {
   siteSettings(relativePath: $sitePath) { ${siteFields} }
   doctorPages(relativePath: $pagePath) { ${doctorFields} }
+  homePage(relativePath: "home.json") { doctors { href name initials photo photoPosition } }
 }`;
 
 export const bookingQuery = `query bookingPage($sitePath: String!, $pagePath: String!) {

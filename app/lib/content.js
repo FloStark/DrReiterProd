@@ -37,6 +37,14 @@ export function getDoctor(slug) {
   return readContent(`doctors/${slug}.json`, 'doctorPages');
 }
 
+export function getDoctorPageData(slug) {
+  return {
+    doctorPages: getDoctor(slug),
+    siteSettings: getSite(),
+    homePage: { doctors: getPage('home', 'homePage').doctors }
+  };
+}
+
 export function getMedications() {
   return JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data/medications.json'), 'utf8'));
 }

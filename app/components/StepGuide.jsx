@@ -34,14 +34,26 @@ export function StepGuide({ page, nested = false }) {
       <Heading className="text-3xl font-bold tracking-tight" data-tina-field={tinaField(page, 'guideHeading')}>{page.guideHeading}</Heading>
       <ol className="mt-6 space-y-6" role="list">
         {page.guideSteps.map((step, index) => (
-          <li key={`${step.icon}-${index}`} className="relative flex gap-5 before:absolute before:-bottom-6 before:left-[1.375rem] before:top-11 before:border-l before:border-reiter last:before:hidden" data-tina-field={tinaField(page, 'guideSteps', index)}>
-            <span className="relative grid h-11 w-11 shrink-0 place-items-center rounded-full bg-reiter/55" aria-hidden="true">
-              <Pictogram icon={step.icon} />
-              <span className="absolute -bottom-1 -right-1 grid h-5 w-5 place-items-center rounded-full bg-neutral-800 text-xs font-bold text-white">{index + 1}</span>
+          <li key={`${step.title}-${index}`} className="relative flex gap-5 before:absolute before:-bottom-6 before:left-[1.375rem] before:top-11 before:border-l before:border-reiter last:before:hidden" data-tina-field={tinaField(page, 'guideSteps', index)}>
+            <span className="relative grid h-11 w-11 shrink-0 place-items-center rounded-full bg-reiter/55 font-bold" aria-hidden="true">
+              {nested ? index + 1 : (
+                <>
+                  <Pictogram icon={step.icon} />
+                  <span className="absolute -bottom-1 -right-1 grid h-5 w-5 place-items-center rounded-full bg-neutral-800 text-xs font-bold text-white">{index + 1}</span>
+                </>
+              )}
             </span>
-            <div>
+            <div className="min-w-0 max-w-prose">
               <StepTitle className="text-lg font-bold leading-snug"><span className="sr-only">{index + 1}. </span><span data-tina-field={tinaField(step, 'title')}>{step.title}</span></StepTitle>
               <p className="mt-1 max-w-prose leading-6 text-neutral-700" data-tina-field={tinaField(step, 'text')}>{step.text}</p>
+              {step.items?.length > 0 && (
+                <ul className="mt-3 list-disc space-y-2 pl-5 leading-6 text-neutral-700">
+                  {step.items.map((item, i) => <li key={i} data-tina-field={tinaField(step, 'items', i)}>{item}</li>)}
+                </ul>
+              )}
+              {step.linkHref && step.linkLabel && (
+                <a href={step.linkHref} className="mt-3 inline-block font-bold underline underline-offset-4" data-tina-field={tinaField(step, 'linkLabel')}>{step.linkLabel}</a>
+              )}
             </div>
           </li>
         ))}

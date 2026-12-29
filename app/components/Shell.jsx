@@ -25,12 +25,18 @@ export function Header({ site }) {
     setOpen(false);
   }
 
+  function navigateFromHeader(isCurrentPage) {
+    closeMenu();
+    if (isCurrentPage) window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
   function renderLink(item, isServiceLink = false) {
+    const isCurrentPage = (item.href.replace(/\/$/, '') || '/') === pathname;
     const style = isServiceLink
-      ? 'justify-center px-4 font-bold hover:bg-black/10 focus-visible:z-10'
+      ? 'justify-center rounded-md bg-reiter px-4 font-bold hover:brightness-95 focus-visible:z-10'
       : 'header-nav-row px-3';
     return (
-      <Link key={item.href} href={item.href} data-department={item.department} className={`flex min-h-11 items-center gap-2 py-2 text-neutral-800 decoration-2 underline-offset-[6px] aria-[current=page]:underline ${style}`} aria-current={pathname === item.href ? 'page' : undefined} onClick={closeMenu} data-tina-field={tinaField(item, 'label')}>
+      <Link key={item.href} href={item.href} data-department={item.department} className={`flex min-h-11 items-center gap-2 py-2 text-neutral-800 decoration-2 underline-offset-[6px] aria-[current=page]:underline ${style}`} aria-current={isCurrentPage ? 'page' : undefined} onNavigate={() => navigateFromHeader(isCurrentPage)} data-tina-field={tinaField(item, 'label')}>
         {item.icon && <Pictogram icon={item.icon} halfFilled={isServiceLink} />}{item.label}
       </Link>
     );
@@ -76,7 +82,7 @@ export function Header({ site }) {
       if (!event.currentTarget.contains(event.relatedTarget)) closeMenu();
     }}>
       <div className="mx-auto flex min-h-[4.25rem] max-w-screen-2xl items-center gap-3 px-5 py-3 md:min-h-20 md:px-8 xl:gap-5">
-        <Link href="/" onClick={closeMenu} className="logo-title mr-auto min-w-0 text-sm font-normal uppercase tracking-[0.08em] sm:text-base" data-tina-field={tinaField(site, 'brandLabel')}>
+        <Link href="/" onNavigate={() => navigateFromHeader(pathname === '/')} className="logo-title mr-auto min-w-0 text-sm font-normal uppercase tracking-[0.08em] sm:text-base" data-tina-field={tinaField(site, 'brandLabel')}>
           {site.logo ? (
             <img className="max-h-9 w-auto" src={site.logo} alt={brandLabel} data-tina-field={tinaField(site, 'logo')} />
           ) : (
@@ -96,7 +102,7 @@ export function Header({ site }) {
               if (item !== serviceLinks[0]) return null;
               return (
                 <li key="online-services" className="py-2 lg:ml-2 lg:py-0">
-                  <div role="group" aria-label="Online-Services" className="inline-grid max-w-full auto-cols-fr grid-flow-col divide-x divide-black/40 bg-reiter align-middle">
+                  <div role="group" aria-label="Online-Services" className="inline-grid max-w-full auto-cols-fr grid-flow-col gap-2 align-middle">
                     {serviceLinks.map((link) => renderLink(link, true))}
                   </div>
                 </li>
@@ -111,7 +117,7 @@ export function Header({ site }) {
 
 export function Footer({ site }) {
   return (
-    <footer className="border-t border-black/10 bg-white px-5 py-8 text-sm md:px-8">
+    <footer className="mt-auto border-t border-black/10 bg-white px-5 py-8 text-sm md:px-8">
       <div className="mx-auto flex max-w-7xl flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <p>
           © {new Date().getFullYear()} <span data-tina-field={tinaField(site, 'siteTitle')}>{site.siteTitle}</span>
@@ -167,11 +173,11 @@ function VacationPopup({ popup }) {
 
 export function PageFrame({ site, mainClassName, children }) {
   return (
-    <>
+    <div className="flex min-h-dvh flex-col">
       <Header site={site} />
       <main className={mainClassName}>{children}</main>
       <Footer site={site} />
       <VacationPopup popup={site.vacationPopup} />
-    </>
+    </div>
   );
 }

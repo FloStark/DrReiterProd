@@ -53,6 +53,7 @@ fragment HomePageParts on HomePage {
     cards {
       __typename
       department
+      image
       title
       text
       href
@@ -78,14 +79,6 @@ fragment DoctorPagesParts on DoctorPages {
   seoDescription
   subtitle
   intro
-  portrait
-  marginArt {
-    __typename
-    upperLeft
-    upperRight
-    lowerLeft
-    lowerRight
-  }
   sections {
     __typename
     id
@@ -94,14 +87,26 @@ fragment DoctorPagesParts on DoctorPages {
     theme
     text
     details
+    documents {
+      __typename
+      items
+      file
+      buttonLabel
+    }
     image
-    services
+    services {
+      __typename
+      title
+      text
+    }
     guideHeading
     guideSteps {
       __typename
       title
       text
-      icon
+      items
+      linkHref
+      linkLabel
     }
     linkHref
     linkLabel

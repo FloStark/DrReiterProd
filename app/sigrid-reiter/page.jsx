@@ -1,5 +1,5 @@
 import { DoctorClient } from '../components/PageClients';
-import { getDoctor, getSite } from '../lib/content';
+import { getDoctor, getDoctorPageData } from '../lib/content';
 import { doctorQuery, variablesFor } from '../lib/queries';
 import { pageMetadata } from '../lib/seo';
 
@@ -8,8 +8,5 @@ export function generateMetadata() {
 }
 
 export default function SigridReiterPage() {
-  const site = getSite();
-  const doctor = getDoctor('sigrid-reiter');
-
-  return <DoctorClient query={doctorQuery} variables={variablesFor('sigrid-reiter.json')} data={{ siteSettings: site, doctorPages: doctor }} />;
+  return <DoctorClient query={doctorQuery} variables={variablesFor('sigrid-reiter.json')} data={getDoctorPageData('sigrid-reiter')} />;
 }

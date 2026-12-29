@@ -29,8 +29,8 @@ export default function RootLayout({ children }) {
   };
 
   return (
-    <html lang="de">
-      <body className="min-h-screen bg-white text-black antialiased">
+    <html lang="de" data-scroll-behavior="smooth" className="overscroll-y-none">
+      <body className="bg-white text-black antialiased">
         {children}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, '\\u003c') }} />
       </body>
